@@ -97,7 +97,7 @@ export default function AudienceBlocks() {
   const Icon = current.icon;
 
   return (
-    <section className="py-20 bg-white dark:bg-[#0a0a0a] relative overflow-hidden">
+    <section className="py-12 bg-white dark:bg-[#303841] relative overflow-hidden">
       <div
         className="absolute inset-0 pointer-events-none"
         style={{
@@ -115,7 +115,7 @@ export default function AudienceBlocks() {
           transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
           className="mb-12"
         >
-          <div className="inline-flex items-center gap-2 px-3 py-1 bg-[#f5c518]/10 border border-[#f5c518]/20 rounded-full text-xs text-[#92400e] dark:text-[#f5c518] mb-4">
+          <div className="inline-flex items-center gap-2 px-3 py-1 bg-[#FFC717]/10 border border-[#FFC717]/20 rounded-full text-xs text-[#303841] dark:text-[#FFC717] mb-4">
             Trusted Across the Healthcare Continuum
           </div>
           <h2 className="text-4xl md:text-5xl font-black text-[#303841] dark:text-white leading-tight mb-3">
@@ -173,8 +173,8 @@ export default function AudienceBlocks() {
                     <div
                       className={`w-9 h-9 rounded-lg flex items-center justify-center flex-shrink-0 transition-all duration-300 ${
                         isActive
-                          ? "bg-[#f5c518]/15 border border-[#f5c518]/40"
-                          : "bg-[#f0f0f0] dark:bg-[#3A4750] border border-[#e4e4e7] dark:border-[#3A4750]"
+                          ? "bg-[#FFC717]/15 border border-[#FFC717]/40"
+                          : "bg-[#f0f0f0] dark:bg-[#445060] border border-[#e4e4e7] dark:border-[#445060]"
                       }`}
                     >
                       <RowIcon
@@ -218,7 +218,7 @@ export default function AudienceBlocks() {
               animate={{ opacity: 1, x: 0, y: 0 }}
               exit={{ opacity: 0, x: -20, y: -4 }}
               transition={{ duration: 0.38, ease: [0.22, 1, 0.36, 1] }}
-              className="relative p-8 rounded-2xl border border-[#e4e4e7] dark:border-[#3A4750] bg-[#EEEEEE] dark:bg-[#303841] overflow-hidden shadow-sm dark:shadow-none"
+              className="relative p-8 rounded-2xl border border-[#D4D4D4] dark:border-[#445060] bg-[#EEEEEE] dark:bg-[#3A4750] overflow-hidden shadow-sm dark:shadow-none"
             >
               {/* Top shimmer */}
               <div
@@ -267,13 +267,13 @@ export default function AudienceBlocks() {
               </div>
 
               {/* Divider */}
-              <div className="h-px bg-[#CCCCCC] dark:bg-[#3A4750] mb-5 relative z-10" />
+              <div className="h-px bg-[#CCCCCC] dark:bg-[#445060] mb-5 relative z-10" />
 
               {/* Value */}
               <div className="border-l-2 border-[#f5c518]/35 pl-4 relative z-10">
                 <div className="flex items-center gap-2 mb-2.5">
                   <span className="w-1.5 h-1.5 rounded-full bg-[#f5c518]/80" />
-                  <span className="text-[9.5px] font-bold uppercase tracking-[0.18em] text-[#92400e] dark:text-[#f5c518]/80">
+                  <span className="text-[9.5px] font-bold uppercase tracking-[0.18em] text-[#303841] dark:text-[#FFC717]/80">
                     Our Value
                   </span>
                 </div>
@@ -290,8 +290,8 @@ export default function AudienceBlocks() {
                     onClick={() => handleClick(i)}
                     className={`rounded-full transition-all duration-300 ${
                       active === i
-                        ? "w-5 h-1.5 bg-[#f5c518]"
-                        : "w-1.5 h-1.5 bg-[#d4d4d8] dark:bg-[#333] hover:bg-[#9ca3af] dark:hover:bg-[#555]"
+                        ? "w-5 h-1.5 bg-[#FFC717]"
+                        : "w-1.5 h-1.5 bg-[#d4d4d8] dark:bg-[#445060] hover:bg-[#9ca3af] dark:hover:bg-[#556070]"
                     }`}
                   />
                 ))}
@@ -299,7 +299,7 @@ export default function AudienceBlocks() {
                   <motion.span
                     initial={{ opacity: 0 }}
                     animate={{ opacity: 1 }}
-                    className="ml-2 text-[9px] text-[#92400e] dark:text-[#f5c518]/50 uppercase tracking-widest"
+                    className="ml-2 text-[9px] text-[#3A4750] dark:text-[#FFC717]/50 uppercase tracking-widest"
                   >
                     paused
                   </motion.span>

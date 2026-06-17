@@ -1,5 +1,5 @@
 ﻿import Link from "next/link";
-import { ExternalLink, Mail } from "lucide-react";
+import { ExternalLink, Mail, ArrowRight } from "lucide-react";
 
 const links = {
   Solutions: [
@@ -25,7 +25,29 @@ const links = {
 
 export default function Footer() {
   return (
-    <footer className="border-t border-[#e4e4e7] dark:border-[#445060] bg-white dark:bg-[#0a0a0a]">
+    <footer className="bg-white dark:bg-[#303841]">
+      {/* ── Footer CTA band ── */}
+      <div className="border-t border-[#E4E4E4] dark:border-[#445060] bg-[#EEEEEE] dark:bg-[#3A4750]">
+        <div className="max-w-7xl mx-auto px-6 py-10 flex flex-col md:flex-row items-center justify-between gap-6">
+          <div>
+            <p className="text-base font-bold text-[#303841] dark:text-[#EEEEEE] mb-1">
+              Looking for a reliable healthcare outsourcing partner?
+            </p>
+            <p className="text-sm text-[#3A4750] dark:text-[#A0B0BA]">
+              Valerion Health has been trusted by healthcare organizations for over 20 years. Let&apos;s talk.
+            </p>
+          </div>
+          <Link
+            href="/contact"
+            className="group flex items-center gap-2 px-6 py-3 bg-[#FFC717] text-black font-bold text-sm rounded-lg
+                       hover:bg-[#e0b010] transition-all duration-200 hover:scale-[1.03] active:scale-[0.97] whitespace-nowrap shrink-0"
+          >
+            Get in Touch
+            <ArrowRight size={14} className="group-hover:translate-x-0.5 transition-transform" />
+          </Link>
+        </div>
+      </div>
+
       <div className="max-w-7xl mx-auto px-6 py-16">
         <div className="grid grid-cols-2 md:grid-cols-4 gap-10 lg:gap-16">
           {/* Brand */}
@@ -46,13 +68,13 @@ export default function Footer() {
                 href="https://linkedin.com"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="w-8 h-8 bg-[#f0f0f0] dark:bg-[#3A4750] rounded-md flex items-center justify-center text-[#3A4750] dark:text-[#7A8E98] hover:text-[#f5c518] hover:bg-[#ebebeb] dark:hover:bg-[#4D5F6B] transition-colors"
+                className="w-8 h-8 bg-[#f0f0f0] dark:bg-[#3A4750] rounded-md flex items-center justify-center text-[#3A4750] dark:text-[#A0B0BA] hover:text-[#FFC717] hover:bg-[#ebebeb] dark:hover:bg-[#445060] transition-colors"
               >
                 <ExternalLink size={14} />
               </a>
               <a
                 href="mailto:hello@valerionhealth.com"
-                className="w-8 h-8 bg-[#f0f0f0] dark:bg-[#3A4750] rounded-md flex items-center justify-center text-[#3A4750] dark:text-[#7A8E98] hover:text-[#f5c518] hover:bg-[#ebebeb] dark:hover:bg-[#4D5F6B] transition-colors"
+                className="w-8 h-8 bg-[#f0f0f0] dark:bg-[#3A4750] rounded-md flex items-center justify-center text-[#3A4750] dark:text-[#A0B0BA] hover:text-[#FFC717] hover:bg-[#ebebeb] dark:hover:bg-[#445060] transition-colors"
               >
                 <Mail size={14} />
               </a>
@@ -82,7 +104,7 @@ export default function Footer() {
         </div>
 
         {/* Bottom bar */}
-        <div className="mt-14 pt-6 border-t border-[#e4e4e7] dark:border-[#445060] flex flex-col sm:flex-row items-center justify-between gap-4">
+        <div className="border-t border-[#E4E4E4] dark:border-[#445060] mt-14 pt-6 flex flex-col sm:flex-row items-center justify-between gap-4">
           <p className="text-xs text-[#607882] dark:text-[#667880]">
             © {new Date().getFullYear()} Valerion Health. All rights reserved.
           </p>

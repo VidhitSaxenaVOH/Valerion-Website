@@ -1,37 +1,53 @@
 ﻿"use client";
 
 import { useState, useEffect, useRef } from "react";
+import Link from "next/link";
+import { ArrowRight } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
+// import MetricsStrip from "./MetricsStrip";
 
-const STEP_DURATION = 5000;
+// const marqueeItems = [
+//   "Critical Access Hospitals",
+//   "Rural Health Networks",
+//   "Independent Physician Practices",
+//   "Specialty Clinics",
+//   "Physician Groups",
+//   "Small Health Systems",
+//   "Multi-Specialty Practices",
+//   "Outpatient Surgery Centers",
+// ];
+
+const STEP_DURATION = 10000;
 const PROGRESS_STEP = 50;
 
 const steps = [
   {
     number: "01",
-    label: "Submit Clean Claims",
-    headline: "99.7% Accuracy, First Time.",
+    label: "Hybrid Offshore-onshore Efficiency",
+    headline: "98% Accuracy, First Time.",
     description:
-      "Our certified coders review every claim before it leaves — ICD-10, CPT, modifiers — so your first-pass rate stays above 98% across all payers.",
-    stats: [
-      { value: "98.4%", label: "First-Pass Rate" },
-      { value: "< 24hr", label: "Submission Speed" },
-      { value: "30+", label: "Specialties Covered" },
+      "We provide tailored RCM outsourcing solutions. You can choose to fully outsource your operations to us or benefit from our staff augmentation solutions.",
+    bullets: [
+      "Onshore specialists bring high level service & consultative expertise",
+      "Offshore teams optimize workflows & reduce costs",
+      "A fully integrated model for accuracy, speed & financial strength",
     ],
     gifLabel: "Coding & Claim Submission Flow",
+    gifUrl: "https://voh-tool-assets-654240962242-ap-south-1-an.s3.ap-south-1.amazonaws.com/valerion+reel_1.gif",
   },
   {
     number: "02",
-    label: "Prevent Denials Proactively",
+    label: "End-to-end RCM Solution",
     headline: "Stop Denials Before They Happen.",
     description:
-      "AI-powered pre-submission scrubbing flags missing authorizations, eligibility mismatches, and modifier errors — before a single claim is submitted.",
-    stats: [
-      { value: "-89%", label: "Denial Reduction" },
-      { value: "95%+", label: "Issues Caught Pre-Claim" },
-      { value: "$0", label: "Cost Per Prevented Denial" },
+      "We don’t process claims cheaper, we prevent denials, protect revenue, and give you a clean, real‑time view of your revenue cycle, so you can focus on giving care.",
+    bullets: [
+      "Proactive Denial Prevention",
+      "Regulatory Compliance & CDI ",
+      "Reduced Collection Cost ",
     ],
     gifLabel: "Denial Prevention & AI Scrubbing",
+    gifUrl: "https://voh-tool-assets-654240962242-ap-south-1-an.s3.ap-south-1.amazonaws.com/valerion+reel_2.gif",
   },
   {
     number: "03",
@@ -39,12 +55,18 @@ const steps = [
     headline: "Full Visibility Into Every Dollar.",
     description:
       "Your RCM analytics dashboard gives you live KPIs, payer benchmarks, A/R aging, and trend analysis — so nothing hides in a spreadsheet.",
-    stats: [
-      { value: "2×", label: "Faster Collections" },
-      { value: "$2B+", label: "Revenue Recovered" },
-      { value: "Real-time", label: "Dashboard Reporting" },
+    bullets: [
+      "HIPAA & ISO 27001 compliant infrastructure",
+      "Dedicated account manager for every client ",
+      "Real-time RCM analytics and KPI dashboard ",
+      "Customizable workflows per practice type  ",
+      "48-hour onboarding SLA ",
+      "EHR-agnostic integration ",
+      "24/7 support coverage ",
+      "Monthly performance reviews & reporting  ",
     ],
     gifLabel: "RCM Analytics Dashboard",
+    gifUrl: "https://voh-tool-assets-654240962242-ap-south-1-an.s3.ap-south-1.amazonaws.com/valerion+reel.gif",
   },
 ];
 
@@ -96,7 +118,7 @@ export default function Stats() {
   const handleStepClick = (i: number) => { setActive(i); startTimers(i); };
 
   return (
-    <section className="relative py-28 overflow-hidden bg-white dark:bg-[#0a0a0a]">
+    <section className="relative py-16 overflow-hidden bg-[#F5F5F5] dark:bg-[#3A4750]">
       {/* Background gradient */}
       <div
         className="absolute inset-0"
@@ -122,11 +144,11 @@ export default function Stats() {
           transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
           className="text-center mb-16"
         >
-          <div className="inline-flex items-center gap-2 px-3 py-1 bg-[#f5c518]/10 border border-[#f5c518]/20 rounded-full text-xs text-[#92400e] dark:text-[#f5c518] mb-4">
-            Our Process
+          <div className="inline-flex items-center gap-2 px-3 py-1 bg-[#FFC717]/10 border border-[#FFC717]/20 rounded-full text-xs text-[#303841] dark:text-[#FFC717] mb-4">
+            Why Choose Us
           </div>
           <h2 className="text-4xl md:text-5xl font-black text-[#303841] dark:text-white">
-            The Valerion Workflow
+            The Valerion Advantage
           </h2>
         </motion.div>
 
@@ -201,23 +223,20 @@ export default function Stats() {
                   {steps[active].description}
                 </p>
 
-                {/* Mini stats */}
-                <div className="flex flex-col gap-4">
-                  {steps[active].stats.map((stat, i) => (
+                {/* Bullet points */}
+                <div className={steps[active].bullets.length > 4 ? "grid grid-cols-2 gap-3" : "flex flex-col gap-3.5"}>
+                  {steps[active].bullets.map((bullet, i) => (
                     <motion.div
-                      key={stat.label}
-                      initial={{ opacity: 0, y: 12 }}
-                      animate={{ opacity: 1, y: 0 }}
-                      transition={{ duration: 0.4, delay: i * 0.08 }}
-                      className="flex items-center gap-4"
+                      key={i}
+                      initial={{ opacity: 0, x: -10 }}
+                      animate={{ opacity: 1, x: 0 }}
+                      transition={{ duration: 0.35, delay: i * 0.06 }}
+                      className="flex items-start gap-3"
                     >
-                      <div className="text-2xl font-black text-[#f5c518] w-20 shrink-0">
-                        {stat.value}
-                      </div>
-                      <div className="h-px flex-1 bg-[#CCCCCC] dark:bg-[#3A4750]" />
-                      <div className="text-xs text-[#3A4750] dark:text-[#7A8E98] text-right w-28">
-                        {stat.label}
-                      </div>
+                      <span className="w-2 h-2 rounded-full bg-[#FFC717] shrink-0 mt-[0.35rem]" />
+                      <span className="text-[0.9rem] font-medium text-[#303841] dark:text-[#EEEEEE] leading-snug">
+                        {bullet}
+                      </span>
                     </motion.div>
                   ))}
                 </div>
@@ -231,7 +250,7 @@ export default function Stats() {
             onMouseEnter={() => setIsHovered(true)}
             onMouseLeave={() => setIsHovered(false)}
           >
-            <div className="relative rounded-2xl border border-[#e4e4e7] dark:border-[#3A4750] bg-[#EEEEEE] dark:bg-[#303841] overflow-hidden shadow-md dark:shadow-2xl dark:shadow-black/50">
+            <div className="relative rounded-2xl border border-[#D4D4D4] dark:border-[#445060] bg-[#EEEEEE] dark:bg-[#3A4750] overflow-hidden shadow-md dark:shadow-2xl dark:shadow-black/40">
               {/* Top yellow line */}
               <div
                 className="absolute inset-x-0 top-0 h-px z-10"
@@ -242,16 +261,16 @@ export default function Stats() {
               />
 
               {/* Browser bar */}
-              <div className="flex items-center gap-2 px-4 py-3 border-b border-[#e4e4e7] dark:border-[#3A4750] bg-[#F0F0F0] dark:bg-[#3A4750]">
+              <div className="flex items-center gap-2 px-4 py-3 border-b border-[#D4D4D4] dark:border-[#303841] bg-[#F0F0F0] dark:bg-[#445060]">
                 <div className="flex gap-1.5">
-                  <div className="w-2.5 h-2.5 rounded-full bg-[#d4d4d8] dark:bg-[#2a2a2a]" />
-                  <div className="w-2.5 h-2.5 rounded-full bg-[#d4d4d8] dark:bg-[#2a2a2a]" />
-                  <div className="w-2.5 h-2.5 rounded-full bg-[#d4d4d8] dark:bg-[#2a2a2a]" />
+                  <div className="w-2.5 h-2.5 rounded-full bg-[#d4d4d8] dark:bg-white/20" />
+                  <div className="w-2.5 h-2.5 rounded-full bg-[#d4d4d8] dark:bg-white/20" />
+                  <div className="w-2.5 h-2.5 rounded-full bg-[#d4d4d8] dark:bg-white/20" />
                 </div>
-                <div className="ml-3 flex-1 bg-[#ebebeb] dark:bg-[#3A4750] rounded px-3 py-1 text-xs text-[#3A4750] dark:text-[#667880]">
+                <div className="ml-3 flex-1 bg-[#ebebeb] dark:bg-[#3A4750] rounded px-3 py-1 text-xs text-[#3A4750] dark:text-[#A0B0BA]">
                   app.valerionhealth.com
                 </div>
-                <div className="text-xs text-[#92400e] dark:text-[#f5c518]/60 font-medium">
+                <div className="text-xs text-[#303841] dark:text-[#FFC717]/60 font-medium">
                   {steps[active].number}
                 </div>
               </div>
@@ -264,26 +283,37 @@ export default function Stats() {
                   animate={{ opacity: 1, scale: 1 }}
                   exit={{ opacity: 0, scale: 1.01 }}
                   transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
-                  className="relative aspect-video flex items-center justify-center bg-[#F6F6F6] dark:bg-[#303841]"
+                  className="relative aspect-video bg-[#F6F6F6] dark:bg-[#3A4750] overflow-hidden"
                 >
-                  <div className="flex flex-col items-center gap-4 text-center px-8">
-                    <div className="w-16 h-16 rounded-2xl bg-[#f5c518]/10 border border-[#f5c518]/20 flex items-center justify-center">
-                      <span className="text-2xl font-black text-[#f5c518]">
-                        {steps[active].number}
-                      </span>
+                  {steps[active].gifUrl ? (
+                    /* ── Live GIF ── */
+                    <img
+                      src={steps[active].gifUrl}
+                      alt={steps[active].gifLabel}
+                      className="w-full h-full object-cover"
+                      draggable={false}
+                    />
+                  ) : (
+                    /* ── Placeholder ── */
+                    <div className="flex flex-col items-center justify-center gap-4 text-center px-8 w-full h-full">
+                      <div className="w-16 h-16 rounded-2xl bg-[#FFC717]/10 border border-[#FFC717]/20 flex items-center justify-center">
+                        <span className="text-2xl font-black text-[#FFC717]">
+                          {steps[active].number}
+                        </span>
+                      </div>
+                      <div className="text-[#303841] dark:text-white font-bold text-lg">
+                        {steps[active].gifLabel}
+                      </div>
+                      <div className="text-xs text-[#607882] dark:text-[#A0B0BA] border border-dashed border-[#d4d4d8] dark:border-[#445060] rounded-lg px-4 py-2">
+                        Add gifUrl to show product demo
+                      </div>
                     </div>
-                    <div className="text-[#303841] dark:text-white font-bold text-lg">
-                      {steps[active].gifLabel}
-                    </div>
-                    <div className="text-xs text-[#607882] dark:text-[#667880] border border-dashed border-[#d4d4d8] dark:border-[#3A4750] rounded-lg px-4 py-2">
-                      Drop GIF here — replace this placeholder
-                    </div>
-                  </div>
+                  )}
 
-                  {/* Corner step badge */}
-                  <div className="absolute bottom-4 right-4 flex items-center gap-2 bg-[#EEEEEE] dark:bg-[#303841] border border-[#f5c518]/20 rounded-lg px-3 py-1.5">
-                    <span className="w-1.5 h-1.5 rounded-full bg-[#f5c518] animate-pulse" />
-                    <span className="text-xs text-[#92400e] dark:text-[#f5c518] font-medium">
+                  {/* Corner step badge — always visible */}
+                  <div className="absolute bottom-4 right-4 flex items-center gap-2 bg-[#EEEEEE]/90 dark:bg-[#445060]/90 backdrop-blur-sm border border-[#FFC717]/20 rounded-lg px-3 py-1.5">
+                    <span className="w-1.5 h-1.5 rounded-full bg-[#FFC717] animate-pulse" />
+                    <span className="text-xs text-[#303841] dark:text-[#FFC717] font-medium">
                       Step {steps[active].number}
                     </span>
                   </div>
@@ -300,14 +330,50 @@ export default function Stats() {
                   className={`rounded-full transition-all duration-300 ${
                     active === i
                       ? "w-6 h-1.5 bg-[#f5c518]"
-                      : "w-1.5 h-1.5 bg-[#d4d4d8] dark:bg-[#333] hover:bg-[#9ca3af] dark:hover:bg-[#555]"
+                      : "w-1.5 h-1.5 bg-[#d4d4d8] dark:bg-[#445060] hover:bg-[#9ca3af] dark:hover:bg-[#556070]"
                   }`}
                 />
               ))}
             </div>
           </div>
         </div>
+
+        {/* CTA — full-width centered */}
+        <motion.div
+          initial={{ opacity: 0, y: 16 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.5, delay: 0.2, ease: [0.22, 1, 0.36, 1] }}
+          className="flex justify-center mt-10"
+        >
+          <Link
+            href="/contact#demo"
+            className="group flex items-center gap-2 px-8 py-4 bg-[#FFC717] text-black font-bold text-base rounded-xl
+                       hover:bg-[#e0b010] transition-all duration-200 hover:scale-[1.03] active:scale-[0.97]
+                       relative overflow-hidden"
+          >
+            <span className="relative z-10">Book a Free Demo</span>
+            <ArrowRight size={15} className="relative z-10 group-hover:translate-x-0.5 transition-transform" />
+            <span className="absolute inset-0 -skew-x-12 translate-x-[-110%] group-hover:translate-x-[110%] transition-transform duration-500 bg-white/20" />
+          </Link>
+        </motion.div>
       </div>
+
+      {/* <MetricsStrip /> — add back later */}
+
+      {/* Ticker — add back later */}
+      {/*
+      <div className="w-full border-t border-[#E4E4E4] dark:border-[#445060] py-4 overflow-hidden">
+        <div className="flex gap-12 w-max" style={{ animation: "marquee 22s linear infinite" }}>
+          {[...marqueeItems, ...marqueeItems].map((item, i) => (
+            <span key={i} className="text-xs text-[#3A4750] dark:text-[#7A8E98] whitespace-nowrap flex items-center gap-3">
+              <span className="w-1 h-1 rounded-full bg-[#FFC717]/40 inline-block" />
+              {item}
+            </span>
+          ))}
+        </div>
+      </div>
+      */}
     </section>
   );
 }

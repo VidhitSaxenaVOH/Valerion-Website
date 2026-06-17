@@ -6,7 +6,7 @@ const solutions = [
     icon: "🩺",
     title: "Medical Coding",
     description:
-      "Certified coders for surgical, procedural, and diagnostic coding with 99.7% accuracy across all specialties.",
+      "Certified coders for surgical, procedural, and diagnostic coding with 98% accuracy across all specialties.",
     tags: ["ICD-10", "CPT", "HCC"],
     href: "/solutions/medical-coding",
   },
@@ -54,11 +54,11 @@ const solutions = [
 
 export default function Solutions() {
   return (
-    <section className="py-28 bg-white dark:bg-[#0a0a0a]">
+    <section className="py-16 bg-white dark:bg-[#303841]">
       <div className="max-w-7xl mx-auto px-6">
         {/* Header */}
         <div className="max-w-2xl mb-16">
-          <div className="inline-flex items-center gap-2 px-3 py-1 bg-[#f5c518]/10 border border-[#f5c518]/20 rounded-full text-xs text-[#92400e] dark:text-[#f5c518] mb-5">
+          <div className="inline-flex items-center gap-2 px-3 py-1 bg-[#FFC717]/10 border border-[#FFC717]/20 rounded-full text-xs text-[#303841] dark:text-[#FFC717] mb-5">
             Solutions Suite
           </div>
           <h2 className="text-4xl md:text-5xl font-black text-[#303841] dark:text-white mb-4 leading-tight">
@@ -77,14 +77,14 @@ export default function Solutions() {
             <Link
               key={s.title}
               href={s.href}
-              className="group relative p-6 bg-[#EEEEEE] dark:bg-[#303841] border border-[#D4D4D4] dark:border-[#3A4750] rounded-xl
-                         hover:border-[#f5c518]/50 dark:hover:border-[#f5c518]/30
+              className="group relative p-6 bg-[#EEEEEE] dark:bg-[#3A4750] border border-[#D4D4D4] dark:border-[#445060] rounded-xl
+                         hover:border-[#FFC717]/50 dark:hover:border-[#FFC717]/30
                          hover:-translate-y-1.5 hover:shadow-lg dark:hover:shadow-none
-                         transition-all duration-300 hover:bg-white dark:hover:bg-[#3A4750]
+                         transition-all duration-300 hover:bg-white dark:hover:bg-[#445060]
                          shadow-sm dark:shadow-none"
             >
               {/* Icon */}
-              <div className="w-10 h-10 rounded-lg bg-[#f0f0f0] dark:bg-[#3A4750] flex items-center justify-center text-xl mb-4 group-hover:bg-[#f5c518]/10 transition-colors">
+              <div className="w-10 h-10 rounded-lg bg-[#f0f0f0] dark:bg-[#445060] flex items-center justify-center text-xl mb-4 group-hover:bg-[#FFC717]/10 transition-colors">
                 {s.icon}
               </div>
 
@@ -100,7 +100,7 @@ export default function Solutions() {
                 {s.tags.map((tag) => (
                   <span
                     key={tag}
-                    className="px-2 py-0.5 bg-[#f0f0f0] dark:bg-[#3A4750] rounded text-xs text-[#3A4750] dark:text-[#7A8E98]"
+                    className="px-2 py-0.5 bg-[#f0f0f0] dark:bg-[#445060] rounded text-xs text-[#3A4750] dark:text-[#A0B0BA]"
                   >
                     {tag}
                   </span>

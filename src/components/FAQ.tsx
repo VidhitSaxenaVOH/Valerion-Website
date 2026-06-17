@@ -1,4 +1,4 @@
-﻿"use client";
+"use client";
 
 import { useState } from "react";
 import { Plus } from "lucide-react";
@@ -6,32 +6,52 @@ import { motion, AnimatePresence } from "framer-motion";
 
 const faqs = [
   {
-    q: "What makes Valerion Health different from other RCM vendors?",
-    a: "We combine onshore client management with offshore execution — you get the responsiveness of a US-based team with the cost efficiency of a global workforce. Every client has a dedicated account manager, not a rotating support queue.",
+    q: "What is healthcare revenue cycle management (RCM) outsourcing?",
+    a: "Healthcare RCM outsourcing means partnering with an external company to manage the financial processes tied to patient care — including medical coding, billing, claims submission, denial management, and payment posting. Rather than maintaining a fully in-house team, healthcare organizations outsource these functions to specialists who bring certified expertise, scalable capacity, and operational efficiency. The goal is to protect revenue, reduce administrative burden, and ensure compliance across the entire billing lifecycle.",
   },
   {
-    q: "How long does onboarding typically take?",
-    a: "Our standard onboarding SLA is 48–72 hours for most practices. We handle EHR integration, payer credential validation, and workflow configuration before you ever see a claim go out.",
+    q: "What types of healthcare organizations can benefit from RCM outsourcing?",
+    a: "RCM outsourcing benefits a wide range of healthcare organizations — from large hospital systems and multi-specialty physician groups to independent clinics, provider offices, and critical access or rural health facilities. Any organization dealing with coding complexity, staffing constraints, denial rates, or billing inefficiencies can improve performance through the right outsourcing partnership.",
   },
   {
-    q: "Is my patient data safe with Valerion?",
-    a: "Absolutely. We are HIPAA-compliant and ISO 27001 certified. All data is encrypted at rest and in transit, with role-based access controls and full audit trails.",
+    q: "How does outsourcing medical coding reduce claim denials?",
+    a: "Certified medical coders bring specialized knowledge of ICD-10, CPT, and payer-specific requirements that reduce the likelihood of coding errors at the source. Regular audits, real-time accuracy checks, and proactive denial prevention processes help catch issues before claims are submitted — resulting in fewer rejections and faster reimbursements.",
   },
   {
-    q: "Do you work with small independent practices?",
-    a: "Yes. We serve practices of all sizes — from solo physicians to large health systems. Our pricing scales with your volume, so smaller practices get enterprise-grade RCM without enterprise-level costs.",
+    q: "What is the difference between onshore and offshore RCM outsourcing?",
+    a: "Onshore outsourcing uses domestic specialists who provide consultative expertise, direct client communication, and high-touch service. Offshore outsourcing leverages global teams to optimize workflows and reduce operational costs. An integrated model — like Valerion Health's — combines both, giving healthcare organizations the benefits of local expertise and cost efficiency without sacrificing quality or responsiveness.",
   },
   {
-    q: "What specialties do your coders cover?",
-    a: "Our certified coders specialize in 30+ medical specialties including surgery, orthopedics, cardiology, primary care, behavioral health, radiology, and more.",
+    q: "How does Valerion Health ensure HIPAA compliance and patient data security?",
+    a: "Valerion Health is fully HIPAA compliant and ISO 27001 certified. Specific data privacy and security measures are in place across all operations to ensure the confidentiality, integrity, and protection of patient health information. These standards apply to both onshore and offshore delivery teams.",
   },
   {
-    q: "Can I keep my existing EHR system?",
-    a: "Yes. We are EHR-agnostic and have integrations with Epic, Athenahealth, eClinicalWorks, Kareo, DrChrono, and many others. If we haven't worked with your system, we'll build the integration.",
+    q: "What turnaround times can I expect for medical coding and data management services?",
+    a: "For electronic data management, Valerion Health delivers over 98% accuracy with a 24-hour turnaround on patient data access. Coding and billing turnaround times are calibrated to each client's operational requirements and are defined as part of the engagement setup.",
   },
   {
-    q: "Is there a long-term contract required?",
-    a: "No. We offer month-to-month agreements because we believe our results should be the reason you stay — not a contract.",
+    q: "How do I know if outsourcing RCM is more cost-effective than hiring in-house staff?",
+    a: "Building an in-house RCM team requires recruiting, training, and retaining certified coders, auditors, and billing specialists — a process that is both expensive and time-intensive, particularly given current domestic staffing challenges. Outsourcing eliminates those costs while providing immediate access to experienced, credentialed professionals. It also reduces cost-to-collect and improves financial performance across the revenue cycle.",
+  },
+  {
+    q: "What credentials do Valerion Health's medical coders hold?",
+    a: "All of Valerion Health's medical coders are certified through AAPC (American Association of Professional Coders), AHIMA (American Health Information Management Association), or ACDIS (Association of Clinical Documentation Integrity Specialists). As a standard practice, we work with coders who have a minimum of three years of coding experience and a verified track record.",
+  },
+  {
+    q: "Can Valerion Health integrate with my existing EMR or practice management system?",
+    a: "Yes. Valerion Health's RCM analytics dashboard is designed to integrate with your existing EMR, providing daily updates on charges, payments, denials, adjustments, and A/R without requiring you to replace your current technology stack.",
+  },
+  {
+    q: "What is Clinical Documentation Improvement (CDI) and why does it matter?",
+    a: "CDI is the process of ensuring that clinical documentation accurately reflects the care a patient received — and that it supports appropriate billing and compliance. Gaps between clinical notes and coded claims can result in underpayment, audit risk, and poor quality reporting. A CDI program closes those gaps to protect revenue and ensure documentation integrity.",
+  },
+  {
+    q: "How quickly can Valerion Health get started with my organization?",
+    a: "Once you reach out, someone from the Valerion Health team will connect with you within 48 hours to begin the discovery process. Implementation timelines vary based on the scope of services, but solutions are designed to be easy to adopt with minimal disruption to your existing operations.",
+  },
+  {
+    q: "What factors should I evaluate when choosing a healthcare outsourcing partner?",
+    a: "Key factors include: relevant healthcare expertise and certifications, the provider's track record with similar organizations, turnaround time commitments, reporting transparency, compliance credentials (HIPAA, ISO), the ability to offer both onshore and offshore delivery, and a demonstrated willingness to tailor solutions to your specific needs rather than applying a generic model.",
   },
 ];
 
@@ -39,7 +59,7 @@ export default function FAQ() {
   const [open, setOpen] = useState<number | null>(0);
 
   return (
-    <section className="py-28 bg-white dark:bg-[#0a0a0a]">
+    <section className="py-16 bg-[#F5F5F5] dark:bg-[#3A4750]">
       <div className="max-w-3xl mx-auto px-6">
         {/* Header */}
         <motion.div
@@ -49,11 +69,13 @@ export default function FAQ() {
           transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
           className="text-center mb-14"
         >
-          <div className="inline-flex items-center gap-2 px-3 py-1 bg-[#f5c518]/10 border border-[#f5c518]/20 rounded-full text-xs text-[#92400e] dark:text-[#f5c518] mb-5">
-            FAQ
+          <div className="inline-flex items-center gap-2 px-3 py-1 bg-[#FFC717]/10 border border-[#FFC717]/20 rounded-full text-xs text-[#303841] dark:text-[#FFC717] mb-5">
+            Frequently Asked Questions
           </div>
-          <h2 className="text-4xl md:text-5xl font-black text-[#303841] dark:text-white">
-            Common Questions
+          <h2 className="text-4xl md:text-5xl font-black text-[#303841] dark:text-[#EEEEEE]">
+            Common Questions About
+            <br />
+            <span className="text-[#FFC717]">Healthcare Outsourcing</span>
           </h2>
         </motion.div>
 
@@ -73,11 +95,11 @@ export default function FAQ() {
                 initial={{ opacity: 0, y: 12 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
-                transition={{ duration: 0.4, delay: 0.1 + i * 0.05 }}
+                transition={{ duration: 0.4, delay: 0.1 + i * 0.04 }}
                 className={`border rounded-xl overflow-hidden transition-colors duration-300 ${
                   isOpen
-                    ? "border-[#f5c518]/25 bg-[#EEEEEE] dark:bg-[#303841]"
-                    : "border-[#e4e4e7] dark:border-[#445060] bg-[#F6F6F6] dark:bg-[#303841] hover:border-[#d4d4d8] dark:hover:border-[#2a2a2a]"
+                    ? "border-[#FFC717]/25 bg-white dark:bg-[#303841]"
+                    : "border-[#E4E4E4] dark:border-[#445060] bg-white dark:bg-[#445060] hover:border-[#D4D4D4] dark:hover:border-[#556070]"
                 }`}
               >
                 <button
@@ -86,7 +108,9 @@ export default function FAQ() {
                 >
                   <span
                     className={`text-sm font-semibold transition-colors duration-200 ${
-                      isOpen ? "text-[#303841] dark:text-white" : "text-[#303841] dark:text-[#C8D2D8] group-hover:text-[#303841] dark:group-hover:text-white"
+                      isOpen
+                        ? "text-[#303841] dark:text-[#EEEEEE]"
+                        : "text-[#303841] dark:text-[#C8D2D8] group-hover:text-[#303841] dark:group-hover:text-[#EEEEEE]"
                     }`}
                   >
                     {faq.q}
@@ -94,7 +118,7 @@ export default function FAQ() {
                   <motion.span
                     animate={{ rotate: isOpen ? 45 : 0 }}
                     transition={{ duration: 0.2, ease: "easeOut" }}
-                    className="shrink-0 text-[#f5c518] inline-flex"
+                    className="shrink-0 text-[#FFC717] inline-flex"
                   >
                     <Plus size={15} />
                   </motion.span>
@@ -109,7 +133,7 @@ export default function FAQ() {
                       transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
                       className="overflow-hidden"
                     >
-                      <div className="px-6 pb-6 text-sm text-[#3A4750] dark:text-[#A0B0BA] leading-relaxed border-t border-[#e4e4e7] dark:border-[#3A4750] pt-4">
+                      <div className="px-6 pb-6 text-sm text-[#3A4750] dark:text-[#A0B0BA] leading-relaxed border-t border-[#E4E4E4] dark:border-[#3A4750] pt-4">
                         {faq.a}
                       </div>
                     </motion.div>

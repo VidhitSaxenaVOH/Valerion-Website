@@ -1,149 +1,33 @@
-﻿"use client";
+"use client";
 
-import { useState, useEffect, useRef, useCallback } from "react";
+import { useState, useEffect, useRef } from "react";
 import Link from "next/link";
-import { ArrowRight, Shield, TrendingUp, Clock, CheckCircle } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
 import { useTheme } from "./ThemeProvider";
+import MetricsStrip from "./MetricsStrip";
 
-/* ─── Rotating words ─────────────────────────────────── */
-const rotatingWords = ["Management,", "Accuracy,", "Efficiency,", "Compliance,"];
+const rotatingWords = ["Coding Errors", "Claim Denials", "Revenue Leakage", "Compliance Risk", "Staffing Gaps", "Billing Backlogs"];
 
-/* ─── Metrics ────────────────────────────────────────── */
-const metrics = [
-  { prefix: "",  countTo: 98.4, suffix: "%",  decimals: 1, label: "Clean Claim Rate",     icon: TrendingUp  },
-  { prefix: "-", countTo: 89,   suffix: "%",  decimals: 0, label: "Denial Reduction",     icon: CheckCircle },
-  { prefix: "",  countTo: 99.7, suffix: "%",  decimals: 1, label: "Coding Accuracy",      icon: Shield      },
-  { prefix: "",  countTo: 24,   suffix: "hr", decimals: 0, label: "Turnaround Time",      icon: Clock       },
-  { prefix: "$", countTo: 2,    suffix: "B+", decimals: 0, label: "Revenue Recovered",    icon: TrendingUp  },
-  { prefix: "",  countTo: 200,  suffix: "+",  decimals: 0, label: "Organizations Served", icon: CheckCircle },
-];
+const demoGifUrl = "https://voh-tool-assets-654240962242-ap-south-1-an.s3.ap-south-1.amazonaws.com/valerion+reel_1.gif"; // ← paste your demo GIF URL here
 
-/* ─── Marquee clients ─────────────────────────────────── */
 const marqueeItems = [
-  "Critical Access Hospitals",
-  "Rural Health Networks",
-  "Independent Physician Practices",
-  "Specialty Clinics",
-  "Physician Groups",
-  "Small Health Systems",
-  "Multi-Specialty Practices",
-  "Outpatient Surgery Centers",
+  "Medical Coding",
+  "Billing Solutions",
+  "Auditing Solutions",
+  "CDI",
+  "Risk Adjustment & HCC",
+  "RCM Analytics",
 ];
 
-/* ─── Count-up hook ───────────────────────────────────── */
-function useCountUp(target: number, decimals: number, duration = 1800) {
-  const [val, setVal] = useState(0);
-  const started = useRef(false);
-
-  const run = useCallback(() => {
-    if (started.current) return;
-    started.current = true;
-    const start = performance.now();
-    const tick = (now: number) => {
-      const p = Math.min((now - start) / duration, 1);
-      const eased = 1 - Math.pow(1 - p, 3);
-      setVal(parseFloat((eased * target).toFixed(decimals)));
-      if (p < 1) requestAnimationFrame(tick);
-    };
-    requestAnimationFrame(tick);
-  }, [target, decimals, duration]);
-
-  return { val, run };
-}
-
-/* ─── Single metric card ─────────────────────────────── */
-function MetricCard({
-  metric,
-  index,
-}: {
-  metric: (typeof metrics)[0];
-  index: number;
-}) {
-  const { val, run } = useCountUp(metric.countTo, metric.decimals);
-  const ref = useRef<HTMLDivElement>(null);
-  const [complete, setComplete] = useState(false);
-
-  useEffect(() => {
-    const el = ref.current;
-    if (!el) return;
-    const obs = new IntersectionObserver(
-      ([e]) => {
-        if (e.isIntersecting) {
-          run();
-          setTimeout(() => setComplete(true), 1900);
-        }
-      },
-      { threshold: 0.3 }
-    );
-    obs.observe(el);
-    return () => obs.disconnect();
-  }, [run]);
-
-  const Icon = metric.icon;
-
-  return (
-    <motion.div
-      ref={ref}
-      initial={{ opacity: 0, y: 28 }}
-      animate={{ opacity: 1, y: 0 }}
-      transition={{ duration: 0.6, delay: 0.8 + index * 0.08, ease: [0.22, 1, 0.36, 1] }}
-      className="group relative flex flex-col items-center gap-2.5 px-3 py-6 rounded-2xl cursor-default overflow-hidden
-                 bg-black/[0.04] dark:bg-white/[0.025] border border-black/[0.08] dark:border-white/[0.07]
-                 hover:-translate-y-2 hover:shadow-[0_16px_48px_rgba(245,197,24,0.13)]
-                 transition-all duration-300"
-    >
-      {/* Top shimmer line — appears on hover */}
-      <div
-        className="absolute inset-x-0 top-0 h-px opacity-0 group-hover:opacity-100 transition-opacity duration-300"
-        style={{ background: "linear-gradient(90deg, transparent, rgba(245,197,24,0.95) 50%, transparent)" }}
-      />
-
-      {/* Bottom radial glow */}
-      <div
-        className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none"
-        style={{ background: "radial-gradient(ellipse 90% 55% at 50% 120%, rgba(245,197,24,0.14) 0%, transparent 70%)" }}
-      />
-
-      {/* Yellow border overlay on hover */}
-      <div className="absolute inset-0 rounded-2xl pointer-events-none border border-[#f5c518]/0 group-hover:border-[#f5c518]/35 transition-colors duration-300" />
-
-      <Icon
-        size={12}
-        className="text-[#3A4750] dark:text-[#667880] group-hover:text-[#f5c518]/70 transition-colors duration-300"
-      />
-
-      {/* Number — pulses once when count-up lands */}
-      <motion.div
-        className="text-[1.7rem] font-black tabular-nums leading-none
-                   text-[#303841] dark:text-white group-hover:text-[#f5c518] transition-colors duration-300"
-        animate={complete ? { scale: [1, 1.12, 1] } : {}}
-        transition={{ duration: 0.38, ease: "easeOut" }}
-      >
-        {metric.prefix}
-        {metric.decimals > 0 ? val.toFixed(metric.decimals) : Math.floor(val)}
-        {metric.suffix}
-      </motion.div>
-
-      <div className="text-[8.5px] text-[#3A4750] dark:text-[#7A8E98] group-hover:text-[#888] text-center leading-snug
-                      transition-colors duration-300 font-semibold uppercase tracking-widest">
-        {metric.label}
-      </div>
-    </motion.div>
-  );
-}
-
-/* ─── Main Hero ───────────────────────────────────────── */
 export default function Hero() {
   const [wordIndex, setWordIndex] = useState(0);
   const [mousePos, setMousePos] = useState({ x: 50, y: 40 });
   const rafRef = useRef<number | null>(null);
   const targetPos = useRef({ x: 50, y: 40 });
   const { theme } = useTheme();
-
   const isDark = theme === "dark";
 
-  /* Smooth mouse spotlight */
   useEffect(() => {
     const onMove = (e: MouseEvent) => {
       targetPos.current = {
@@ -166,118 +50,71 @@ export default function Hero() {
     };
   }, []);
 
-  /* Rotating words */
   useEffect(() => {
-    const id = setInterval(() => {
-      setWordIndex((i) => (i + 1) % rotatingWords.length);
-    }, 2400);
+    const id = setInterval(() => setWordIndex((i) => (i + 1) % rotatingWords.length), 2400);
     return () => clearInterval(id);
   }, []);
 
   return (
-    <section className="relative min-h-screen flex flex-col items-center justify-center overflow-hidden select-none">
+    <section className="relative min-h-screen flex flex-col items-center overflow-hidden select-none">
 
-      {/* ── Static background ── */}
-      <div
-        className="absolute inset-0"
-        style={{
-          background: isDark ? "#0a0a0a" : "#ffffff",
-          transition: "background 0.35s ease",
-        }}
-      />
-
-      {/* Animated blobs — yellow glows on slate dark, subtle on light */}
+      {/* ── Backgrounds ── */}
+      <div className="absolute inset-0" style={{ background: isDark ? "#303841" : "#ffffff", transition: "background 0.35s ease" }} />
       <div
         className="absolute top-[-20%] left-[-10%] w-[700px] h-[700px] rounded-full pointer-events-none"
-        style={{
-          background: "radial-gradient(circle, #FFC717 0%, transparent 70%)",
-          animation: "blob 12s ease-in-out infinite",
-          filter: "blur(70px)",
-          opacity: isDark ? 0.28 : 0.13,
-          transition: "opacity 0.35s ease",
-        }}
+        style={{ background: "radial-gradient(circle, #FFC717 0%, transparent 70%)", animation: "blob 12s ease-in-out infinite", filter: "blur(70px)", opacity: isDark ? 0.20 : 0.13, transition: "opacity 0.35s ease" }}
       />
       <div
         className="absolute bottom-[-10%] right-[-5%] w-[550px] h-[550px] rounded-full pointer-events-none"
-        style={{
-          background: "radial-gradient(circle, #FFC717 0%, transparent 70%)",
-          animation: "blob2 15s ease-in-out infinite",
-          filter: "blur(85px)",
-          opacity: isDark ? 0.20 : 0.09,
-          transition: "opacity 0.35s ease",
-        }}
+        style={{ background: "radial-gradient(circle, #FFC717 0%, transparent 70%)", animation: "blob2 15s ease-in-out infinite", filter: "blur(85px)", opacity: isDark ? 0.14 : 0.09, transition: "opacity 0.35s ease" }}
       />
-
-      {/* Mouse spotlight */}
       <div
         className="absolute inset-0 pointer-events-none transition-none"
-        style={{
-          background: `radial-gradient(ellipse 55% 45% at ${mousePos.x}% ${mousePos.y}%, rgba(245,197,24,${isDark ? 0.18 : 0.08}) 0%, transparent 70%)`,
-        }}
+        style={{ background: `radial-gradient(ellipse 55% 45% at ${mousePos.x}% ${mousePos.y}%, rgba(245,197,24,${isDark ? 0.18 : 0.08}) 0%, transparent 70%)` }}
       />
-
-      {/* Grid — slightly more visible in light mode */}
       <div
         className="absolute inset-0 pointer-events-none"
-        style={{
-          backgroundImage:
-            "linear-gradient(rgba(245,197,24,1) 1px, transparent 1px), linear-gradient(90deg, rgba(245,197,24,1) 1px, transparent 1px)",
-          backgroundSize: "72px 72px",
-          opacity: isDark ? 0.04 : 0.025,
-          transition: "opacity 0.35s ease",
-        }}
+        style={{ backgroundImage: "linear-gradient(rgba(245,197,24,1) 1px, transparent 1px), linear-gradient(90deg, rgba(245,197,24,1) 1px, transparent 1px)", backgroundSize: "72px 72px", opacity: isDark ? 0.04 : 0.025, transition: "opacity 0.35s ease" }}
       />
-
-      {/* Edge vignette */}
       <div
         className="absolute inset-0 pointer-events-none"
-        style={{
-          background: isDark
-            ? "radial-gradient(ellipse 120% 120% at 50% 50%, transparent 35%, rgba(10,10,10,0.88) 100%)"
-            : "radial-gradient(ellipse 120% 120% at 50% 50%, transparent 35%, rgba(255,255,255,0.85) 100%)",
-          transition: "background 0.35s ease",
-        }}
+        style={{ background: isDark ? "radial-gradient(ellipse 120% 120% at 50% 50%, transparent 35%, rgba(48,56,65,0.92) 100%)" : "radial-gradient(ellipse 120% 120% at 50% 50%, transparent 35%, rgba(255,255,255,0.85) 100%)", transition: "background 0.35s ease" }}
       />
 
-      {/* ── Content ── */}
-      <div className="relative z-10 w-full max-w-7xl mx-auto px-6 pt-32 pb-10 flex flex-col items-center text-center">
+      {/* ── Above-fold: fills one screen ── */}
+      <div className="relative z-10 flex-1 w-full flex flex-col items-center justify-center max-w-7xl mx-auto px-6 pt-24 pb-8 text-center">
 
         {/* Badge */}
         <motion.div
           initial={{ opacity: 0, y: -16 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.55, ease: "easeOut" }}
-          className="mb-10 flex items-center gap-2 px-4 py-1.5
+          className="mb-5 flex items-center gap-2 px-4 py-1.5
                      bg-black/[0.04] dark:bg-white/[0.04] backdrop-blur-sm border border-black/[0.08] dark:border-white/[0.08]
                      rounded-full text-xs text-[#3A4750] dark:text-[#B0BFC8] cursor-default"
         >
-          <span className="w-1.5 h-1.5 rounded-full bg-[#f5c518]"
-                style={{ animation: "pulse-ring 2s ease-out infinite" }} />
+          <span className="w-1.5 h-1.5 rounded-full bg-[#f5c518]" style={{ animation: "pulse-ring 2s ease-out infinite" }} />
           Trusted by 200+ healthcare organizations across the US
           <ArrowRight size={11} className="text-[#f5c518]" />
         </motion.div>
 
         {/* Headline */}
-        <div className="mb-8 overflow-visible" style={{ fontFamily: '"Helvetica Neue", Helvetica, Arial, sans-serif' }}>
-          {/* Line 1 */}
-          <div className="overflow-hidden">
-            <motion.div
-              initial={{ y: 90, opacity: 0 }}
-              animate={{ y: 0, opacity: 1 }}
-              transition={{ duration: 0.85, delay: 0.08, ease: [0.16, 1, 0.3, 1] }}
-              className="text-[clamp(2.5rem,5.5vw,4.5rem)] font-extrabold leading-[0.9] tracking-tight text-[#303841] dark:text-white"
-            >
-              Revenue Cycle
-            </motion.div>
-          </div>
+        <div className="mb-5">
+          <motion.div
+            initial={{ y: 32, opacity: 0 }}
+            animate={{ y: 0, opacity: 1 }}
+            transition={{ duration: 0.85, delay: 0.08, ease: [0.16, 1, 0.3, 1] }}
+            className="text-[clamp(2rem,4.5vw,4rem)] font-extrabold leading-tight tracking-tight text-[#303841] dark:text-white"
+          >
+            Protect Revenue from
+          </motion.div>
 
-          {/* Line 2 — rotating word with shimmer */}
-          <div className="overflow-hidden flex justify-center">
+          <div className="flex justify-center mt-1">
             <motion.div
-              initial={{ y: 90, opacity: 0 }}
+              initial={{ y: 32, opacity: 0 }}
               animate={{ y: 0, opacity: 1 }}
               transition={{ duration: 0.85, delay: 0.18, ease: [0.16, 1, 0.3, 1] }}
-              className="text-[clamp(2.5rem,5.5vw,4.5rem)] font-extrabold leading-[0.9] tracking-tight"
+              className="text-[clamp(2rem,4.5vw,4rem)] font-extrabold leading-tight tracking-tight"
             >
               <AnimatePresence mode="wait">
                 <motion.span
@@ -301,18 +138,6 @@ export default function Hero() {
               </AnimatePresence>
             </motion.div>
           </div>
-
-          {/* Line 3 */}
-          <div className="overflow-hidden">
-            <motion.div
-              initial={{ y: 90, opacity: 0 }}
-              animate={{ y: 0, opacity: 1 }}
-              transition={{ duration: 0.85, delay: 0.28, ease: [0.16, 1, 0.3, 1] }}
-              className="text-[clamp(2.5rem,5.5vw,4.5rem)] font-extrabold leading-[0.9] tracking-tight text-[#303841] dark:text-white"
-            >
-              Redefined.
-            </motion.div>
-          </div>
         </div>
 
         {/* Subtext */}
@@ -320,10 +145,9 @@ export default function Hero() {
           initial={{ opacity: 0, y: 18 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.65, delay: 0.42, ease: [0.22, 1, 0.36, 1] }}
-          className="max-w-lg text-lg text-[#3A4750] dark:text-[#8EA0AA] leading-relaxed mb-10"
+          className="max-w-xl text-base text-[#3A4750] dark:text-[#8EA0AA] leading-relaxed mb-7"
         >
-          Onshore expertise meets offshore efficiency. We protect your revenue,
-          eliminate denials, and ensure compliance — so you can focus on care.
+          End-to-end RCM — medical coding, CDI, auditing, HIM, risk adjustment &amp; analytics. Cut denials, close DNFB faster, and reclaim lost revenue with 99.7% coding accuracy.
         </motion.p>
 
         {/* CTA buttons */}
@@ -331,96 +155,118 @@ export default function Hero() {
           initial={{ opacity: 0, y: 18 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6, delay: 0.52, ease: [0.22, 1, 0.36, 1] }}
-          className="flex flex-col sm:flex-row items-center gap-4 mb-16"
+          className="flex flex-col sm:flex-row items-center gap-4"
         >
           <Link
             href="/contact#demo"
-            className="group relative flex items-center gap-2 px-8 py-4 rounded-xl
-                       font-bold text-base text-black overflow-hidden
-                       transition-all duration-200 hover:scale-[1.04] active:scale-[0.97]"
-            style={{
-              background: "linear-gradient(135deg, #f5c518 0%, #e0a800 100%)",
-              boxShadow: "0 0 0 0 rgba(245,197,24,0.4), 0 4px 24px rgba(245,197,24,0.25)",
-              animation: "pulse-ring 2.5s ease-out infinite",
-            }}
+            className="group relative flex items-center gap-2 px-8 py-4 rounded-xl font-bold text-base text-black overflow-hidden transition-all duration-200 hover:scale-[1.04] active:scale-[0.97]"
+            style={{ background: "linear-gradient(135deg, #f5c518 0%, #e0a800 100%)", boxShadow: "0 0 0 0 rgba(245,197,24,0.4), 0 4px 24px rgba(245,197,24,0.25)", animation: "pulse-ring 2.5s ease-out infinite" }}
           >
             <span className="relative z-10">Book a Demo</span>
             <ArrowRight size={15} className="relative z-10 group-hover:translate-x-0.5 transition-transform" />
-            {/* Shine sweep */}
             <span className="absolute inset-0 -skew-x-12 translate-x-[-110%] group-hover:translate-x-[110%] transition-transform duration-500 bg-white/20" />
           </Link>
 
           <Link
             href="/solutions"
-            className="flex items-center gap-2 px-8 py-4 rounded-xl
-                       border border-[#c4c4c8] dark:border-white/[0.1]
-                       text-[#3A4750] dark:text-[#999] text-base
-                       hover:border-[#f5c518]/60 hover:text-[#303841] dark:hover:text-white
-                       transition-all duration-200 bg-white/60 dark:bg-white/[0.02]"
+            className="group flex items-center gap-2 px-8 py-4 rounded-xl font-bold text-base
+                       border-2 border-[#FFC717]/70 dark:border-[#FFC717]/60
+                       text-[#303841] dark:text-[#FFC717]
+                       hover:bg-[#FFC717]/10 hover:border-[#FFC717]
+                       transition-all duration-200 hover:scale-[1.03] active:scale-[0.97]"
           >
-            Explore Solutions
+            Revenue Leak Calculator
           </Link>
         </motion.div>
-
-        {/* Metric cards */}
-        <div className="w-full max-w-4xl">
-          {/* Divider */}
-          <motion.div
-            initial={{ scaleX: 0, opacity: 0 }}
-            animate={{ scaleX: 1, opacity: 1 }}
-            transition={{ duration: 0.8, delay: 0.7 }}
-            className="relative h-px w-full mb-8 origin-center"
-          >
-            <div className="absolute inset-0 bg-[#e4e4e7] dark:bg-[#3A4750]" />
-            <div className="absolute inset-0"
-                 style={{ background: "linear-gradient(90deg, transparent 0%, rgba(245,197,24,0.5) 50%, transparent 100%)" }} />
-          </motion.div>
-
-          <div className="grid grid-cols-3 md:grid-cols-6 gap-4">
-            {metrics.map((m, i) => (
-              <MetricCard key={m.label} metric={m} index={i} />
-            ))}
-          </div>
-
-          {/* Trust row */}
-          <motion.div
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            transition={{ duration: 0.6, delay: 1.3 }}
-            className="flex flex-wrap items-center justify-center gap-x-5 gap-y-2 mt-7 text-[11px] text-[#3A4750] dark:text-[#8EA0AA]"
-          >
-            <span className="flex items-center gap-1.5">
-              <Shield size={11} className="text-[#f5c518]/70" />HIPAA Compliant
-            </span>
-            <span className="text-[#d4d4d8] dark:text-[#2a2a2a]">·</span>
-            <span className="flex items-center gap-1.5">
-              <Shield size={11} className="text-[#f5c518]/70" />ISO 27001 Certified
-            </span>
-            <span className="text-[#d4d4d8] dark:text-[#2a2a2a]">·</span>
-            <span>20+ Years of Experience</span>
-            <span className="text-[#d4d4d8] dark:text-[#2a2a2a]">·</span>
-            <span>No Long-Term Contract Required</span>
-          </motion.div>
-        </div>
       </div>
 
-      {/* ── Marquee ── */}
-      <motion.div
-        initial={{ opacity: 0 }}
-        animate={{ opacity: 1 }}
-        transition={{ duration: 0.6, delay: 1.4 }}
-        className="relative z-10 w-full border-t border-[#e4e4e7] dark:border-[#303841] py-4 overflow-hidden mt-4"
-      >
-        <div className="flex gap-12 w-max"
-             style={{ animation: "marquee 22s linear infinite" }}>
+      {/* ── Below-fold: GIF + MetricsStrip ── */}
+      <div className="relative z-10 w-full max-w-5xl mx-auto px-6 pb-8">
+
+        {/* Demo GIF card */}
+        <motion.div
+          initial={{ opacity: 0, y: 28 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.7, delay: 0.65, ease: [0.22, 1, 0.36, 1] }}
+          className="mb-2"
+        >
+          <div
+            className="relative rounded-2xl overflow-hidden shadow-xl dark:shadow-2xl dark:shadow-black/40"
+            style={{ border: isDark ? "1px solid rgba(255,199,23,0.25)" : "1px solid #D4D4D4" }}
+          >
+            {/* Top accent */}
+            <div className="absolute inset-x-0 top-0 h-px z-10" style={{ background: "linear-gradient(90deg, transparent, rgba(245,197,24,0.6), transparent)" }} />
+
+            {/* Browser bar */}
+            <div
+              className="flex items-center gap-2 px-4 py-3 border-b"
+              style={{ background: isDark ? "#445060" : "#F0F0F0", borderColor: isDark ? "#303841" : "#D4D4D4" }}
+            >
+              <div className="flex gap-1.5 flex-shrink-0">
+                <div className="w-2.5 h-2.5 rounded-full bg-[#d4d4d8] dark:bg-white/20" />
+                <div className="w-2.5 h-2.5 rounded-full bg-[#d4d4d8] dark:bg-white/20" />
+                <div className="w-2.5 h-2.5 rounded-full bg-[#d4d4d8] dark:bg-white/20" />
+              </div>
+              <div
+                className="ml-3 flex-1 rounded px-3 py-1 text-[11px]"
+                style={{ background: isDark ? "rgba(0,0,0,0.28)" : "#ebebeb", color: isDark ? "rgba(255,255,255,0.55)" : "#607882" }}
+              >
+                app.valerionhealth.com
+              </div>
+              <div className="flex items-center gap-1.5 flex-shrink-0">
+                <motion.span
+                  className="w-1.5 h-1.5 rounded-full bg-[#FFC717] inline-block"
+                  animate={{ scale: [1, 1.4, 1], opacity: [1, 0.6, 1] }}
+                  transition={{ duration: 1.8, repeat: Infinity }}
+                />
+                <span className="text-[10px] text-[#FFC717]/70 font-medium">Live</span>
+              </div>
+            </div>
+
+            {/* GIF or placeholder */}
+            <div
+              className="relative aspect-video overflow-hidden"
+              style={{ background: isDark ? "#3A4750" : "#EEEEEE" }}
+            >
+              {demoGifUrl ? (
+                // eslint-disable-next-line @next/next/no-img-element
+                <img
+                  src={demoGifUrl}
+                  alt="Valerion Health Platform Demo"
+                  className="w-full h-full object-cover"
+                  draggable={false}
+                />
+              ) : (
+                <div className="flex flex-col items-center justify-center h-full gap-4 text-center px-8">
+                  <div className="w-16 h-16 rounded-2xl bg-[#FFC717]/10 border border-[#FFC717]/20 flex items-center justify-center">
+                    <span className="text-2xl font-black text-[#FFC717]">▶</span>
+                  </div>
+                  <div className="text-[#303841] dark:text-[#EEEEEE] font-bold text-lg">Platform Demo</div>
+                  <div className="text-xs text-[#607882] dark:text-[#A0B0BA] border border-dashed border-[#D4D4D4] dark:border-[#445060] rounded-lg px-4 py-2">
+                    Set <code className="text-[#FFC717]">demoGifUrl</code> in Hero.tsx to show your demo
+                  </div>
+                </div>
+              )}
+            </div>
+          </div>
+        </motion.div>
+
+        {/* Metrics strip */}
+        <MetricsStrip />
+      </div>
+
+      {/* ── Ticker — full width ── */}
+      <div className="relative z-10 w-full border-t border-[#E4E4E4] dark:border-[#445060] py-4 overflow-hidden">
+        <div className="flex gap-12 w-max" style={{ animation: "marquee 22s linear infinite" }}>
           {[...marqueeItems, ...marqueeItems].map((item, i) => (
-            <span key={i} className="text-xs text-[#3A4750] dark:text-[#556068] whitespace-nowrap flex items-center gap-3">
-              <span className="w-1 h-1 rounded-full bg-[#f5c518]/40 inline-block" />
+            <span key={i} className="text-xs text-[#607882] dark:text-[#7A8E98] whitespace-nowrap flex items-center gap-3">
+              <span className="w-1 h-1 rounded-full bg-[#FFC717]/40 inline-block" />
               {item}
             </span>
           ))}
         </div>
-      </motion.div>
+      </div>
+
     </section>
   );
 }

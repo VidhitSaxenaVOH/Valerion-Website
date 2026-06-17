@@ -43,7 +43,7 @@ const features = [
 
 export default function WhyValerion() {
   return (
-    <section className="py-28 bg-white dark:bg-[#0a0a0a] relative overflow-hidden">
+    <section className="py-16 bg-[#F5F5F5] dark:bg-[#3A4750] relative overflow-hidden">
       {/* Ambient glow */}
       <div
         className="absolute inset-0 pointer-events-none"
@@ -64,7 +64,7 @@ export default function WhyValerion() {
               viewport={{ once: true }}
               transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
             >
-              <div className="inline-flex items-center gap-2 px-3 py-1 bg-[#f5c518]/10 border border-[#f5c518]/20 rounded-full text-xs text-[#92400e] dark:text-[#f5c518] mb-5">
+              <div className="inline-flex items-center gap-2 px-3 py-1 bg-[#FFC717]/10 border border-[#FFC717]/20 rounded-full text-xs text-[#303841] dark:text-[#FFC717] mb-5">
                 Why Valerion
               </div>
               <h2 className="text-4xl md:text-5xl font-black text-[#303841] dark:text-white mb-6 leading-tight">
@@ -114,7 +114,7 @@ export default function WhyValerion() {
             transition={{ duration: 0.65, delay: 0.15, ease: [0.22, 1, 0.36, 1] }}
             className="lg:pt-16"
           >
-            <div className="relative bg-[#EEEEEE] dark:bg-[#303841] border border-[#e4e4e7] dark:border-[#3A4750] rounded-2xl p-8 overflow-hidden shadow-sm dark:shadow-none">
+            <div className="relative bg-[#EEEEEE] dark:bg-[#303841] border border-[#D4D4D4] dark:border-[#445060] rounded-2xl p-8 overflow-hidden shadow-md dark:shadow-none">
               {/* Top shimmer */}
               <div
                 className="absolute inset-x-0 top-0 h-px"
@@ -149,7 +149,7 @@ export default function WhyValerion() {
                 ))}
               </div>
 
-              <div className="my-7 border-t border-[#e4e4e7] dark:border-[#3A4750]" />
+              <div className="my-7 border-t border-[#D4D4D4] dark:border-[#445060]" />
 
               <motion.div
                 initial={{ opacity: 0, y: 10 }}
@@ -162,7 +162,7 @@ export default function WhyValerion() {
                   {["JD", "SR", "KM", "TL"].map((init) => (
                     <div
                       key={init}
-                      className="w-9 h-9 rounded-full bg-[#f5c518]/15 border-2 border-white dark:border-[#111] flex items-center justify-center text-[11px] font-bold text-[#f5c518]"
+                      className="w-9 h-9 rounded-full bg-[#FFC717]/15 border-2 border-white dark:border-[#303841] flex items-center justify-center text-[11px] font-bold text-[#FFC717]"
                     >
                       {init}
                     </div>
