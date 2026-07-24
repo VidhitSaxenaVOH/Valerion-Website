@@ -1,19 +1,29 @@
 ﻿import Link from "next/link";
 import { ExternalLink, Mail, ArrowRight } from "lucide-react";
 
+/* Brand logo (per-theme) — sourced from the landing page */
+const LOGO_LIGHT = "https://voh-buckets.s3.ap-south-1.amazonaws.com/stage/1784035968322%3A0.368070313513583.png";
+const LOGO_DARK  = "https://voh-buckets.s3.ap-south-1.amazonaws.com/stage/1784033234719%3A0.4788670856336841.png";
+
+/* Kept in sync with the sitemap / Navbar */
 const links = {
   Solutions: [
+    { label: "NextCode.Ai", href: "/solutions/nextcode-ai" },
+    { label: "EDM", href: "/solutions/edm" },
     { label: "Medical Coding", href: "/solutions/medical-coding" },
     { label: "Billing Solutions", href: "/solutions/billing" },
     { label: "Auditing Solutions", href: "/solutions/auditing" },
-    { label: "CDI", href: "/solutions/cdi" },
-    { label: "Risk Adjustment", href: "/solutions/risk-adjustment" },
+    { label: "Clinical Documentation", href: "/solutions/cdi" },
+    { label: "Risk Adjustment & HCC", href: "/solutions/risk-adjustment" },
     { label: "RCM Analytics", href: "/solutions/analytics" },
   ],
   Company: [
-    { label: "Our Story", href: "/our-story" },
-    { label: "Careers", href: "/careers" },
-    { label: "Resources", href: "/resources" },
+    { label: "About", href: "/company/about" },
+    { label: "Leadership", href: "/company/leadership" },
+    { label: "Certificates", href: "/company/certificates" },
+    { label: "Careers", href: "/company/careers" },
+    { label: "Culture", href: "/company/culture" },
+    { label: "Company News", href: "/company/news" },
     { label: "Contact Us", href: "/contact" },
   ],
   Legal: [
@@ -52,13 +62,11 @@ export default function Footer() {
         <div className="grid grid-cols-2 md:grid-cols-4 gap-10 lg:gap-16">
           {/* Brand */}
           <div className="col-span-2 md:col-span-1">
-            <Link href="/" className="flex items-center gap-2 mb-4">
-              <div className="w-7 h-7 bg-[#f5c518] rounded-sm flex items-center justify-center">
-                <span className="text-black font-black text-xs">V</span>
-              </div>
-              <span className="font-bold text-[#303841] dark:text-white text-base">
-                valerion<span className="text-[#f5c518]">health</span>
-              </span>
+            <Link href="/" className="flex items-center mb-4" aria-label="Valerion Health — Home">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src={LOGO_LIGHT} alt="Valerion Health" width={150} height={30} className="h-7 w-auto object-contain block dark:hidden" draggable={false} />
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src={LOGO_DARK} alt="" aria-hidden="true" width={150} height={30} className="h-7 w-auto object-contain hidden dark:block" draggable={false} />
             </Link>
             <p className="text-sm text-[#3A4750] dark:text-[#7A8E98] leading-relaxed mb-5">
               Onshore Expertise, Offshore Efficiency. Protecting your revenue since 2004.
@@ -110,7 +118,7 @@ export default function Footer() {
           </p>
           <div className="flex items-center gap-4 text-xs text-[#607882] dark:text-[#667880]">
             <span className="flex items-center gap-1">
-              <span className="w-1.5 h-1.5 rounded-full bg-[#f5c518] animate-pulse" />
+              <span className="w-1.5 h-1.5 rounded-full bg-[#FFC717] animate-pulse" />
               HIPAA Compliant
             </span>
             <span>·</span>

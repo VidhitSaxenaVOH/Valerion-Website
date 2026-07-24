@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { motion } from "framer-motion";
+import SectionBadge from "./SectionBadge";
 
 export default function CTABanner() {
   return (
@@ -56,9 +57,7 @@ export default function CTABanner() {
             viewport={{ once: true }}
             transition={{ duration: 0.5, delay: 0.15 }}
           >
-            <div className="inline-flex items-center gap-2 px-3 py-1 bg-[#FFC717]/10 border border-[#FFC717]/20 rounded-full text-xs text-[#303841] dark:text-[#FFC717] mb-6">
-              Get Started
-            </div>
+            <SectionBadge className="mb-6">Get Started</SectionBadge>
           </motion.div>
 
           <motion.h2

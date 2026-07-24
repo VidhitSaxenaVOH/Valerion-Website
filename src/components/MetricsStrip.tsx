@@ -132,6 +132,10 @@ export default function MetricsStrip() {
           <Shield size={10} className="text-[#FFC717]/70" />ISO 27001 Certified
         </span>
         <span className="text-[#D4D4D4] dark:text-[#4A5760]">·</span>
+        <span className="flex items-center gap-1.5">
+          <Shield size={10} className="text-[#FFC717]/70" />SOC2 Type II Attested
+        </span>
+        <span className="text-[#D4D4D4] dark:text-[#4A5760]">·</span>
         <span>20+ Years of Experience</span>
         <span className="text-[#D4D4D4] dark:text-[#4A5760]">·</span>
         <span>No Long-Term Contract Required</span>

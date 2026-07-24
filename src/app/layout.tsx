@@ -1,10 +1,17 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import "./globals.css";
 import { ThemeProvider } from "@/components/ThemeProvider";
 
 export const metadata: Metadata = {
   title: "Valerion Health — Revenue Cycle Management",
   description: "Onshore Expertise, Offshore Efficiency. Valerion Health delivers end-to-end RCM solutions that protect your revenue, ensure compliance, and prevent denials.",
+};
+
+export const viewport: Viewport = {
+  width: "device-width",
+  initialScale: 1,
+  // Allow users to zoom — never lock accessibility scaling
+  maximumScale: 5,
 };
 
 export default function RootLayout({
@@ -19,6 +26,9 @@ export default function RootLayout({
       className="h-full antialiased"
     >
       <head>
+        {/* Warm up the connection to the demo-asset host so GIFs start sooner */}
+        <link rel="preconnect" href="https://voh-tool-assets-654240962242-ap-south-1-an.s3.ap-south-1.amazonaws.com" crossOrigin="" />
+        <link rel="dns-prefetch" href="https://voh-tool-assets-654240962242-ap-south-1-an.s3.ap-south-1.amazonaws.com" />
         {/* Prevent flash of wrong theme — runs before React hydrates */}
         <script
           dangerouslySetInnerHTML={{

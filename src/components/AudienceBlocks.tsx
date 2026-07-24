@@ -3,6 +3,7 @@
 import { useState, useEffect, useRef } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { Building2, Users, Stethoscope, MapPin } from "lucide-react";
+import SectionBadge from "./SectionBadge";
 
 const DURATION = 5000;
 
@@ -10,6 +11,7 @@ const audiences = [
   {
     icon: Building2,
     index: "01",
+    short: "Hospitals & Systems",
     type: "Hospitals & Health Systems",
     challenge:
       "Managing high-volume coding, billing, and compliance demands across departments strains internal teams and exposes revenue gaps.",
@@ -19,6 +21,7 @@ const audiences = [
   {
     icon: Users,
     index: "02",
+    short: "Physician Groups",
     type: "Physician Groups & Multi-Specialty Practices",
     challenge:
       "Denial rates, under-coded claims, and manual billing workflows are quietly eroding revenue while adding burden to your staff.",
@@ -28,6 +31,7 @@ const audiences = [
   {
     icon: Stethoscope,
     index: "03",
+    short: "Independent Clinics",
     type: "Independent Clinics & Provider Offices",
     challenge:
       "Limited internal resources make it difficult to keep pace with evolving coding requirements, compliance updates, and payer changes.",
@@ -37,6 +41,7 @@ const audiences = [
   {
     icon: MapPin,
     index: "04",
+    short: "Rural & Critical Access",
     type: "Critical Access & Rural Health Organizations",
     challenge:
       "Staffing shortages, geographic constraints, and thin margins make operational efficiency and revenue accuracy non-negotiable.",
@@ -107,207 +112,133 @@ export default function AudienceBlocks() {
       />
 
       <div className="relative z-10 max-w-7xl mx-auto px-6">
-        {/* Header */}
+        {/* Header — centered */}
         <motion.div
           initial={{ opacity: 0, y: 24 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
-          className="mb-12"
+          className="text-center max-w-2xl mx-auto mb-10"
         >
-          <div className="inline-flex items-center gap-2 px-3 py-1 bg-[#FFC717]/10 border border-[#FFC717]/20 rounded-full text-xs text-[#303841] dark:text-[#FFC717] mb-4">
-            Trusted Across the Healthcare Continuum
-          </div>
+          <SectionBadge className="mb-4">Trusted Across the Healthcare Continuum</SectionBadge>
           <h2 className="text-4xl md:text-5xl font-black text-[#303841] dark:text-white leading-tight mb-3">
             Built for the Complexity
             <br />
-            <span className="text-[#f5c518]">of Your Organization</span>
+            <span className="text-[#FFC717]">of Your Organization</span>
           </h2>
-          <p className="text-[#3A4750] dark:text-[#A0B0BA] text-base leading-relaxed max-w-xl">
+          <p className="text-[#3A4750] dark:text-[#A0B0BA] text-base leading-relaxed">
             Whether you run a health system or a single-provider practice, our
             solutions are designed for the specific pressures you face.
           </p>
         </motion.div>
 
-        {/* 2-column layout */}
+        {/* Tabs directly under the headline, detail panel below */}
         <motion.div
           initial={{ opacity: 0, y: 28 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.6, delay: 0.1, ease: [0.22, 1, 0.36, 1] }}
-          className="grid lg:grid-cols-[5fr_7fr] gap-6 items-start"
+          onMouseEnter={() => setIsHovered(true)}
+          onMouseLeave={() => setIsHovered(false)}
         >
-          {/* ── Left: audience selector ── */}
-          <div className="flex flex-col">
+          {/* Horizontal tabs */}
+          <div className="flex gap-2 overflow-x-auto scrollbar-hide pb-1 mb-5 lg:justify-center">
             {audiences.map((a, i) => {
               const RowIcon = a.icon;
               const isActive = active === i;
-              const isPast = i < active;
               return (
                 <button
                   key={i}
                   onClick={() => handleClick(i)}
-                  className="text-left group focus:outline-none"
+                  aria-pressed={isActive}
+                  className={`relative flex items-center gap-2.5 px-4 py-2.5 rounded-xl border whitespace-nowrap flex-shrink-0 cursor-pointer transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#FFC717]/60 ${
+                    isActive
+                      ? "bg-white dark:bg-[#3A4750] border-[#FFC717]/50"
+                      : "bg-[#F7F7F7] dark:bg-white/[0.02] border-[#E4E4E4] dark:border-[#445060]"
+                  }`}
                 >
-                  {/* Progress bar */}
-                  <div className="relative h-px bg-[#CCCCCC] dark:bg-[#3A4750] mb-3.5 overflow-hidden rounded-full">
-                    {isActive && (
-                      <motion.div
-                        className="absolute inset-y-0 left-0 bg-[#f5c518] rounded-full"
-                        style={{ width: `${progress}%` }}
-                      />
-                    )}
-                    {isPast && (
-                      <div className="absolute inset-0 bg-[#f5c518]/35 rounded-full" />
-                    )}
-                  </div>
-
-                  {/* Row */}
                   <div
-                    className={`flex items-center gap-3 pb-5 transition-all duration-300 ${
-                      isActive
-                        ? "opacity-100"
-                        : "opacity-35 group-hover:opacity-55"
+                    className={`w-8 h-8 rounded-lg flex items-center justify-center flex-shrink-0 transition-colors ${
+                      isActive ? "bg-[#FFC717]/15 border border-[#FFC717]/40" : "bg-[#f0f0f0] dark:bg-[#445060]"
                     }`}
                   >
-                    <div
-                      className={`w-9 h-9 rounded-lg flex items-center justify-center flex-shrink-0 transition-all duration-300 ${
-                        isActive
-                          ? "bg-[#FFC717]/15 border border-[#FFC717]/40"
-                          : "bg-[#f0f0f0] dark:bg-[#445060] border border-[#e4e4e7] dark:border-[#445060]"
-                      }`}
-                    >
-                      <RowIcon
-                        size={16}
-                        className={
-                          isActive ? "text-[#f5c518]" : "text-[#607882] dark:text-[#7A8E98]"
-                        }
-                      />
+                    <RowIcon size={15} className={isActive ? "text-[#FFC717]" : "text-[#607882] dark:text-[#7A8E98]"} />
+                  </div>
+                  <div className="text-left">
+                    <div className={`text-[9px] font-bold uppercase tracking-widest ${isActive ? "text-[#FFC717]" : "text-[#607882] dark:text-[#667880]"}`}>
+                      {a.index}
                     </div>
-                    <div>
-                      <div
-                        className={`text-[9px] font-bold uppercase tracking-widest mb-0.5 transition-colors duration-300 ${
-                          isActive ? "text-[#f5c518]" : "text-[#607882] dark:text-[#667880]"
-                        }`}
-                      >
-                        {a.index}
-                      </div>
-                      <div
-                        className={`text-sm font-semibold leading-tight transition-colors duration-300 ${
-                          isActive ? "text-[#303841] dark:text-white" : "text-[#3A4750] dark:text-[#8EA0AA]"
-                        }`}
-                      >
-                        {a.type}
-                      </div>
+                    <div className={`text-[13px] font-semibold leading-tight ${isActive ? "text-[#303841] dark:text-white" : "text-[#3A4750] dark:text-[#8EA0AA]"}`}>
+                      {a.short}
                     </div>
                   </div>
+                  {isActive && (
+                    <span className="absolute left-3 right-3 bottom-1 h-[2px] rounded-full overflow-hidden bg-[#CCCCCC] dark:bg-[#445060]">
+                      <span className="block h-full bg-[#FFC717] rounded-full" style={{ width: `${progress}%` }} />
+                    </span>
+                  )}
                 </button>
               );
             })}
           </div>
 
-          {/* ── Right: animated content panel ── */}
-          <div
-            onMouseEnter={() => setIsHovered(true)}
-            onMouseLeave={() => setIsHovered(false)}
-          >
+          {/* Detail panel below the tabs */}
           <AnimatePresence mode="wait">
             <motion.div
               key={active}
-              initial={{ opacity: 0, x: 20, y: 4 }}
-              animate={{ opacity: 1, x: 0, y: 0 }}
-              exit={{ opacity: 0, x: -20, y: -4 }}
-              transition={{ duration: 0.38, ease: [0.22, 1, 0.36, 1] }}
-              className="relative p-8 rounded-2xl border border-[#D4D4D4] dark:border-[#445060] bg-[#EEEEEE] dark:bg-[#3A4750] overflow-hidden shadow-sm dark:shadow-none"
+              initial={{ opacity: 0, y: 10 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: -8 }}
+              transition={{ duration: 0.32, ease: [0.22, 1, 0.36, 1] }}
+              className="relative p-7 sm:p-8 rounded-2xl border border-[#D4D4D4] dark:border-[#445060] bg-[#EEEEEE] dark:bg-[#3A4750] overflow-hidden shadow-sm dark:shadow-none"
             >
               {/* Top shimmer */}
               <div
                 className="absolute inset-x-0 top-0 h-px"
-                style={{
-                  background:
-                    "linear-gradient(90deg, transparent, rgba(245,197,24,0.75) 50%, transparent)",
-                }}
+                style={{ background: "linear-gradient(90deg, transparent, rgba(245,197,24,0.75) 50%, transparent)" }}
               />
-
-              {/* Bottom glow */}
-              <div
-                className="absolute inset-0 pointer-events-none"
-                style={{
-                  background:
-                    "radial-gradient(ellipse 80% 50% at 50% 110%, rgba(245,197,24,0.06) 0%, transparent 70%)",
-                }}
-              />
-
               {/* Decorative index */}
-              <div className="absolute top-4 right-6 text-[5.5rem] font-black leading-none text-[#f5c518]/[0.07] select-none pointer-events-none">
+              <div className="absolute top-4 right-6 text-[5.5rem] font-black leading-none text-[#FFC717]/[0.07] select-none pointer-events-none">
                 {current.index}
               </div>
 
               {/* Icon + title */}
-              <div className="flex items-center gap-4 mb-7 relative z-10">
-                <div className="w-12 h-12 rounded-xl bg-[#f5c518]/15 border border-[#f5c518]/35 flex items-center justify-center flex-shrink-0">
-                  <Icon size={20} className="text-[#f5c518]" />
+              <div className="flex items-center gap-4 mb-6 relative z-10">
+                <div className="w-12 h-12 rounded-xl bg-[#FFC717]/15 border border-[#FFC717]/35 flex items-center justify-center flex-shrink-0">
+                  <Icon size={20} className="text-[#FFC717]" />
                 </div>
                 <h3 className="text-lg font-bold text-[#303841] dark:text-white leading-snug">
                   {current.type}
                 </h3>
               </div>
 
-              {/* Challenge */}
-              <div className="mb-5 relative z-10">
-                <div className="flex items-center gap-2 mb-2.5">
-                  <span className="w-1.5 h-1.5 rounded-full bg-[#9ca3af] dark:bg-[#555]" />
-                  <span className="text-[9.5px] font-bold uppercase tracking-[0.18em] text-[#3A4750] dark:text-[#7A8E98]">
-                    Your Challenge
-                  </span>
+              {/* Challenge + Value side by side */}
+              <div className="grid md:grid-cols-2 gap-6 md:gap-8 relative z-10">
+                <div>
+                  <div className="flex items-center gap-2 mb-2.5">
+                    <span className="w-1.5 h-1.5 rounded-full bg-[#9ca3af] dark:bg-[#555]" />
+                    <span className="text-[9.5px] font-bold uppercase tracking-[0.18em] text-[#3A4750] dark:text-[#7A8E98]">
+                      Your Challenge
+                    </span>
+                  </div>
+                  <p className="text-sm text-[#3A4750] dark:text-[#B0BFC8] leading-relaxed">
+                    {current.challenge}
+                  </p>
                 </div>
-                <p className="text-sm text-[#3A4750] dark:text-[#B0BFC8] leading-relaxed pl-3.5">
-                  {current.challenge}
-                </p>
-              </div>
-
-              {/* Divider */}
-              <div className="h-px bg-[#CCCCCC] dark:bg-[#445060] mb-5 relative z-10" />
-
-              {/* Value */}
-              <div className="border-l-2 border-[#f5c518]/35 pl-4 relative z-10">
-                <div className="flex items-center gap-2 mb-2.5">
-                  <span className="w-1.5 h-1.5 rounded-full bg-[#f5c518]/80" />
-                  <span className="text-[9.5px] font-bold uppercase tracking-[0.18em] text-[#303841] dark:text-[#FFC717]/80">
-                    Our Value
-                  </span>
+                <div className="md:border-l-2 md:border-[#FFC717]/35 md:pl-6">
+                  <div className="flex items-center gap-2 mb-2.5">
+                    <span className="w-1.5 h-1.5 rounded-full bg-[#FFC717]/80" />
+                    <span className="text-[9.5px] font-bold uppercase tracking-[0.18em] text-[#303841] dark:text-[#FFC717]/80">
+                      Our Value
+                    </span>
+                  </div>
+                  <p className="text-sm text-[#303841] dark:text-[#C8D2D8] leading-relaxed">
+                    {current.value}
+                  </p>
                 </div>
-                <p className="text-sm text-[#303841] dark:text-[#C8D2D8] leading-relaxed">
-                  {current.value}
-                </p>
-              </div>
-
-              {/* Dot nav */}
-              <div className="flex items-center gap-1.5 mt-7 relative z-10">
-                {audiences.map((_, i) => (
-                  <button
-                    key={i}
-                    onClick={() => handleClick(i)}
-                    className={`rounded-full transition-all duration-300 ${
-                      active === i
-                        ? "w-5 h-1.5 bg-[#FFC717]"
-                        : "w-1.5 h-1.5 bg-[#d4d4d8] dark:bg-[#445060] hover:bg-[#9ca3af] dark:hover:bg-[#556070]"
-                    }`}
-                  />
-                ))}
-                {isHovered && (
-                  <motion.span
-                    initial={{ opacity: 0 }}
-                    animate={{ opacity: 1 }}
-                    className="ml-2 text-[9px] text-[#3A4750] dark:text-[#FFC717]/50 uppercase tracking-widest"
-                  >
-                    paused
-                  </motion.span>
-                )}
               </div>
             </motion.div>
           </AnimatePresence>
-          </div>
         </motion.div>
       </div>
     </section>

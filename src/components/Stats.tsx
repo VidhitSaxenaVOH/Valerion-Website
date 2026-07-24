@@ -4,6 +4,7 @@ import { useState, useEffect, useRef } from "react";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
+import SectionBadge from "./SectionBadge";
 // import MetricsStrip from "./MetricsStrip";
 
 // const marqueeItems = [
@@ -144,9 +145,7 @@ export default function Stats() {
           transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
           className="text-center mb-16"
         >
-          <div className="inline-flex items-center gap-2 px-3 py-1 bg-[#FFC717]/10 border border-[#FFC717]/20 rounded-full text-xs text-[#303841] dark:text-[#FFC717] mb-4">
-            Why Choose Us
-          </div>
+          <SectionBadge className="mb-4">Why Choose Us</SectionBadge>
           <h2 className="text-4xl md:text-5xl font-black text-[#303841] dark:text-white">
             The Valerion Advantage
           </h2>
@@ -164,18 +163,18 @@ export default function Stats() {
             <button
               key={i}
               onClick={() => handleStepClick(i)}
-              className="flex-1 group text-left px-2"
+              className="flex-1 group text-left px-1 sm:px-2 min-w-0"
             >
               {/* Connector line + progress */}
               <div className="relative h-1 rounded-full bg-[#CCCCCC] dark:bg-[#3A4750] mb-4 overflow-hidden">
                 {active === i && (
                   <motion.div
-                    className="absolute inset-y-0 left-0 bg-[#f5c518] rounded-full"
+                    className="absolute inset-y-0 left-0 bg-[#FFC717] rounded-full"
                     style={{ width: `${progress}%` }}
                   />
                 )}
                 {i < active && (
-                  <div className="absolute inset-0 bg-[#f5c518]/40 rounded-full" />
+                  <div className="absolute inset-0 bg-[#FFC717]/40 rounded-full" />
                 )}
               </div>
 
@@ -187,13 +186,13 @@ export default function Stats() {
               >
                 <div
                   className={`text-xs font-bold mb-1 transition-colors ${
-                    active === i ? "text-[#f5c518]" : "text-[#607882] dark:text-[#7A8E98]"
+                    active === i ? "text-[#FFC717]" : "text-[#607882] dark:text-[#7A8E98]"
                   }`}
                 >
                   {s.number}
                 </div>
                 <div
-                  className={`text-sm font-semibold transition-colors ${
+                  className={`text-[11px] sm:text-sm font-semibold leading-tight transition-colors ${
                     active === i ? "text-[#303841] dark:text-white" : "text-[#3A4750] dark:text-[#8EA0AA]"
                   }`}
                 >
@@ -291,6 +290,10 @@ export default function Stats() {
                       src={steps[active].gifUrl}
                       alt={steps[active].gifLabel}
                       className="w-full h-full object-cover"
+                      width={1280}
+                      height={720}
+                      loading="lazy"
+                      decoding="async"
                       draggable={false}
                     />
                   ) : (
@@ -329,7 +332,7 @@ export default function Stats() {
                   onClick={() => handleStepClick(i)}
                   className={`rounded-full transition-all duration-300 ${
                     active === i
-                      ? "w-6 h-1.5 bg-[#f5c518]"
+                      ? "w-6 h-1.5 bg-[#FFC717]"
                       : "w-1.5 h-1.5 bg-[#d4d4d8] dark:bg-[#445060] hover:bg-[#9ca3af] dark:hover:bg-[#556070]"
                   }`}
                 />
@@ -338,13 +341,37 @@ export default function Stats() {
           </div>
         </div>
 
+        {/* Delivery models — the Valerion Advantage is available three ways */}
+        <motion.div
+          initial={{ opacity: 0, y: 16 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.5, delay: 0.15 }}
+          className="mt-12 flex flex-wrap items-center justify-center gap-x-3 gap-y-2 text-sm"
+        >
+          <span className="text-xs font-bold uppercase tracking-[0.16em] text-[#607882] dark:text-[#8EA0AA] mr-1">
+            Delivered Your Way
+          </span>
+          {["Services-only", "Technology-only", "Hybrid (services + technology)"].map((m) => (
+            <span
+              key={m}
+              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-semibold
+                         bg-white dark:bg-[#303841] border border-[#D4D4D4] dark:border-[#445060]
+                         text-[#303841] dark:text-[#B0BFC8]"
+            >
+              <span className="w-1.5 h-1.5 rounded-full bg-[#FFC717]" />
+              {m}
+            </span>
+          ))}
+        </motion.div>
+
         {/* CTA — full-width centered */}
         <motion.div
           initial={{ opacity: 0, y: 16 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.5, delay: 0.2, ease: [0.22, 1, 0.36, 1] }}
-          className="flex justify-center mt-10"
+          className="flex justify-center mt-8"
         >
           <Link
             href="/contact#demo"

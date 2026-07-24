@@ -1,10 +1,13 @@
-﻿import Navbar from "@/components/Navbar";
+import Navbar from "@/components/Navbar";
 import Hero from "@/components/Hero";
 import Stats from "@/components/Stats";
 import AudienceBlocks from "@/components/AudienceBlocks";
+import BuyerPersonas from "@/components/BuyerPersonas";
 import RCMFlow from "@/components/RCMFlow";
+import RCMFlowVariants from "@/components/RCMFlowVariants";
 import WhyValerion from "@/components/WhyValerion";
-import Solutions from "@/components/Solutions";
+import ServiceModels from "@/components/ServiceModels";
+import EngagementModels from "@/components/EngagementModels";
 import Testimonials from "@/components/Testimonials";
 import FAQ from "@/components/FAQ";
 import CTABanner from "@/components/CTABanner";
@@ -17,8 +20,11 @@ export default function Home() {
       <Hero />
       <Stats />
       <AudienceBlocks />
+      <ServiceModels />
+      <EngagementModels />
       <RCMFlow />
-      <Solutions />
+      {/* <RCMFlowVariants /> */}
+      <BuyerPersonas />
       <WhyValerion />
       <Testimonials />
       <FAQ />

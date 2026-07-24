@@ -1,86 +1,119 @@
 "use client";
 
-import { motion, useInView } from "framer-motion";
-import { useRef } from "react";
+import { useState, useEffect, useRef } from "react";
+import { motion, AnimatePresence, useInView, useReducedMotion } from "framer-motion";
 import {
-  Code2, ShieldX, ClipboardCheck, FileSearch, BarChart3, FileCheck, AlertCircle,
+  ShieldX, Code2, FileText, AlertTriangle, Clock,
+  ArrowRight, ArrowDown, Check,
 } from "lucide-react";
 import { useTheme } from "./ThemeProvider";
+import SectionBadge from "./SectionBadge";
 
-const problems = [
-  { label: "Denied Claims",       sub: "~35% industry avg" },
-  { label: "Coding Inaccuracies", sub: "15% error rate"    },
-  { label: "Auth Delays",         sub: "45-day hold avg"   },
-  { label: "Compliance Exposure", sub: "Often undetected"  },
+const DURATION = 4800;
+
+/* Each stage tells one story: the market gap → how Valerion fixes it → what improves. */
+const stages = [
+  {
+    id: "denials",
+    icon: ShieldX,
+    gap: "Claim Denials",
+    gapStat: "~35% industry avg",
+    gapPain: "Claims bounce back after submission — staff rework piles up and cash stalls in A/R.",
+    fixTitle: "Proactive Denial Prevention",
+    fixHow: "Every claim is AI-scrubbed before it reaches a payer, then a certified coder validates each edit.",
+    services: ["AI Pre-Scrub", "Eligibility", "Denial Mgmt"],
+    value: "89%",
+    outLabel: "Fewer Denials",
+    outSub: "first-pass clean rate up to 98%",
+  },
+  {
+    id: "coding",
+    icon: Code2,
+    gap: "Coding Errors",
+    gapStat: "~15% error rate",
+    gapPain: "Mis-keyed ICD-10 / CPT codes trigger rejections, audits, and lost reimbursement.",
+    fixTitle: "Certified Coding + AI Extraction",
+    fixHow: "AI extracts every diagnosis and procedure; AAPC / AHIMA-certified coders confirm accuracy.",
+    services: ["Medical Coding", "AI Extraction", "Auditing"],
+    value: "99.7%",
+    outLabel: "Coding Accuracy",
+    outSub: "across 30+ specialties",
+  },
+  {
+    id: "documentation",
+    icon: FileText,
+    gap: "Documentation Gaps",
+    gapStat: "Undercoded conditions",
+    gapPain: "Thin clinical notes leave HCC and risk factors uncaptured — money left on the table.",
+    fixTitle: "Clinical Documentation Improvement",
+    fixHow: "CDI specialists close documentation gaps at the point of care to capture every risk factor.",
+    services: ["CDI", "Risk Adjustment", "HCC Capture"],
+    value: "$2B+",
+    outLabel: "Revenue Recovered",
+    outSub: "for 200+ organizations",
+  },
+  {
+    id: "compliance",
+    icon: AlertTriangle,
+    gap: "Compliance Exposure",
+    gapStat: "Often undetected",
+    gapPain: "Silent compliance gaps surface as costly audits, write-offs, and RAC takebacks.",
+    fixTitle: "Audit & Compliance Layer",
+    fixHow: "Continuous audits and a HIPAA / ISO 27001 framework catch risk before payers do.",
+    services: ["Auditing", "RAC Defense", "HIPAA / ISO"],
+    value: "100%",
+    outLabel: "Audit Ready",
+    outSub: "HIPAA & ISO 27001 certified",
+  },
+  {
+    id: "staffing",
+    icon: Clock,
+    gap: "Staffing & Backlogs",
+    gapStat: "45-day A/R holds",
+    gapPain: "Coder shortages and DNFB backlogs slow the entire revenue cycle to a crawl.",
+    fixTitle: "Onshore + Offshore Capacity",
+    fixHow: "24/7 onshore-led, offshore-scaled teams clear backlogs and hold turnaround to 24 hours.",
+    services: ["24/7 Teams", "Staff Augmentation", "Analytics"],
+    value: "24hr",
+    outLabel: "Turnaround Time",
+    outSub: "DNFB closed faster",
+  },
 ];
 
-const services = [
-  { label: "Medical Coding", icon: Code2       },
-  { label: "Denial Mgmt",    icon: ShieldX     },
-  { label: "Eligibility",    icon: ClipboardCheck },
-  { label: "CDI",            icon: FileCheck   },
-  { label: "Auditing",       icon: FileSearch  },
-  { label: "Analytics",      icon: BarChart3   },
-];
+const ROSE = "#E0808C";   // muted "leak / problem" accent
+const GREEN = "#3FB984";  // muted "resolved" accent
 
-const outcomes = [
-  { value: "98%", label: "First-Pass Rate"   },
-  { value: "89%",  label: "Denial Reduction"  },
-  { value: "$2B+",  label: "Revenue Recovered" },
-  { value: "24 hr", label: "Avg Turnaround"    },
-];
-
-/*
- * Chip styles:
- *  Dark  — even: solid #FFC717 fill + dark text   | odd: outline with yellow border + yellow text
- *  Light — even: solid #303841 fill + yellow text  | odd: solid #3A4750 fill + #EEEEEE text
- *  Both light variants use dark-palette colors so they're always visible on the #EEEEEE card.
- */
-function chipStyle(index: number, isDark: boolean) {
-  const isEven = index % 2 === 0;
-  if (isDark) {
-    return isEven
-      ? { bg: "#FFC717",               border: "#FFC717",               color: "#303841" }
-      : { bg: "rgba(255,199,23,0.07)", border: "rgba(255,199,23,0.45)", color: "#FFC717" };
-  }
-  return isEven
-    ? { bg: "#303841", border: "#303841", color: "#FFC717"  }
-    : { bg: "#3A4750", border: "#3A4750", color: "#EEEEEE"  };
-}
-
-/* Hover only uses scale + boxShadow — NO backgroundColor/borderColor to avoid
-   background vs backgroundColor CSS shorthand conflicts with Framer Motion. */
-function chipHover(isDark: boolean, isEven: boolean) {
-  if (isDark) {
-    return isEven
-      ? { scale: 1.06, boxShadow: "0 0 22px rgba(255,199,23,0.50)", transition: { duration: 0.15 } }
-      : { scale: 1.06, boxShadow: "0 0 16px rgba(255,199,23,0.22)", transition: { duration: 0.15 } };
-  }
-  return isEven
-    ? { scale: 1.06, boxShadow: "0 6px 22px rgba(255,199,23,0.35)", transition: { duration: 0.15 } }
-    : { scale: 1.06, boxShadow: "0 6px 22px rgba(48,56,65,0.35)",   transition: { duration: 0.15 } };
-}
-
-function FlowColumn({ delays = [0, 0.7, 1.4], isDark }: { delays?: number[]; isDark: boolean }) {
+/* Thin animated link between the three stages. Horizontal on desktop, a down arrow on mobile. */
+function Connector({ reduce }: { reduce: boolean | null }) {
   return (
-    <div
-      className="hidden lg:flex self-stretch relative overflow-hidden flex-shrink-0"
-      style={{ width: isDark ? 1 : 2, background: isDark ? "#445060" : "#C8C8C8" }}
-    >
-      {delays.map((d, i) => (
-        <motion.div
-          key={i}
-          className="absolute left-0 w-full"
-          style={{
-            height: 88,
-            background: isDark
-              ? "linear-gradient(180deg,transparent,rgba(255,199,23,0.95),transparent)"
-              : "linear-gradient(180deg,transparent,rgba(255,199,23,1.0),transparent)",
-          }}
-          animate={{ y: ["-88px", "620px"] }}
-          transition={{ duration: 2.0, delay: d, repeat: Infinity, repeatDelay: 0.5, ease: "easeInOut" }}
-        />
-      ))}
+    <div className="flex lg:flex-col items-center justify-center py-1.5 lg:py-0 lg:w-9 flex-shrink-0">
+      <div className="hidden lg:block relative w-full h-px bg-[#D4D4D4] dark:bg-[#445060]">
+        {!reduce && (
+          <motion.span
+            className="absolute -top-[3px] w-1.5 h-1.5 rounded-full bg-[#FFC717]"
+            style={{ boxShadow: "0 0 8px rgba(255,199,23,0.7)" }}
+            animate={{ left: ["-4%", "100%"], opacity: [0, 1, 1, 0] }}
+            transition={{ duration: 1.7, repeat: Infinity, ease: "easeInOut" }}
+          />
+        )}
+      </div>
+      <ArrowDown className="lg:hidden text-[#FFC717]" size={18} />
+    </div>
+  );
+}
+
+function StageLabel({ step, label, color }: { step: string; label: string; color: string }) {
+  return (
+    <div className="flex items-center gap-2 mb-4">
+      <span
+        className="w-5 h-5 rounded-md flex items-center justify-center text-[10px] font-black flex-shrink-0"
+        style={{ background: `${color}1f`, color, border: `1px solid ${color}40` }}
+      >
+        {step}
+      </span>
+      <span className="text-[10px] font-bold uppercase tracking-[0.16em] text-[#607882] dark:text-[#8EA0AA]">
+        {label}
+      </span>
     </div>
   );
 }
@@ -90,381 +123,322 @@ export default function RCMFlow() {
   const inView = useInView(ref, { once: true, margin: "-80px" });
   const { theme } = useTheme();
   const isDark = theme === "dark";
+  const reduce = useReducedMotion();
+
+  const [active, setActive] = useState(0);
+  const [progress, setProgress] = useState(0);
+  const [paused, setPaused] = useState(false);
+  const pausedRef = useRef(false);
+
+  useEffect(() => { pausedRef.current = paused; }, [paused]);
+
+  useEffect(() => {
+    if (reduce || !inView) return;
+    const step = 40;
+    const inc = (step / DURATION) * 100;
+    const p = setInterval(() => {
+      if (pausedRef.current) return;
+      setProgress((v) => Math.min(v + inc, 100));
+    }, step);
+    const a = setInterval(() => {
+      if (pausedRef.current) return;
+      setActive((i) => (i + 1) % stages.length);
+      setProgress(0);
+    }, DURATION);
+    return () => { clearInterval(p); clearInterval(a); };
+  }, [reduce, inView]);
+
+  const select = (i: number) => { setActive(i); setProgress(0); };
+
+  const cur = stages[active];
+  const ActiveIcon = cur.icon;
 
   return (
     <section className="py-16 bg-[#F5F5F5] dark:bg-[#3A4750] relative overflow-hidden">
-      {/* Ambient glow — both modes */}
+      {/* Soft neutral ambience — only a faint brand wash near the centre */}
       <div
         className="absolute inset-0 pointer-events-none"
         style={{
           background: isDark
-            ? "radial-gradient(ellipse 65% 55% at 50% 50%, rgba(255,199,23,0.08) 0%, transparent 65%)"
-            : "radial-gradient(ellipse 70% 60% at 50% 50%, rgba(48,56,65,0.05) 0%, transparent 65%)",
+            ? "radial-gradient(ellipse 55% 45% at 50% 42%, rgba(255,199,23,0.05) 0%, transparent 70%)"
+            : "radial-gradient(ellipse 60% 50% at 50% 42%, rgba(48,56,65,0.04) 0%, transparent 70%)",
         }}
       />
 
       <div className="relative z-10 max-w-7xl mx-auto px-6">
 
-        {/* ── Header ── */}
+        {/* Header */}
         <motion.div
           initial={{ opacity: 0, y: 24 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
-          className="text-center mb-14"
+          className="text-center mb-12"
         >
-          <div className="inline-flex items-center gap-2 px-3 py-1 bg-[#FFC717]/10 border border-[#FFC717]/20 rounded-full text-xs text-[#303841] dark:text-[#FFC717] mb-4">
-            How It Works
-          </div>
+          <SectionBadge className="mb-4">See It In Action</SectionBadge>
           <h2 className="text-4xl md:text-5xl font-black text-[#303841] dark:text-[#EEEEEE] leading-tight">
-            The Valerion Revenue
+            From Revenue Leak
             <br />
-            <span className="text-[#FFC717]">Protection Engine</span>
+            <span className="text-[#FFC717]">to Recovered Revenue</span>
           </h2>
-          <p className="text-[#3A4750] dark:text-[#A0B0BA] text-base mt-4 max-w-lg mx-auto leading-relaxed">
-            Your revenue challenges go in. Protected, maximized revenue comes out.
-            Here&apos;s what happens in between.
+          <p className="text-[#3A4750] dark:text-[#A0B0BA] text-base mt-4 max-w-xl mx-auto leading-relaxed">
+            Pick a revenue leak below to see how our engine fixes it — and the
+            measurable result it delivers.
           </p>
         </motion.div>
 
-        {/* ── Platform card ── */}
+        {/* Interactive triptych */}
         <motion.div
           ref={ref}
           initial={{ opacity: 0, y: 36 }}
           animate={inView ? { opacity: 1, y: 0 } : {}}
           transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
-          className="rounded-2xl overflow-hidden"
+          onMouseEnter={() => setPaused(true)}
+          onMouseLeave={() => setPaused(false)}
+          className="rounded-2xl border bg-white dark:bg-[#303841] overflow-hidden"
           style={{
-            border: isDark ? "1px solid rgba(255,199,23,0.35)" : "1px solid #D4D4D4",
+            borderColor: isDark ? "#445060" : "#D4D4D4",
             boxShadow: isDark
-              ? "0 0 80px rgba(255,199,23,0.10), 0 24px 64px rgba(0,0,0,0.35)"
-              : "0 20px 72px rgba(48,56,65,0.22), 0 6px 24px rgba(48,56,65,0.12)",
-            background: isDark ? "#3A4750" : "#EEEEEE",
+              ? "0 24px 64px rgba(0,0,0,0.35)"
+              : "0 20px 60px rgba(48,56,65,0.12)",
           }}
         >
-          {/* Top accent line */}
+          {/* Thin top accent */}
           <div
             className="h-[2px]"
-            style={{ background: "linear-gradient(90deg,transparent,#FFC717 50%,transparent)" }}
+            style={{ background: "linear-gradient(90deg, transparent, #FFC717 50%, transparent)" }}
           />
 
-          {/* ── Browser bar ── */}
-          <div
-            className="flex items-center gap-3 px-4 py-3 border-b"
-            style={{
-              background: isDark ? "#445060" : "#303841",
-              borderColor: isDark ? "#3A4750" : "#303841",
-            }}
-          >
-            <div className="flex gap-1.5 flex-shrink-0">
-              <div className="w-2.5 h-2.5 rounded-full bg-white/15" />
-              <div className="w-2.5 h-2.5 rounded-full bg-white/15" />
-              <div className="w-2.5 h-2.5 rounded-full bg-white/15" />
-            </div>
-            <div
-              className="flex-1 rounded px-3 py-1 text-[11px]"
-              style={{ background: "rgba(0,0,0,0.28)", color: "rgba(255,255,255,0.55)" }}
-            >
-              platform.valerionhealth.com
-            </div>
-            <div className="hidden sm:flex items-center gap-5 text-[11px]">
-              <span className="text-[#FFC717] border-b border-[#FFC717]/60 pb-px font-semibold">Claims</span>
-              <span className="text-white/35">Analytics</span>
-              <span className="text-white/35">Reports</span>
-            </div>
-            <div className="flex items-center gap-1.5 ml-2 flex-shrink-0">
-              <motion.span
-                className="w-1.5 h-1.5 rounded-full bg-[#FFC717] inline-block"
-                animate={{ scale: [1, 1.4, 1], opacity: [1, 0.6, 1] }}
-                transition={{ duration: 1.8, repeat: Infinity }}
-              />
-              <span className="text-[10px] text-[#FFC717]/80 hidden sm:inline font-medium">Live</span>
-            </div>
-          </div>
+          <div className="flex flex-col lg:flex-row lg:items-stretch p-5 sm:p-7 gap-2 lg:gap-0">
 
-          {/* ── 3-column body ── */}
-          <div className="flex flex-col lg:flex-row">
+            {/* ── STAGE 1 — The Gap ── */}
+            <div className="flex-1 min-w-0">
+              <StageLabel step="1" label="Where Revenue Leaks" color={ROSE} />
 
-            {/* ── LEFT: Incoming challenges ── */}
-            <div
-              className="lg:w-56 flex-shrink-0 p-5 border-b lg:border-b-0 lg:border-r"
-              style={{
-                borderColor: isDark ? "#445060" : "#D4D4D4",
-                background: isDark ? "transparent" : "rgba(48,56,65,0.03)",
-              }}
-            >
-              <p
-                className="text-[9px] uppercase tracking-[0.18em] font-bold mb-4 flex items-center gap-1.5"
-                style={{ color: isDark ? "#8EA0AA" : "#3A4750" }}
-              >
-                <AlertCircle size={9} style={{ color: "#FFC717" }} />
-                Incoming Challenges
-              </p>
-              <div className="flex flex-col gap-2.5">
-                {problems.map((p, i) => (
-                  <motion.div
-                    key={p.label}
-                    initial={{ opacity: 0, x: -20 }}
-                    animate={inView ? { opacity: 1, x: 0 } : {}}
-                    transition={{ duration: 0.5, delay: 0.15 + i * 0.09, ease: [0.22, 1, 0.36, 1] }}
-                    className="p-3 rounded-xl cursor-default"
-                    style={{
-                      background: isDark ? "#445060" : "#ffffff",
-                      border: isDark ? "1px solid #4A5760" : "1px solid #C8C8C8",
-                      borderLeft: isDark ? "2px solid rgba(255,199,23,0.25)" : "3px solid #D4D4D4",
-                    }}
-                    whileHover={{
-                      x: 4,
-                      borderLeftColor: "#FFC717",
-                      borderColor: isDark ? "rgba(255,199,23,0.35)" : "#FFC717",
-                      backgroundColor: isDark ? "#4A5A68" : "#FFFDF5",
-                      transition: { duration: 0.18 },
-                    }}
-                  >
-                    <div className="flex items-center gap-2 mb-0.5">
-                      <span
-                        className="w-1.5 h-1.5 rounded-full flex-shrink-0"
-                        style={{ background: "#FFC717" }}
-                      />
-                      <span
-                        className="text-xs font-semibold leading-tight"
-                        style={{ color: isDark ? "#EEEEEE" : "#303841" }}
-                      >
-                        {p.label}
-                      </span>
-                    </div>
-                    <p className="text-[10px] pl-3.5" style={{ color: isDark ? "#7A8E98" : "#607882" }}>
-                      {p.sub}
-                    </p>
-                  </motion.div>
-                ))}
-              </div>
-            </div>
-
-            <FlowColumn delays={[0, 0.7, 1.4]} isDark={isDark} />
-
-            {/* ── CENTER: Valerion engine ── */}
-            <div className="flex-1 p-6 relative">
-              {/* Pulsing engine glow — both modes */}
-              <motion.div
-                className="absolute inset-0 pointer-events-none"
-                animate={{ opacity: [0.4, 0.85, 0.4] }}
-                transition={{ duration: 3.5, repeat: Infinity, ease: "easeInOut" }}
-                style={{
-                  background: isDark
-                    ? "radial-gradient(ellipse 80% 60% at 50% 50%, rgba(255,199,23,0.12) 0%, transparent 70%)"
-                    : "radial-gradient(ellipse 80% 60% at 50% 50%, rgba(48,56,65,0.06) 0%, transparent 70%)",
-                }}
-              />
-
-              <p
-                className="text-[9px] uppercase tracking-[0.2em] font-bold mb-5 text-center relative z-10"
-                style={{ color: "#FFC717" }}
-              >
-                Valerion RCM Engine
-              </p>
-
-              {/* Logo badge */}
-              <div className="flex justify-center mb-6 relative z-10">
-                <motion.div
-                  animate={{
-                    boxShadow: isDark
-                      ? [
-                          "0 0 0px rgba(255,199,23,0)",
-                          "0 0 28px rgba(255,199,23,0.45)",
-                          "0 0 0px rgba(255,199,23,0)",
-                        ]
-                      : [
-                          "0 0 0px rgba(48,56,65,0)",
-                          "0 0 24px rgba(48,56,65,0.35)",
-                          "0 0 0px rgba(48,56,65,0)",
-                        ],
-                  }}
-                  transition={{ duration: 2.5, repeat: Infinity, ease: "easeInOut" }}
-                  style={{
-                    width: 60, height: 60, borderRadius: 14,
-                    backgroundColor: isDark ? "rgba(255,199,23,0.18)" : "#303841",
-                    border: `2px solid ${isDark ? "rgba(255,199,23,0.70)" : "#FFC717"}`,
-                    display: "flex", alignItems: "center", justifyContent: "center",
-                  }}
-                >
-                  <span className="text-2xl font-black text-[#FFC717]">V</span>
-                </motion.div>
-              </div>
-
-              {/* Service chip grid */}
-              <div className="grid grid-cols-2 sm:grid-cols-3 gap-2 mb-5 relative z-10">
-                {services.map((s, i) => {
+              <div className="flex flex-col gap-2" role="tablist" aria-label="Revenue leaks">
+                {stages.map((s, i) => {
                   const Icon = s.icon;
-                  const isEven = i % 2 === 0;
-                  const chip = chipStyle(i, isDark);
+                  const isActive = active === i;
                   return (
-                    <motion.div
-                      key={s.label}
-                      initial={{ opacity: 0, scale: 0.78, y: 8 }}
-                      animate={inView ? { opacity: 1, scale: 1, y: 0 } : {}}
-                      transition={{ duration: 0.4, delay: 0.3 + i * 0.07, ease: [0.22, 1, 0.36, 1] }}
-                      whileHover={chipHover(isDark, isEven)}
-                      className="flex items-center gap-1.5 px-3 py-2.5 rounded-lg text-[11px] font-bold uppercase tracking-wide cursor-default"
+                    <button
+                      key={s.id}
+                      role="tab"
+                      aria-selected={isActive}
+                      onClick={() => select(i)}
+                      className="group relative text-left rounded-xl border p-3 cursor-pointer transition-colors duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#FFC717]/60"
                       style={{
-                        backgroundColor: chip.bg,
-                        border: `1px solid ${chip.border}`,
-                        color: chip.color,
+                        background: isActive
+                          ? isDark ? "#3A4750" : "#FFFFFF"
+                          : isDark ? "rgba(255,255,255,0.02)" : "#F7F7F7",
+                        borderColor: isActive
+                          ? "rgba(255,199,23,0.55)"
+                          : isDark ? "#445060" : "#E4E4E4",
+                        boxShadow: isActive
+                          ? isDark ? "0 0 0 1px rgba(255,199,23,0.25)" : "0 6px 18px rgba(48,56,65,0.08)"
+                          : "none",
                       }}
                     >
-                      <Icon size={10} />
-                      {s.label}
-                    </motion.div>
+                      <div className="flex items-center gap-2.5">
+                        <span
+                          className="w-8 h-8 rounded-lg flex items-center justify-center flex-shrink-0 transition-colors"
+                          style={{
+                            background: isActive ? "rgba(255,199,23,0.14)" : isDark ? "#445060" : "#EEEEEE",
+                            border: `1px solid ${isActive ? "rgba(255,199,23,0.4)" : "transparent"}`,
+                          }}
+                        >
+                          <Icon size={15} style={{ color: isActive ? "#FFC717" : isDark ? "#7A8E98" : "#607882" }} />
+                        </span>
+                        <div className="min-w-0">
+                          <div
+                            className="text-[13px] font-semibold leading-tight"
+                            style={{ color: isActive ? (isDark ? "#FFFFFF" : "#303841") : (isDark ? "#B0BFC8" : "#3A4750") }}
+                          >
+                            {s.gap}
+                          </div>
+                          <div className="flex items-center gap-1.5 mt-0.5">
+                            <span className="w-1 h-1 rounded-full" style={{ background: ROSE }} />
+                            <span className="text-[10px]" style={{ color: isDark ? "#7A8E98" : "#607882" }}>
+                              {s.gapStat}
+                            </span>
+                          </div>
+                        </div>
+                      </div>
+
+                      {/* Active-only progress bar */}
+                      {isActive && !reduce && (
+                        <div className="mt-3 h-0.5 rounded-full overflow-hidden" style={{ background: isDark ? "#445060" : "#E4E4E4" }}>
+                          <div className="h-full bg-[#FFC717] rounded-full" style={{ width: `${progress}%` }} />
+                        </div>
+                      )}
+                    </button>
                   );
                 })}
               </div>
-
-              {/* Processing row */}
-              <motion.div
-                initial={{ opacity: 0 }}
-                animate={inView ? { opacity: 1 } : {}}
-                transition={{ delay: 0.9 }}
-                className="flex items-center justify-center gap-3 relative z-10"
-              >
-                <div className="h-px flex-1" style={{ background: isDark ? "#445060" : "#D4D4D4" }} />
-                <div
-                  className="flex items-center gap-2 text-[10px] font-medium"
-                  style={{ color: isDark ? "#A0B0BA" : "#3A4750" }}
-                >
-                  <motion.span
-                    className="w-2 h-2 rounded-full inline-block bg-[#FFC717]"
-                    animate={{ scale: [1, 1.5, 1], opacity: [1, 0.5, 1] }}
-                    transition={{ duration: 1.0, repeat: Infinity }}
-                  />
-                  Processing claims...
-                </div>
-                <div className="h-px flex-1" style={{ background: isDark ? "#445060" : "#D4D4D4" }} />
-              </motion.div>
-
-              {/* Model tags */}
-              <motion.div
-                initial={{ opacity: 0, y: 8 }}
-                animate={inView ? { opacity: 1, y: 0 } : {}}
-                transition={{ delay: 1.05 }}
-                className="flex items-center justify-center gap-3 mt-4 relative z-10"
-              >
-                {(["Onshore Expertise", "Offshore Efficiency"] as const).map((label, idx) => (
-                  <span
-                    key={label}
-                    style={{
-                      display: "inline-block",
-                      padding: "5px 12px",
-                      borderRadius: 6,
-                      background: isDark ? "#445060" : "#303841",
-                      border: `1px solid ${isDark ? "#4A5A68" : "#3A4750"}`,
-                      fontSize: 9,
-                      color: isDark ? "#EEEEEE" : "rgba(255,255,255,0.85)",
-                      textTransform: "uppercase" as const,
-                      letterSpacing: "0.12em",
-                      fontWeight: 600,
-                    }}
-                  >
-                    {label}
-                  </span>
-                )).reduce<React.ReactNode[]>((acc, el, i) => {
-                  if (i > 0) acc.push(<span key={`plus-${i}`} style={{ color: isDark ? "#FFC717" : "#FFC717", fontSize: 16, fontWeight: 700, lineHeight: 1 }}>+</span>);
-                  acc.push(el);
-                  return acc;
-                }, [])}
-              </motion.div>
             </div>
 
-            <FlowColumn delays={[0.3, 1.0, 1.7]} isDark={isDark} />
+            <Connector reduce={reduce} />
 
-            {/* ── RIGHT: Protected outcomes ── */}
-            <div
-              className="lg:w-56 flex-shrink-0 p-5 border-t lg:border-t-0 lg:border-l"
-              style={{
-                borderColor: isDark ? "#445060" : "#D4D4D4",
-                background: isDark ? "transparent" : "rgba(48,56,65,0.03)",
-              }}
-            >
-              <p
-                className="text-[9px] uppercase tracking-[0.18em] font-bold mb-4 flex items-center gap-1.5"
-                style={{ color: isDark ? "#8EA0AA" : "#3A4750" }}
+            {/* ── STAGE 2 — The Fix (engine) ── */}
+            <div className="lg:w-[300px] flex-shrink-0">
+              <StageLabel step="2" label="How Valerion Fixes It" color="#FFC717" />
+
+              <div
+                className="rounded-xl border p-5 lg:h-[calc(100%-2.25rem)] relative overflow-hidden"
+                style={{
+                  background: isDark ? "rgba(255,199,23,0.04)" : "#FFFCF2",
+                  borderColor: "rgba(255,199,23,0.3)",
+                }}
               >
-                <motion.span
-                  className="w-1.5 h-1.5 rounded-full bg-[#FFC717] inline-block"
-                  animate={{ scale: [1, 1.5, 1] }}
-                  transition={{ duration: 1.8, repeat: Infinity }}
-                />
-                Protected Revenue
-              </p>
-              <div className="flex flex-col gap-2.5">
-                {outcomes.map((o, i) => (
+                {/* Pulsing engine core */}
+                <div className="flex justify-center mb-4">
                   <motion.div
-                    key={o.label}
-                    initial={{ opacity: 0, x: 20 }}
-                    animate={inView ? { opacity: 1, x: 0 } : {}}
-                    transition={{ duration: 0.5, delay: 0.4 + i * 0.09, ease: [0.22, 1, 0.36, 1] }}
-                    className="p-3 rounded-xl cursor-default"
+                    animate={reduce ? {} : { boxShadow: [
+                      "0 0 0 rgba(255,199,23,0)",
+                      "0 0 26px rgba(255,199,23,0.45)",
+                      "0 0 0 rgba(255,199,23,0)",
+                    ] }}
+                    transition={{ duration: 2.6, repeat: Infinity, ease: "easeInOut" }}
+                    className="w-14 h-14 rounded-2xl flex items-center justify-center"
                     style={{
-                      background: isDark ? "#445060" : "#ffffff",
-                      border: isDark ? "1px solid #4A5760" : "1px solid #C8C8C8",
-                    }}
-                    whileHover={{
-                      scale: 1.04,
-                      borderColor: "#FFC717",
-                      boxShadow: isDark
-                        ? "0 0 18px rgba(255,199,23,0.25)"
-                        : "0 6px 20px rgba(255,199,23,0.30)",
-                      transition: { duration: 0.18 },
+                      background: isDark ? "rgba(255,199,23,0.16)" : "#303841",
+                      border: `2px solid ${isDark ? "rgba(255,199,23,0.65)" : "#FFC717"}`,
                     }}
                   >
-                    <motion.div
-                      className="text-2xl font-black leading-none mb-0.5 tabular-nums text-[#FFC717]"
-                      whileHover={{ scale: 1.05 }}
-                      transition={{ duration: 0.15 }}
-                    >
-                      {o.value}
-                    </motion.div>
-                    <p className="text-[10px]" style={{ color: isDark ? "#8EA0AA" : "#607882" }}>
-                      {o.label}
-                    </p>
+                    <span className="text-2xl font-black text-[#FFC717]">V</span>
                   </motion.div>
-                ))}
+                </div>
+
+                {/* Active fix content */}
+                <AnimatePresence mode="wait">
+                  <motion.div
+                    key={cur.id}
+                    initial={{ opacity: 0, y: 10 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    exit={{ opacity: 0, y: -10 }}
+                    transition={{ duration: 0.32, ease: [0.22, 1, 0.36, 1] }}
+                  >
+                    <div className="flex items-center justify-center gap-2 mb-2">
+                      <ActiveIcon size={14} className="text-[#FFC717]" />
+                      <h3 className="text-sm font-bold text-[#303841] dark:text-white text-center leading-tight">
+                        {cur.fixTitle}
+                      </h3>
+                    </div>
+                    <p className="text-xs text-[#3A4750] dark:text-[#A0B0BA] leading-relaxed text-center mb-4">
+                      {cur.fixHow}
+                    </p>
+
+                    <div className="flex flex-wrap justify-center gap-1.5">
+                      {cur.services.map((svc, i) => (
+                        <motion.span
+                          key={svc}
+                          initial={{ opacity: 0, scale: 0.85 }}
+                          animate={{ opacity: 1, scale: 1 }}
+                          transition={{ duration: 0.3, delay: 0.08 + i * 0.07 }}
+                          className="px-2.5 py-1 rounded-md text-[10px] font-bold uppercase tracking-wide"
+                          style={{
+                            background: isDark ? "rgba(255,199,23,0.12)" : "#FFF4CC",
+                            color: isDark ? "#FFC717" : "#8A6A00",
+                            border: "1px solid rgba(255,199,23,0.3)",
+                          }}
+                        >
+                          {svc}
+                        </motion.span>
+                      ))}
+                    </div>
+                  </motion.div>
+                </AnimatePresence>
+
+                {/* AI + Human signature */}
+                <div className="mt-5 pt-4 border-t flex items-center justify-center gap-2 text-[9px] font-semibold uppercase tracking-[0.12em]"
+                  style={{ borderColor: isDark ? "rgba(255,199,23,0.18)" : "#F0E4B8" }}
+                >
+                  <span className="text-[#607882] dark:text-[#8EA0AA]">AI-Augmented</span>
+                  <span className="text-[#FFC717]">+</span>
+                  <span className="text-[#607882] dark:text-[#8EA0AA]">Human-Led</span>
+                </div>
+              </div>
+            </div>
+
+            <Connector reduce={reduce} />
+
+            {/* ── STAGE 3 — What Improves ── */}
+            <div className="flex-1 min-w-0">
+              <StageLabel step="3" label="What Improves" color={GREEN} />
+
+              <div
+                className="rounded-xl border p-6 lg:h-[calc(100%-2.25rem)] flex flex-col justify-center relative overflow-hidden"
+                style={{
+                  background: isDark ? "#3A4750" : "#FFFFFF",
+                  borderColor: isDark ? "#445060" : "#E4E4E4",
+                }}
+              >
+                <AnimatePresence mode="wait">
+                  <motion.div
+                    key={cur.id}
+                    initial={{ opacity: 0, scale: 0.96, y: 8 }}
+                    animate={{ opacity: 1, scale: 1, y: 0 }}
+                    exit={{ opacity: 0, scale: 1.02, y: -8 }}
+                    transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
+                    className="text-center"
+                  >
+                    <div
+                      className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full mb-4 text-[10px] font-bold"
+                      style={{ background: `${GREEN}1a`, color: GREEN, border: `1px solid ${GREEN}33` }}
+                    >
+                      <Check size={11} strokeWidth={3} />
+                      Resolved
+                    </div>
+                    <div className="text-5xl md:text-6xl font-black text-[#FFC717] leading-none tabular-nums mb-2">
+                      {cur.value}
+                    </div>
+                    <div className="text-sm font-bold text-[#303841] dark:text-white mb-1">
+                      {cur.outLabel}
+                    </div>
+                    <div className="text-xs text-[#607882] dark:text-[#8EA0AA] leading-relaxed max-w-[16rem] mx-auto">
+                      {cur.outSub}
+                    </div>
+                  </motion.div>
+                </AnimatePresence>
+
+                {/* Mini outcome dots — show all 5, highlight active */}
+                <div className="flex items-center justify-center gap-1.5 mt-6">
+                  {stages.map((s, i) => (
+                    <button
+                      key={s.id}
+                      onClick={() => select(i)}
+                      aria-label={`Show ${s.gap} outcome`}
+                      className="cursor-pointer rounded-full transition-all duration-300"
+                      style={{
+                        width: active === i ? 20 : 6,
+                        height: 6,
+                        background: active === i ? "#FFC717" : isDark ? "#556070" : "#D4D4D4",
+                      }}
+                    />
+                  ))}
+                </div>
               </div>
             </div>
           </div>
 
-          {/* ── Bottom status bar ── */}
-          <motion.div
-            initial={{ opacity: 0 }}
-            animate={inView ? { opacity: 1 } : {}}
-            transition={{ delay: 1.1 }}
-            className="flex flex-wrap items-center gap-x-6 gap-y-2 px-5 py-3 border-t"
-            style={{
-              borderColor: isDark ? "#445060" : "#D4D4D4",
-              background: isDark ? "#303841" : "#F0F0F0",
-            }}
+          {/* Bottom trust bar */}
+          <div
+            className="flex flex-wrap items-center gap-x-6 gap-y-2 px-6 py-3.5 border-t"
+            style={{ borderColor: isDark ? "#445060" : "#E4E4E4", background: isDark ? "#2C353D" : "#FAFAFA" }}
           >
-            <span className="flex items-center gap-1.5 text-[10px]" style={{ color: isDark ? "#A0B0BA" : "#3A4750" }}>
-              <motion.span
-                className="w-1.5 h-1.5 rounded-full bg-[#FFC717] inline-block"
-                animate={{ opacity: [1, 0.4, 1] }}
-                transition={{ duration: 1.6, repeat: Infinity }}
-              />
-              HIPAA Compliant
-            </span>
-            <span className="text-[10px]" style={{ color: isDark ? "#A0B0BA" : "#3A4750" }}>ISO 27001 Certified</span>
-            <span className="text-[10px]" style={{ color: isDark ? "#A0B0BA" : "#3A4750" }}>200+ Organizations</span>
-            <span className="text-[10px]" style={{ color: isDark ? "#A0B0BA" : "#3A4750" }}>Since 2004</span>
-            <div className="ml-auto flex items-center gap-1.5">
-              <motion.span
-                className="w-1.5 h-1.5 rounded-full bg-[#FFC717] inline-block"
-                animate={{ opacity: [1, 0.3, 1], scale: [1, 1.3, 1] }}
-                transition={{ duration: 1.4, repeat: Infinity }}
-              />
-              <span className="text-[10px] font-semibold" style={{ color: "#FFC717" }}>
-                System Active
+            {["HIPAA Compliant", "ISO 27001 Certified", "200+ Organizations", "Since 2004"].map((t) => (
+              <span key={t} className="flex items-center gap-1.5 text-[11px] text-[#607882] dark:text-[#8EA0AA]">
+                <span className="w-1.5 h-1.5 rounded-full bg-[#FFC717]/70" />
+                {t}
               </span>
-            </div>
-          </motion.div>
+            ))}
+            <a
+              href="/contact#demo"
+              className="ml-auto inline-flex items-center gap-1.5 text-[12px] font-bold text-[#303841] dark:text-[#FFC717] hover:gap-2.5 transition-all group"
+            >
+              See it on your data
+              <ArrowRight size={13} className="group-hover:translate-x-0.5 transition-transform" />
+            </a>
+          </div>
         </motion.div>
       </div>
     </section>

@@ -3,55 +3,29 @@
 import { useState } from "react";
 import { Plus } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
+import SectionBadge from "./SectionBadge";
 
-const faqs = [
+/* ── How Valerion works / the AI coding tool ── */
+const valerionFaqs = [
   {
-    q: "What is healthcare revenue cycle management (RCM) outsourcing?",
-    a: "Healthcare RCM outsourcing means partnering with an external company to manage the financial processes tied to patient care — including medical coding, billing, claims submission, denial management, and payment posting. Rather than maintaining a fully in-house team, healthcare organizations outsource these functions to specialists who bring certified expertise, scalable capacity, and operational efficiency. The goal is to protect revenue, reduce administrative burden, and ensure compliance across the entire billing lifecycle.",
+    q: "What is Valerion Health's AI medical coding tool and how does it work?",
+    a: "Our AI coding engine reads clinical documentation — ED notes, labs, radiology reports, and discharge summaries — and predicts ICD-10, E&M, CPT, and modifier codes. Every prediction comes with the model's reasoning attached, including an MDM justification for E&M levels (complexity, diagnoses, data reviewed, and risk), so your coders can see exactly why a code was suggested instead of taking it on faith.",
   },
   {
-    q: "What types of healthcare organizations can benefit from RCM outsourcing?",
-    a: "RCM outsourcing benefits a wide range of healthcare organizations — from large hospital systems and multi-specialty physician groups to independent clinics, provider offices, and critical access or rural health facilities. Any organization dealing with coding complexity, staffing constraints, denial rates, or billing inefficiencies can improve performance through the right outsourcing partnership.",
+    q: "How does the AI tool support our coding team rather than replace it?",
+    a: "The tool is built around a review workflow, not automatic sign-off. For each predicted code, your coders can accept it, modify it, or reject it — the same day-to-day workflow they already use. When a code is modified, the coder selects a reason from a curated list (Specificity Not Achieved, Wrong Code Selection, MUE Edit Failure, and others), and that edit stays attached to the chart. The AI handles the first pass and shows its reasoning; your coders keep final judgment on every code.",
   },
   {
-    q: "How does outsourcing medical coding reduce claim denials?",
-    a: "Certified medical coders bring specialized knowledge of ICD-10, CPT, and payer-specific requirements that reduce the likelihood of coding errors at the source. Regular audits, real-time accuracy checks, and proactive denial prevention processes help catch issues before claims are submitted — resulting in fewer rejections and faster reimbursements.",
+    q: "How does Valerion Health approach revenue cycle management differently than other companies?",
+    a: "We tailor our approach to address your specific needs, whether it's maximizing reimbursements, lowering costs, or reducing time to payment. Our collective lived wisdom of two decades allows us to blend seasoned experience in traditional healthcare outsourcing solutions with data-driven insights — including AI-assisted coding — to develop the right solutions for your organization.",
   },
   {
-    q: "What is the difference between onshore and offshore RCM outsourcing?",
-    a: "Onshore outsourcing uses domestic specialists who provide consultative expertise, direct client communication, and high-touch service. Offshore outsourcing leverages global teams to optimize workflows and reduce operational costs. An integrated model — like Valerion Health's — combines both, giving healthcare organizations the benefits of local expertise and cost efficiency without sacrificing quality or responsiveness.",
+    q: "Why should I trust your organization with my business?",
+    a: "Our team has collectively spent more than 20 years working in the healthcare industry. Senior professionals from the healthcare sector work in tandem with certified coders and auditors. As a common practice, we work with coders who have at least three years of experience in addition to a proven track record.",
   },
   {
-    q: "How does Valerion Health ensure HIPAA compliance and patient data security?",
-    a: "Valerion Health is fully HIPAA compliant and ISO 27001 certified. Specific data privacy and security measures are in place across all operations to ensure the confidentiality, integrity, and protection of patient health information. These standards apply to both onshore and offshore delivery teams.",
-  },
-  {
-    q: "What turnaround times can I expect for medical coding and data management services?",
-    a: "For electronic data management, Valerion Health delivers over 98% accuracy with a 24-hour turnaround on patient data access. Coding and billing turnaround times are calibrated to each client's operational requirements and are defined as part of the engagement setup.",
-  },
-  {
-    q: "How do I know if outsourcing RCM is more cost-effective than hiring in-house staff?",
-    a: "Building an in-house RCM team requires recruiting, training, and retaining certified coders, auditors, and billing specialists — a process that is both expensive and time-intensive, particularly given current domestic staffing challenges. Outsourcing eliminates those costs while providing immediate access to experienced, credentialed professionals. It also reduces cost-to-collect and improves financial performance across the revenue cycle.",
-  },
-  {
-    q: "What credentials do Valerion Health's medical coders hold?",
-    a: "All of Valerion Health's medical coders are certified through AAPC (American Association of Professional Coders), AHIMA (American Health Information Management Association), or ACDIS (Association of Clinical Documentation Integrity Specialists). As a standard practice, we work with coders who have a minimum of three years of coding experience and a verified track record.",
-  },
-  {
-    q: "Can Valerion Health integrate with my existing EMR or practice management system?",
-    a: "Yes. Valerion Health's RCM analytics dashboard is designed to integrate with your existing EMR, providing daily updates on charges, payments, denials, adjustments, and A/R without requiring you to replace your current technology stack.",
-  },
-  {
-    q: "What is Clinical Documentation Improvement (CDI) and why does it matter?",
-    a: "CDI is the process of ensuring that clinical documentation accurately reflects the care a patient received — and that it supports appropriate billing and compliance. Gaps between clinical notes and coded claims can result in underpayment, audit risk, and poor quality reporting. A CDI program closes those gaps to protect revenue and ensure documentation integrity.",
-  },
-  {
-    q: "How quickly can Valerion Health get started with my organization?",
-    a: "Once you reach out, someone from the Valerion Health team will connect with you within 48 hours to begin the discovery process. Implementation timelines vary based on the scope of services, but solutions are designed to be easy to adopt with minimal disruption to your existing operations.",
-  },
-  {
-    q: "What factors should I evaluate when choosing a healthcare outsourcing partner?",
-    a: "Key factors include: relevant healthcare expertise and certifications, the provider's track record with similar organizations, turnaround time commitments, reporting transparency, compliance credentials (HIPAA, ISO), the ability to offer both onshore and offshore delivery, and a demonstrated willingness to tailor solutions to your specific needs rather than applying a generic model.",
+    q: "Can Valerion Health provide examples of successful outcomes it has achieved for other healthcare organizations?",
+    a: "We've helped several organizations achieve their goals. Write to us and we'll be happy to send you some case studies showcasing the impact we've helped create.",
   },
 ];
 
@@ -67,35 +41,30 @@ export default function FAQ() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
-          className="text-center mb-14"
+          className="text-center mb-12"
         >
-          <div className="inline-flex items-center gap-2 px-3 py-1 bg-[#FFC717]/10 border border-[#FFC717]/20 rounded-full text-xs text-[#303841] dark:text-[#FFC717] mb-5">
-            Frequently Asked Questions
-          </div>
-          <h2 className="text-4xl md:text-5xl font-black text-[#303841] dark:text-[#EEEEEE]">
-            Common Questions About
+          <SectionBadge className="mb-5">Frequently Asked Questions</SectionBadge>
+          <h2 className="text-4xl md:text-5xl font-black text-[#303841] dark:text-[#EEEEEE] leading-tight">
+            Common Questions,
             <br />
-            <span className="text-[#FFC717]">Healthcare Outsourcing</span>
+            <span className="text-[#FFC717]">Answered Clearly.</span>
           </h2>
         </motion.div>
 
-        {/* Accordion */}
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.55, delay: 0.1, ease: [0.22, 1, 0.36, 1] }}
-          className="flex flex-col gap-2"
-        >
-          {faqs.map((faq, i) => {
+        {/* Subheading */}
+        <div className="flex items-center gap-2.5 mb-4">
+          <span className="w-1.5 h-1.5 rounded-full bg-[#FFC717] shrink-0" />
+          <h3 className="text-xs font-bold uppercase tracking-[0.16em] text-[#607882] dark:text-[#8EA0AA]">
+            Common Questions About How Valerion Works
+          </h3>
+        </div>
+
+        <div className="flex flex-col gap-2">
+          {valerionFaqs.map((faq, i) => {
             const isOpen = open === i;
             return (
-              <motion.div
+              <div
                 key={i}
-                initial={{ opacity: 0, y: 12 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ duration: 0.4, delay: 0.1 + i * 0.04 }}
                 className={`border rounded-xl overflow-hidden transition-colors duration-300 ${
                   isOpen
                     ? "border-[#FFC717]/25 bg-white dark:bg-[#303841]"
@@ -139,10 +108,10 @@ export default function FAQ() {
                     </motion.div>
                   )}
                 </AnimatePresence>
-              </motion.div>
+              </div>
             );
           })}
-        </motion.div>
+        </div>
       </div>
     </section>
   );

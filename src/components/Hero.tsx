@@ -9,15 +9,17 @@ import MetricsStrip from "./MetricsStrip";
 
 const rotatingWords = ["Coding Errors", "Claim Denials", "Revenue Leakage", "Compliance Risk", "Staffing Gaps", "Billing Backlogs"];
 
-const demoGifUrl = "https://voh-tool-assets-654240962242-ap-south-1-an.s3.ap-south-1.amazonaws.com/valerion+reel_1.gif"; // ← paste your demo GIF URL here
+// Demo media — accepts an .mp4/.webm VIDEO or a .gif (auto-detected below). Paste your URL here.
+const demoMediaUrl = "https://voh-tool-assets-654240962242-ap-south-1-an.s3.ap-south-1.amazonaws.com/WhatsApp+Video+2026-07-14+at+4.30.03+PM.mp4";
+const isVideoDemo = /\.(mp4|webm|mov)(\?|#|$)/i.test(demoMediaUrl);
 
 const marqueeItems = [
-  "Medical Coding",
+  "Medical Coding Solutions",
   "Billing Solutions",
   "Auditing Solutions",
-  "CDI",
-  "Risk Adjustment & HCC",
-  "RCM Analytics",
+  "Education Solutions",
+  "Electronic Data Management",
+  "Revenue Cycle Management",
 ];
 
 export default function Hero() {
@@ -62,11 +64,11 @@ export default function Hero() {
       <div className="absolute inset-0" style={{ background: isDark ? "#303841" : "#ffffff", transition: "background 0.35s ease" }} />
       <div
         className="absolute top-[-20%] left-[-10%] w-[700px] h-[700px] rounded-full pointer-events-none"
-        style={{ background: "radial-gradient(circle, #FFC717 0%, transparent 70%)", animation: "blob 12s ease-in-out infinite", filter: "blur(70px)", opacity: isDark ? 0.20 : 0.13, transition: "opacity 0.35s ease" }}
+        style={{ background: "radial-gradient(circle, #FFC717 0%, transparent 70%)", animation: "blob 12s ease-in-out infinite", filter: "blur(70px)", opacity: isDark ? 0.14 : 0.09, transition: "opacity 0.35s ease" }}
       />
       <div
         className="absolute bottom-[-10%] right-[-5%] w-[550px] h-[550px] rounded-full pointer-events-none"
-        style={{ background: "radial-gradient(circle, #FFC717 0%, transparent 70%)", animation: "blob2 15s ease-in-out infinite", filter: "blur(85px)", opacity: isDark ? 0.14 : 0.09, transition: "opacity 0.35s ease" }}
+        style={{ background: "radial-gradient(circle, #FFC717 0%, transparent 70%)", animation: "blob2 15s ease-in-out infinite", filter: "blur(85px)", opacity: isDark ? 0.10 : 0.06, transition: "opacity 0.35s ease" }}
       />
       <div
         className="absolute inset-0 pointer-events-none transition-none"
@@ -93,9 +95,9 @@ export default function Hero() {
                      bg-black/[0.04] dark:bg-white/[0.04] backdrop-blur-sm border border-black/[0.08] dark:border-white/[0.08]
                      rounded-full text-xs text-[#3A4750] dark:text-[#B0BFC8] cursor-default"
         >
-          <span className="w-1.5 h-1.5 rounded-full bg-[#f5c518]" style={{ animation: "pulse-ring 2s ease-out infinite" }} />
-          Trusted by 200+ healthcare organizations across the US
-          <ArrowRight size={11} className="text-[#f5c518]" />
+          <span className="w-1.5 h-1.5 rounded-full bg-[#FFC717]" style={{ animation: "pulse-ring 2s ease-out infinite" }} />
+          Trusted by healthcare organizations across the US
+          <ArrowRight size={11} className="text-[#FFC717]" />
         </motion.div>
 
         {/* Headline */}
@@ -125,7 +127,7 @@ export default function Hero() {
                   transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
                   className="inline-block"
                   style={{
-                    background: "linear-gradient(90deg, #c49010, #f5c518, #ffe066, #f5c518, #c49010)",
+                    background: "linear-gradient(90deg, #c49010, #FFC717, #ffe066, #FFC717, #c49010)",
                     backgroundSize: "300% auto",
                     WebkitBackgroundClip: "text",
                     WebkitTextFillColor: "transparent",
@@ -147,7 +149,7 @@ export default function Hero() {
           transition={{ duration: 0.65, delay: 0.42, ease: [0.22, 1, 0.36, 1] }}
           className="max-w-xl text-base text-[#3A4750] dark:text-[#8EA0AA] leading-relaxed mb-7"
         >
-          End-to-end RCM — medical coding, CDI, auditing, HIM, risk adjustment &amp; analytics. Cut denials, close DNFB faster, and reclaim lost revenue with 99.7% coding accuracy.
+          End-to-end RCM — medical coding, CDI, auditing, risk adjustment &amp; analytics. Cut denials, close DNFB faster, and reclaim lost revenue with 99.7% coding accuracy.
         </motion.p>
 
         {/* CTA buttons */}
@@ -155,27 +157,16 @@ export default function Hero() {
           initial={{ opacity: 0, y: 18 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6, delay: 0.52, ease: [0.22, 1, 0.36, 1] }}
-          className="flex flex-col sm:flex-row items-center gap-4"
+          className="flex items-center justify-center gap-4"
         >
           <Link
             href="/contact#demo"
             className="group relative flex items-center gap-2 px-8 py-4 rounded-xl font-bold text-base text-black overflow-hidden transition-all duration-200 hover:scale-[1.04] active:scale-[0.97]"
-            style={{ background: "linear-gradient(135deg, #f5c518 0%, #e0a800 100%)", boxShadow: "0 0 0 0 rgba(245,197,24,0.4), 0 4px 24px rgba(245,197,24,0.25)", animation: "pulse-ring 2.5s ease-out infinite" }}
+            style={{ background: "linear-gradient(135deg, #FFC717 0%, #e0a800 100%)", boxShadow: "0 0 0 0 rgba(245,197,24,0.4), 0 4px 24px rgba(245,197,24,0.25)", animation: "pulse-ring 2.5s ease-out infinite" }}
           >
             <span className="relative z-10">Book a Demo</span>
             <ArrowRight size={15} className="relative z-10 group-hover:translate-x-0.5 transition-transform" />
             <span className="absolute inset-0 -skew-x-12 translate-x-[-110%] group-hover:translate-x-[110%] transition-transform duration-500 bg-white/20" />
-          </Link>
-
-          <Link
-            href="/solutions"
-            className="group flex items-center gap-2 px-8 py-4 rounded-xl font-bold text-base
-                       border-2 border-[#FFC717]/70 dark:border-[#FFC717]/60
-                       text-[#303841] dark:text-[#FFC717]
-                       hover:bg-[#FFC717]/10 hover:border-[#FFC717]
-                       transition-all duration-200 hover:scale-[1.03] active:scale-[0.97]"
-          >
-            Revenue Leak Calculator
           </Link>
         </motion.div>
       </div>
@@ -228,14 +219,33 @@ export default function Hero() {
               className="relative aspect-video overflow-hidden"
               style={{ background: isDark ? "#3A4750" : "#EEEEEE" }}
             >
-              {demoGifUrl ? (
-                // eslint-disable-next-line @next/next/no-img-element
-                <img
-                  src={demoGifUrl}
-                  alt="Valerion Health Platform Demo"
-                  className="w-full h-full object-cover"
-                  draggable={false}
-                />
+              {demoMediaUrl ? (
+                isVideoDemo ? (
+                  <video
+                    src={demoMediaUrl}
+                    className="w-full h-full object-cover"
+                    width={1280}
+                    height={720}
+                    autoPlay
+                    muted
+                    loop
+                    playsInline
+                    preload="metadata"
+                    aria-label="Valerion Health Platform Demo"
+                  />
+                ) : (
+                  // eslint-disable-next-line @next/next/no-img-element
+                  <img
+                    src={demoMediaUrl}
+                    alt="Valerion Health Platform Demo"
+                    className="w-full h-full object-cover"
+                    width={1280}
+                    height={720}
+                    loading="lazy"
+                    decoding="async"
+                    draggable={false}
+                  />
+                )
               ) : (
                 <div className="flex flex-col items-center justify-center h-full gap-4 text-center px-8">
                   <div className="w-16 h-16 rounded-2xl bg-[#FFC717]/10 border border-[#FFC717]/20 flex items-center justify-center">
@@ -243,7 +253,7 @@ export default function Hero() {
                   </div>
                   <div className="text-[#303841] dark:text-[#EEEEEE] font-bold text-lg">Platform Demo</div>
                   <div className="text-xs text-[#607882] dark:text-[#A0B0BA] border border-dashed border-[#D4D4D4] dark:border-[#445060] rounded-lg px-4 py-2">
-                    Set <code className="text-[#FFC717]">demoGifUrl</code> in Hero.tsx to show your demo
+                    Set <code className="text-[#FFC717]">demoMediaUrl</code> in Hero.tsx to show your demo
                   </div>
                 </div>
               )}

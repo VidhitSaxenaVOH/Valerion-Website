@@ -1,10 +1,11 @@
 ﻿import Link from "next/link";
 import { ArrowRight } from "lucide-react";
+import SectionBadge from "./SectionBadge";
 
 const solutions = [
   {
     icon: "🩺",
-    title: "Medical Coding",
+    title: "Medical Coding Solutions",
     description:
       "Certified coders for surgical, procedural, and diagnostic coding with 98% accuracy across all specialties.",
     tags: ["ICD-10", "CPT", "HCC"],
@@ -27,28 +28,28 @@ const solutions = [
     href: "/solutions/auditing",
   },
   {
-    icon: "📋",
-    title: "Clinical Documentation Improvement",
+    icon: "🎓",
+    title: "Education Solutions",
     description:
-      "Improve documentation quality at the point of care to support accurate coding and optimal reimbursement.",
-    tags: ["CDI", "Quality", "DRG"],
-    href: "/solutions/cdi",
+      "Coder training, credentialing prep, and continuing education that keeps your team accurate and audit-ready.",
+    tags: ["Training", "Credentialing", "CEUs"],
+    href: "/solutions/education",
   },
   {
-    icon: "📊",
-    title: "Risk Adjustment & HCC",
+    icon: "🗄️",
+    title: "Electronic Data Management",
     description:
-      "Capture every risk factor accurately to maximize reimbursement under value-based and capitated contracts.",
-    tags: ["HCC", "RAF", "Value-Based"],
-    href: "/solutions/risk-adjustment",
+      "Secure electronic health data management with 98%+ accuracy and 24-hour turnaround on patient data access.",
+    tags: ["Data", "Security", "Accuracy"],
+    href: "/solutions/data-management",
   },
   {
-    icon: "📈",
-    title: "RCM Analytics Dashboard",
+    icon: "🔄",
+    title: "Revenue Cycle Management",
     description:
-      "Real-time visibility into your financial performance with actionable KPIs, trend analysis, and payer benchmarks.",
-    tags: ["Real-time", "KPIs", "Reporting"],
-    href: "/solutions/analytics",
+      "End-to-end revenue cycle management — from eligibility and coding to billing, denials, and collections.",
+    tags: ["Eligibility", "A/R", "Collections"],
+    href: "/solutions/rcm",
   },
 ];
 
@@ -57,14 +58,12 @@ export default function Solutions() {
     <section className="py-16 bg-white dark:bg-[#303841]">
       <div className="max-w-7xl mx-auto px-6">
         {/* Header */}
-        <div className="max-w-2xl mb-16">
-          <div className="inline-flex items-center gap-2 px-3 py-1 bg-[#FFC717]/10 border border-[#FFC717]/20 rounded-full text-xs text-[#303841] dark:text-[#FFC717] mb-5">
-            Solutions Suite
-          </div>
+        <div className="text-center max-w-2xl mx-auto mb-12">
+          <SectionBadge className="mb-5">Solutions Suite</SectionBadge>
           <h2 className="text-4xl md:text-5xl font-black text-[#303841] dark:text-white mb-4 leading-tight">
             Your Challenges,
             <br />
-            <span className="text-[#f5c518]">Our Expertise.</span>
+            <span className="text-[#FFC717]">Our Expertise.</span>
           </h2>
           <p className="text-[#3A4750] dark:text-[#B0BFC8] text-lg">
             Purpose-built RCM solutions that address every pain point in your revenue cycle — from coding accuracy to collections velocity.
@@ -88,7 +87,7 @@ export default function Solutions() {
                 {s.icon}
               </div>
 
-              <h3 className="text-base font-bold text-[#303841] dark:text-white mb-2 group-hover:text-[#f5c518] transition-colors">
+              <h3 className="text-base font-bold text-[#303841] dark:text-white mb-2 group-hover:text-[#FFC717] transition-colors">
                 {s.title}
               </h3>
               <p className="text-sm text-[#3A4750] dark:text-[#8EA0AA] leading-relaxed mb-4">
@@ -108,7 +107,7 @@ export default function Solutions() {
               </div>
 
               {/* Arrow */}
-              <div className="flex items-center gap-1 text-xs text-[#607882] dark:text-[#667880] group-hover:text-[#f5c518] transition-colors">
+              <div className="flex items-center gap-1 text-xs text-[#607882] dark:text-[#667880] group-hover:text-[#FFC717] transition-colors">
                 Learn more
                 <ArrowRight size={12} className="group-hover:translate-x-0.5 transition-transform" />
               </div>
