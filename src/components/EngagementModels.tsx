@@ -62,10 +62,10 @@ export default function EngagementModels() {
   const CurrentIcon = current?.icon;
 
   return (
-    <section className="py-16 bg-white dark:bg-[#303841] relative overflow-hidden">
+    <section className="py-16 bg-[#FFB700] dark:bg-[#303841] relative overflow-hidden">
       <div
         className="absolute inset-0 pointer-events-none"
-        style={{ background: "radial-gradient(ellipse 60% 50% at 30% 40%, rgba(245,197,24,0.035) 0%, transparent 65%)" }}
+        style={{ background: "radial-gradient(ellipse 60% 50% at 30% 40%, rgba(255,183,0,0.035) 0%, transparent 65%)" }}
       />
 
       <div className="relative z-10 max-w-7xl mx-auto px-6">
@@ -77,13 +77,13 @@ export default function EngagementModels() {
           transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
           className="text-center max-w-2xl mx-auto mb-10"
         >
-          <SectionBadge className="mb-4">Flexible Delivery</SectionBadge>
-          <h2 className="text-4xl md:text-5xl font-black text-[#303841] dark:text-white leading-tight mb-3">
+          <SectionBadge variant="eyebrow" code="04" className="mb-4">Flexible Delivery</SectionBadge>
+          <h2 className="text-4xl md:text-6xl font-bold tracking-tight leading-none text-[#0f0f0f] dark:text-white leading-tight mb-3">
             Three Ways
-            <br />
-            <span className="text-[#FFC717]">to Engage.</span>
+            
+            <span className="text-[#0f0f0f]"> to Engage.</span>
           </h2>
-          <p className="text-[#3A4750] dark:text-[#A0B0BA] text-base leading-relaxed">
+          <p className="text-[#0f0f0f]/60 dark:text-[#A0B0BA] text-base leading-relaxed">
             Run it, power it, or blend both — tap a model to see how it works.
           </p>
         </motion.div>
@@ -104,22 +104,22 @@ export default function EngagementModels() {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, margin: "-40px" }}
                 transition={{ duration: 0.5, delay: i * 0.1, ease: [0.22, 1, 0.36, 1] }}
-                className="group relative flex flex-col text-left p-6 rounded-2xl cursor-pointer transition-transform duration-300 hover:-translate-y-1.5 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#FFC717]/60 focus-visible:ring-offset-2 focus-visible:ring-offset-white dark:focus-visible:ring-offset-[#303841]"
+                className="group relative flex flex-col text-left p-6 rounded-2xl cursor-pointer transition-transform duration-300 hover:-translate-y-1.5 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#FFB700]/60 focus-visible:ring-offset-2 focus-visible:ring-offset-white dark:focus-visible:ring-offset-[#303841]"
               >
                 {/* layered styling via classes for theme-awareness */}
                 <div
                   className={`absolute inset-0 rounded-2xl border transition-all duration-300 ${
                     m.highlight
-                      ? "border-[#FFC717]/55 bg-[#FFFCF2] dark:bg-[#FFC717]/[0.06] group-hover:border-[#FFC717]"
+                      ? "border-[#FFB700]/55 bg-[#FFFCF2] dark:bg-[#FFB700]/[0.06] group-hover:border-[#FFB700]"
                       : isActive
-                        ? "border-[#FFC717]/70 bg-[#F7F7F7] dark:bg-[#3A4750]"
-                        : "border-[#D4D4D4] dark:border-[#445060] bg-[#F7F7F7] dark:bg-[#3A4750] group-hover:border-[#FFC717]/60 group-hover:shadow-xl dark:group-hover:shadow-none"
+                        ? "border-[#FFB700]/70 bg-[#F7F7F7] dark:bg-[#3A4750]"
+                        : "border-[#D4D4D4] dark:border-[#445060] bg-[#F7F7F7] dark:bg-[#3A4750] group-hover:border-[#FFB700]/60 group-hover:shadow-xl dark:group-hover:shadow-none"
                   }`}
                   style={
                     m.highlight
-                      ? { boxShadow: "0 12px 40px rgba(255,199,23,0.12)" }
+                      ? { boxShadow: "0 12px 40px rgba(255,183,0,0.12)" }
                       : isActive
-                        ? { boxShadow: "0 0 0 1px rgba(255,199,23,0.4)" }
+                        ? { boxShadow: "0 0 0 1px rgba(255,183,0,0.4)" }
                         : undefined
                   }
                 />
@@ -127,7 +127,7 @@ export default function EngagementModels() {
                 <div className="relative z-10 flex flex-col h-full">
                   {m.highlight && (
                     <div className="absolute -top-3 right-0">
-                      <span className="text-[9px] font-black uppercase tracking-widest px-2.5 py-1 rounded-full bg-[#FFC717] text-[#303841]">
+                      <span className="text-[9px] font-bold uppercase tracking-widest px-2.5 py-1 rounded-full bg-[#FFB700] text-[#0f0f0f]">
                         Most Popular
                       </span>
                     </div>
@@ -137,28 +137,28 @@ export default function EngagementModels() {
                     <div
                       className={`w-11 h-11 rounded-xl flex items-center justify-center transition-colors duration-300 ${
                         m.highlight
-                          ? "bg-[#FFC717] text-[#303841]"
+                          ? "bg-[#FFB700] text-[#0f0f0f]"
                           : isActive
-                            ? "bg-[#FFC717]/12 border border-[#FFC717]/30 text-[#FFC717]"
-                            : "bg-[#303841]/[0.05] dark:bg-white/[0.06] border border-[#303841]/10 dark:border-white/10 text-[#607882] dark:text-[#8EA0AA] group-hover:bg-[#FFC717]/12 group-hover:border-[#FFC717]/30 group-hover:text-[#FFC717]"
+                            ? "bg-[#FFB700]/12 border border-[#FFB700]/30 text-[#FFB700]"
+                            : "bg-[#303841]/[0.05] dark:bg-white/[0.06] border border-[#303841]/10 dark:border-white/10 text-[#0f0f0f]/60 dark:text-[#8EA0AA] group-hover:bg-[#FFB700]/12 group-hover:border-[#FFB700]/30 group-hover:text-[#FFB700]"
                       }`}
                     >
                       <Icon size={19} />
                     </div>
-                    <span className="text-[10px] font-bold uppercase tracking-widest text-[#607882] dark:text-[#8EA0AA]">
+                    <span className="text-[10px] font-bold uppercase tracking-widest text-[#0f0f0f]/60 dark:text-[#8EA0AA]">
                       {m.tag}
                     </span>
                   </div>
 
-                  <h3 className="text-base font-black text-[#303841] dark:text-white leading-snug mb-2 group-hover:text-[#FFC717] transition-colors duration-200">
+                  <h3 className="text-base font-bold text-[#0f0f0f] dark:text-white leading-snug mb-2 group-hover:text-[#FFB700] transition-colors duration-200">
                     {m.name}
                   </h3>
-                  <p className="text-[13px] text-[#3A4750] dark:text-[#8EA0AA] leading-relaxed mb-5">
+                  <p className="text-sm text-[#0f0f0f]/60 dark:text-[#8EA0AA] leading-relaxed mb-5">
                     {m.blurb}
                   </p>
 
                   {/* Expand cue */}
-                  <div className="mt-auto inline-flex items-center gap-1.5 text-[12px] font-bold text-[#607882] dark:text-[#8EA0AA] group-hover:text-[#FFC717] transition-colors duration-200">
+                  <div className="mt-auto inline-flex items-center gap-1.5 text-[12px] font-bold text-[#0f0f0f]/60 dark:text-[#8EA0AA] group-hover:text-[#FFB700] transition-colors duration-200">
                     {isActive ? "Hide details" : "See how it works"}
                     <ChevronDown
                       size={14}
@@ -186,41 +186,41 @@ export default function EngagementModels() {
               <div className="mt-5">
                 {/* Services-Only → Solutions section */}
                 {active === 0 && (
-                  <div className="rounded-2xl border border-[#FFC717]/30 overflow-hidden">
+                  <div className="rounded-2xl border border-[#FFB700]/30 overflow-hidden">
                     <Solutions />
                   </div>
                 )}
 
                 {/* Technology-Only → AI & Technology section */}
                 {active === 1 && (
-                  <div className="rounded-2xl border border-[#FFC717]/30 overflow-hidden">
+                  <div className="rounded-2xl border border-[#FFB700]/30 overflow-hidden">
                     <AITechnology />
                   </div>
                 )}
 
                 {/* Hybrid → concise inline detail */}
                 {active === 2 && current && CurrentIcon && (
-                  <div className="rounded-2xl border border-[#FFC717]/35 bg-[#F7F7F7] dark:bg-[#3A4750] p-7 relative overflow-hidden">
+                  <div className="rounded-2xl border border-[#FFB700]/35 bg-[#F7F7F7] dark:bg-[#3A4750] p-7 relative overflow-hidden">
                     <div
                       className="absolute inset-x-0 top-0 h-px"
-                      style={{ background: "linear-gradient(90deg, transparent, rgba(245,197,24,0.7) 50%, transparent)" }}
+                      style={{ background: "linear-gradient(90deg, transparent, rgba(255,183,0,0.7) 50%, transparent)" }}
                     />
                     <div className="grid lg:grid-cols-[1fr_1.2fr] gap-7 items-start">
                       <div>
                         <div className="flex items-center gap-3 mb-3">
-                          <div className="w-11 h-11 rounded-xl bg-[#FFC717]/12 border border-[#FFC717]/30 flex items-center justify-center flex-shrink-0">
-                            <CurrentIcon size={19} className="text-[#FFC717]" />
+                          <div className="w-11 h-11 rounded-xl bg-[#FFB700]/12 border border-[#FFB700]/30 flex items-center justify-center flex-shrink-0">
+                            <CurrentIcon size={19} className="text-[#FFB700]" />
                           </div>
-                          <h3 className="text-xl font-black text-[#303841] dark:text-white leading-tight">
+                          <h3 className="text-xl font-bold text-[#0f0f0f] dark:text-white leading-tight">
                             {current.name}
                           </h3>
                         </div>
-                        <p className="text-sm text-[#3A4750] dark:text-[#A0B0BA] leading-relaxed mb-5">
+                        <p className="text-sm text-[#0f0f0f]/60 dark:text-[#A0B0BA] leading-relaxed mb-5">
                           {current.intro}
                         </p>
                         <Link
                           href="/contact#demo"
-                          className="inline-flex items-center gap-2 px-5 py-2.5 bg-[#FFC717] text-[#303841] text-sm font-bold rounded-xl hover:bg-[#e0b010] transition-colors group"
+                          className="inline-flex items-center gap-2 px-5 py-2.5 bg-[#FFB700] text-[#0f0f0f] text-sm font-bold rounded-xl hover:bg-[#e0b010] transition-colors group"
                         >
                           Book a demo
                           <ArrowRight size={14} className="group-hover:translate-x-0.5 transition-transform" />
@@ -230,7 +230,7 @@ export default function EngagementModels() {
                         {current.points.map((pt) => (
                           <div key={pt} className="flex items-start gap-2.5">
                             <Check size={14} strokeWidth={3} className="text-[#3FB984] shrink-0 mt-0.5" />
-                            <span className="text-[13px] text-[#3A4750] dark:text-[#B0BFC8] leading-snug">{pt}</span>
+                            <span className="text-[13px] text-[#0f0f0f]/60 dark:text-[#B0BFC8] leading-snug">{pt}</span>
                           </div>
                         ))}
                       </div>
@@ -251,18 +251,18 @@ export default function EngagementModels() {
           className="mt-6 flex flex-wrap items-center justify-center gap-x-6 gap-y-2 px-5 py-4 rounded-xl
                      border border-[#D4D4D4] dark:border-[#445060] bg-[#F7F7F7] dark:bg-[#3A4750]/40"
         >
-          <span className="text-xs font-semibold text-[#3A4750] dark:text-[#B0BFC8]">
+          <span className="text-xs font-semibold text-[#0f0f0f]/60 dark:text-[#B0BFC8]">
             Every model is available:
           </span>
           {["Onshore", "Offshore", "Blended"].map((loc) => (
-            <span key={loc} className="flex items-center gap-1.5 text-xs text-[#607882] dark:text-[#8EA0AA]">
-              <span className="w-1.5 h-1.5 rounded-full bg-[#FFC717]" />
+            <span key={loc} className="flex items-center gap-1.5 text-xs text-[#0f0f0f]/60 dark:text-[#8EA0AA]">
+              <span className="w-1.5 h-1.5 rounded-full bg-[#FFB700]" />
               {loc}
             </span>
           ))}
           <Link
             href="/contact#demo"
-            className="ml-auto inline-flex items-center gap-1.5 text-xs font-bold text-[#303841] dark:text-[#FFC717] hover:gap-2.5 transition-all group"
+            className="ml-auto inline-flex items-center gap-1.5 text-xs font-bold text-[#0f0f0f] dark:text-[#FFB700] hover:gap-2.5 transition-all group"
           >
             Find your model
             <ArrowRight size={13} className="group-hover:translate-x-0.5 transition-transform" />

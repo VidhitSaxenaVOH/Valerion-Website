@@ -50,7 +50,7 @@ export default function WhyValerion() {
         className="absolute inset-0 pointer-events-none"
         style={{
           background:
-            "radial-gradient(ellipse 60% 50% at 20% 60%, rgba(245,197,24,0.04) 0%, transparent 65%)",
+            "radial-gradient(ellipse 60% 50% at 20% 60%, rgba(255,183,0,0.04) 0%, transparent 65%)",
         }}
       />
 
@@ -65,13 +65,13 @@ export default function WhyValerion() {
               viewport={{ once: true }}
               transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
             >
-              <SectionBadge className="mb-5">Why Valerion</SectionBadge>
-              <h2 className="text-4xl md:text-5xl font-black text-[#303841] dark:text-white mb-6 leading-tight">
+              <SectionBadge variant="eyebrow" code="07" className="mb-5">Why Valerion</SectionBadge>
+              <h2 className="text-4xl md:text-6xl font-bold tracking-tight leading-none text-[#0f0f0f] dark:text-white mb-6">
                 Local Expertise Meets
                 <br />
-                <span className="text-[#FFC717]">Global Efficiency.</span>
+                <span className="text-[#FFB700]">Global Efficiency.</span>
               </h2>
-              <p className="text-[#3A4750] dark:text-[#A0B0BA] text-lg mb-12 leading-relaxed">
+              <p className="text-[#0f0f0f]/60 dark:text-[#A0B0BA] text-lg mb-12 leading-relaxed">
                 You shouldn&apos;t have to hand over your entire revenue cycle to get
                 results. Run it as a fully managed service, license our technology for
                 your own team, or blend both — delivered onshore, offshore, or fully
@@ -90,14 +90,14 @@ export default function WhyValerion() {
                   transition={{ duration: 0.5, delay: i * 0.09, ease: [0.22, 1, 0.36, 1] }}
                   className="flex gap-5 group"
                 >
-                  <div className="shrink-0 text-2xl font-black text-[#9CA9B0] dark:text-[#556070] w-8 group-hover:text-[#FFC717] dark:group-hover:text-[#FFC717] transition-colors duration-300">
+                  <div className="shrink-0 text-2xl font-bold text-[#FFB700] dark:text-[#556070] w-8 group-hover:text-[#FFB700] dark:group-hover:text-[#FFB700] transition-colors duration-300">
                     {p.number}
                   </div>
                   <div>
-                    <h3 className="text-[#303841] dark:text-white font-bold mb-1.5 group-hover:text-[#FFC717] transition-colors duration-300">
+                    <h3 className="text-[#0f0f0f] dark:text-white font-bold mb-1.5 group-hover:text-[#0f0f0f] transition-colors duration-300">
                       {p.title}
                     </h3>
-                    <p className="text-[#3A4750] dark:text-[#8EA0AA] text-sm leading-relaxed">
+                    <p className="text-[#0f0f0f]/60 dark:text-[#8EA0AA] text-sm leading-relaxed">
                       {p.description}
                     </p>
                   </div>
@@ -120,11 +120,11 @@ export default function WhyValerion() {
                 className="absolute inset-x-0 top-0 h-px"
                 style={{
                   background:
-                    "linear-gradient(90deg, transparent, rgba(245,197,24,0.5) 50%, transparent)",
+                    "linear-gradient(90deg, transparent, rgba(255,183,0,0.5) 50%, transparent)",
                 }}
               />
 
-              <div className="text-xs font-semibold text-[#3A4750] dark:text-[#7A8E98] uppercase tracking-widest mb-6">
+              <div className="text-xs font-semibold text-[#0f0f0f]/60 dark:text-[#7A8E98] uppercase tracking-widest mb-6">
                 Everything included
               </div>
 
@@ -142,7 +142,7 @@ export default function WhyValerion() {
                       size={15}
                       className="text-[#3FB984] shrink-0 group-hover:scale-110 transition-transform duration-200"
                     />
-                    <span className="text-sm text-[#3A4750] dark:text-[#B0BFC8] group-hover:text-[#303841] dark:group-hover:text-[#aaa] transition-colors duration-200">
+                    <span className="text-sm text-[#0f0f0f]/60 dark:text-[#B0BFC8] group-hover:text-[#0f0f0f] dark:group-hover:text-[#aaa] transition-colors duration-200">
                       {f}
                     </span>
                   </motion.div>
@@ -162,15 +162,15 @@ export default function WhyValerion() {
                   {["JD", "SR", "KM", "TL"].map((init) => (
                     <div
                       key={init}
-                      className="w-9 h-9 rounded-full bg-[#303841]/[0.06] dark:bg-white/[0.08] border-2 border-white dark:border-[#303841] flex items-center justify-center text-[11px] font-bold text-[#3A4750] dark:text-[#B0BFC8]"
+                      className="w-9 h-9 rounded-full bg-[#303841]/[0.06] dark:bg-white/[0.08] border-2 border-white dark:border-[#303841] flex items-center justify-center text-[11px] font-bold text-[#0f0f0f]/60 dark:text-[#B0BFC8]"
                     >
                       {init}
                     </div>
                   ))}
                 </div>
                 <div>
-                  <div className="text-sm text-[#303841] dark:text-white font-semibold">200+ organizations trust us</div>
-                  <div className="text-xs text-[#3A4750] dark:text-[#7A8E98]">No long-term contract required</div>
+                  <div className="text-sm text-[#0f0f0f] dark:text-white font-semibold">200+ organizations trust us</div>
+                  <div className="text-xs text-[#0f0f0f]/60 dark:text-[#7A8E98]">No long-term contract required</div>
                 </div>
               </motion.div>
             </div>

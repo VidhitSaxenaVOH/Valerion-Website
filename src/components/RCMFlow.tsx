@@ -90,14 +90,14 @@ function Connector({ reduce }: { reduce: boolean | null }) {
       <div className="hidden lg:block relative w-full h-px bg-[#D4D4D4] dark:bg-[#445060]">
         {!reduce && (
           <motion.span
-            className="absolute -top-[3px] w-1.5 h-1.5 rounded-full bg-[#FFC717]"
-            style={{ boxShadow: "0 0 8px rgba(255,199,23,0.7)" }}
+            className="absolute -top-[3px] w-1.5 h-1.5 rounded-full bg-[#FFB700]"
+            style={{ boxShadow: "0 0 8px rgba(255,183,0,0.7)" }}
             animate={{ left: ["-4%", "100%"], opacity: [0, 1, 1, 0] }}
             transition={{ duration: 1.7, repeat: Infinity, ease: "easeInOut" }}
           />
         )}
       </div>
-      <ArrowDown className="lg:hidden text-[#FFC717]" size={18} />
+      <ArrowDown className="lg:hidden text-[#FFB700]" size={18} />
     </div>
   );
 }
@@ -106,12 +106,12 @@ function StageLabel({ step, label, color }: { step: string; label: string; color
   return (
     <div className="flex items-center gap-2 mb-4">
       <span
-        className="w-5 h-5 rounded-md flex items-center justify-center text-[10px] font-black flex-shrink-0"
+        className="w-5 h-5 rounded-md flex items-center justify-center text-[10px] font-bold flex-shrink-0"
         style={{ background: `${color}1f`, color, border: `1px solid ${color}40` }}
       >
         {step}
       </span>
-      <span className="text-[10px] font-bold uppercase tracking-[0.16em] text-[#607882] dark:text-[#8EA0AA]">
+      <span className="text-[10px] font-bold uppercase tracking-[0.16em] text-[#0f0f0f]/60 dark:text-[#8EA0AA]">
         {label}
       </span>
     </div>
@@ -160,7 +160,7 @@ export default function RCMFlow() {
         className="absolute inset-0 pointer-events-none"
         style={{
           background: isDark
-            ? "radial-gradient(ellipse 55% 45% at 50% 42%, rgba(255,199,23,0.05) 0%, transparent 70%)"
+            ? "radial-gradient(ellipse 55% 45% at 50% 42%, rgba(255,183,0,0.05) 0%, transparent 70%)"
             : "radial-gradient(ellipse 60% 50% at 50% 42%, rgba(48,56,65,0.04) 0%, transparent 70%)",
         }}
       />
@@ -175,13 +175,13 @@ export default function RCMFlow() {
           transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
           className="text-center mb-12"
         >
-          <SectionBadge className="mb-4">See It In Action</SectionBadge>
-          <h2 className="text-4xl md:text-5xl font-black text-[#303841] dark:text-[#EEEEEE] leading-tight">
+          <SectionBadge variant="eyebrow" code="05" className="mb-4">See It In Action</SectionBadge>
+          <h2 className="text-4xl md:text-6xl font-bold tracking-tight leading-none text-[#0f0f0f] dark:text-[#EEEEEE]">
             From Revenue Leak
             <br />
-            <span className="text-[#FFC717]">to Recovered Revenue</span>
+            <span className="text-[#FFB700]">to Recovered Revenue</span>
           </h2>
-          <p className="text-[#3A4750] dark:text-[#A0B0BA] text-base mt-4 max-w-xl mx-auto leading-relaxed">
+          <p className="text-[#0f0f0f]/60 dark:text-[#A0B0BA] text-base mt-4 max-w-xl mx-auto leading-relaxed">
             Pick a revenue leak below to see how our engine fixes it — and the
             measurable result it delivers.
           </p>
@@ -206,7 +206,7 @@ export default function RCMFlow() {
           {/* Thin top accent */}
           <div
             className="h-[2px]"
-            style={{ background: "linear-gradient(90deg, transparent, #FFC717 50%, transparent)" }}
+            style={{ background: "linear-gradient(90deg, transparent, #FFB700 50%, transparent)" }}
           />
 
           <div className="flex flex-col lg:flex-row lg:items-stretch p-5 sm:p-7 gap-2 lg:gap-0">
@@ -225,16 +225,16 @@ export default function RCMFlow() {
                       role="tab"
                       aria-selected={isActive}
                       onClick={() => select(i)}
-                      className="group relative text-left rounded-xl border p-3 cursor-pointer transition-colors duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#FFC717]/60"
+                      className="group relative text-left rounded-xl border p-3 cursor-pointer transition-colors duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#FFB700]/60"
                       style={{
                         background: isActive
                           ? isDark ? "#3A4750" : "#FFFFFF"
                           : isDark ? "rgba(255,255,255,0.02)" : "#F7F7F7",
                         borderColor: isActive
-                          ? "rgba(255,199,23,0.55)"
+                          ? "rgba(255,183,0,0.55)"
                           : isDark ? "#445060" : "#E4E4E4",
                         boxShadow: isActive
-                          ? isDark ? "0 0 0 1px rgba(255,199,23,0.25)" : "0 6px 18px rgba(48,56,65,0.08)"
+                          ? isDark ? "0 0 0 1px rgba(255,183,0,0.25)" : "0 6px 18px rgba(48,56,65,0.08)"
                           : "none",
                       }}
                     >
@@ -242,11 +242,11 @@ export default function RCMFlow() {
                         <span
                           className="w-8 h-8 rounded-lg flex items-center justify-center flex-shrink-0 transition-colors"
                           style={{
-                            background: isActive ? "rgba(255,199,23,0.14)" : isDark ? "#445060" : "#EEEEEE",
-                            border: `1px solid ${isActive ? "rgba(255,199,23,0.4)" : "transparent"}`,
+                            background: isActive ? "rgba(255,183,0,0.14)" : isDark ? "#445060" : "#EEEEEE",
+                            border: `1px solid ${isActive ? "rgba(255,183,0,0.4)" : "transparent"}`,
                           }}
                         >
-                          <Icon size={15} style={{ color: isActive ? "#FFC717" : isDark ? "#7A8E98" : "#607882" }} />
+                          <Icon size={15} style={{ color: isActive ? "#FFB700" : isDark ? "#7A8E98" : "#607882" }} />
                         </span>
                         <div className="min-w-0">
                           <div
@@ -267,7 +267,7 @@ export default function RCMFlow() {
                       {/* Active-only progress bar */}
                       {isActive && !reduce && (
                         <div className="mt-3 h-0.5 rounded-full overflow-hidden" style={{ background: isDark ? "#445060" : "#E4E4E4" }}>
-                          <div className="h-full bg-[#FFC717] rounded-full" style={{ width: `${progress}%` }} />
+                          <div className="h-full bg-[#FFB700] rounded-full" style={{ width: `${progress}%` }} />
                         </div>
                       )}
                     </button>
@@ -280,31 +280,31 @@ export default function RCMFlow() {
 
             {/* ── STAGE 2 — The Fix (engine) ── */}
             <div className="lg:w-[300px] flex-shrink-0">
-              <StageLabel step="2" label="How Valerion Fixes It" color="#FFC717" />
+              <StageLabel step="2" label="How Valerion Fixes It" color="#FFB700" />
 
               <div
                 className="rounded-xl border p-5 lg:h-[calc(100%-2.25rem)] relative overflow-hidden"
                 style={{
-                  background: isDark ? "rgba(255,199,23,0.04)" : "#FFFCF2",
-                  borderColor: "rgba(255,199,23,0.3)",
+                  background: isDark ? "rgba(255,183,0,0.04)" : "#FFFCF2",
+                  borderColor: "rgba(255,183,0,0.3)",
                 }}
               >
                 {/* Pulsing engine core */}
                 <div className="flex justify-center mb-4">
                   <motion.div
                     animate={reduce ? {} : { boxShadow: [
-                      "0 0 0 rgba(255,199,23,0)",
-                      "0 0 26px rgba(255,199,23,0.45)",
-                      "0 0 0 rgba(255,199,23,0)",
+                      "0 0 0 rgba(255,183,0,0)",
+                      "0 0 26px rgba(255,183,0,0.45)",
+                      "0 0 0 rgba(255,183,0,0)",
                     ] }}
                     transition={{ duration: 2.6, repeat: Infinity, ease: "easeInOut" }}
                     className="w-14 h-14 rounded-2xl flex items-center justify-center"
                     style={{
-                      background: isDark ? "rgba(255,199,23,0.16)" : "#303841",
-                      border: `2px solid ${isDark ? "rgba(255,199,23,0.65)" : "#FFC717"}`,
+                      background: isDark ? "rgba(255,183,0,0.16)" : "#303841",
+                      border: `2px solid ${isDark ? "rgba(255,183,0,0.65)" : "#FFB700"}`,
                     }}
                   >
-                    <span className="text-2xl font-black text-[#FFC717]">V</span>
+                    <span className="text-2xl font-bold text-[#FFB700]">V</span>
                   </motion.div>
                 </div>
 
@@ -318,12 +318,12 @@ export default function RCMFlow() {
                     transition={{ duration: 0.32, ease: [0.22, 1, 0.36, 1] }}
                   >
                     <div className="flex items-center justify-center gap-2 mb-2">
-                      <ActiveIcon size={14} className="text-[#FFC717]" />
-                      <h3 className="text-sm font-bold text-[#303841] dark:text-white text-center leading-tight">
+                      <ActiveIcon size={14} className="text-[#FFB700]" />
+                      <h3 className="text-sm font-bold text-[#0f0f0f] dark:text-white text-center leading-tight">
                         {cur.fixTitle}
                       </h3>
                     </div>
-                    <p className="text-xs text-[#3A4750] dark:text-[#A0B0BA] leading-relaxed text-center mb-4">
+                    <p className="text-sm text-[#0f0f0f]/60 dark:text-[#A0B0BA] leading-relaxed text-center mb-4">
                       {cur.fixHow}
                     </p>
 
@@ -336,9 +336,9 @@ export default function RCMFlow() {
                           transition={{ duration: 0.3, delay: 0.08 + i * 0.07 }}
                           className="px-2.5 py-1 rounded-md text-[10px] font-bold uppercase tracking-wide"
                           style={{
-                            background: isDark ? "rgba(255,199,23,0.12)" : "#FFF4CC",
-                            color: isDark ? "#FFC717" : "#8A6A00",
-                            border: "1px solid rgba(255,199,23,0.3)",
+                            background: isDark ? "rgba(255,183,0,0.12)" : "#FFF4CC",
+                            color: isDark ? "#FFB700" : "#8A6A00",
+                            border: "1px solid rgba(255,183,0,0.3)",
                           }}
                         >
                           {svc}
@@ -350,11 +350,11 @@ export default function RCMFlow() {
 
                 {/* AI + Human signature */}
                 <div className="mt-5 pt-4 border-t flex items-center justify-center gap-2 text-[9px] font-semibold uppercase tracking-[0.12em]"
-                  style={{ borderColor: isDark ? "rgba(255,199,23,0.18)" : "#F0E4B8" }}
+                  style={{ borderColor: isDark ? "rgba(255,183,0,0.18)" : "#F0E4B8" }}
                 >
-                  <span className="text-[#607882] dark:text-[#8EA0AA]">AI-Augmented</span>
-                  <span className="text-[#FFC717]">+</span>
-                  <span className="text-[#607882] dark:text-[#8EA0AA]">Human-Led</span>
+                  <span className="text-[#0f0f0f]/60 dark:text-[#8EA0AA]">AI-Augmented</span>
+                  <span className="text-[#FFB700]">+</span>
+                  <span className="text-[#0f0f0f]/60 dark:text-[#8EA0AA]">Human-Led</span>
                 </div>
               </div>
             </div>
@@ -388,13 +388,13 @@ export default function RCMFlow() {
                       <Check size={11} strokeWidth={3} />
                       Resolved
                     </div>
-                    <div className="text-5xl md:text-6xl font-black text-[#FFC717] leading-none tabular-nums mb-2">
+                    <div className="text-5xl md:text-6xl font-bold text-[#FFB700] leading-none tabular-nums mb-2">
                       {cur.value}
                     </div>
-                    <div className="text-sm font-bold text-[#303841] dark:text-white mb-1">
+                    <div className="text-sm font-bold text-[#0f0f0f] dark:text-white mb-1">
                       {cur.outLabel}
                     </div>
-                    <div className="text-xs text-[#607882] dark:text-[#8EA0AA] leading-relaxed max-w-[16rem] mx-auto">
+                    <div className="text-xs text-[#0f0f0f]/60 dark:text-[#8EA0AA] leading-relaxed max-w-[16rem] mx-auto">
                       {cur.outSub}
                     </div>
                   </motion.div>
@@ -411,7 +411,7 @@ export default function RCMFlow() {
                       style={{
                         width: active === i ? 20 : 6,
                         height: 6,
-                        background: active === i ? "#FFC717" : isDark ? "#556070" : "#D4D4D4",
+                        background: active === i ? "#FFB700" : isDark ? "#556070" : "#D4D4D4",
                       }}
                     />
                   ))}
@@ -426,14 +426,14 @@ export default function RCMFlow() {
             style={{ borderColor: isDark ? "#445060" : "#E4E4E4", background: isDark ? "#2C353D" : "#FAFAFA" }}
           >
             {["HIPAA Compliant", "ISO 27001 Certified", "200+ Organizations", "Since 2004"].map((t) => (
-              <span key={t} className="flex items-center gap-1.5 text-[11px] text-[#607882] dark:text-[#8EA0AA]">
-                <span className="w-1.5 h-1.5 rounded-full bg-[#FFC717]/70" />
+              <span key={t} className="flex items-center gap-1.5 text-[11px] text-[#0f0f0f]/60 dark:text-[#8EA0AA]">
+                <span className="w-1.5 h-1.5 rounded-full bg-[#FFB700]/70" />
                 {t}
               </span>
             ))}
             <a
               href="/contact#demo"
-              className="ml-auto inline-flex items-center gap-1.5 text-[12px] font-bold text-[#303841] dark:text-[#FFC717] hover:gap-2.5 transition-all group"
+              className="ml-auto inline-flex items-center gap-1.5 text-[12px] font-bold text-[#0f0f0f] dark:text-[#FFB700] hover:gap-2.5 transition-all group"
             >
               See it on your data
               <ArrowRight size={13} className="group-hover:translate-x-0.5 transition-transform" />

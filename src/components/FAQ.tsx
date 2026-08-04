@@ -33,7 +33,7 @@ export default function FAQ() {
   const [open, setOpen] = useState<number | null>(0);
 
   return (
-    <section className="py-16 bg-[#F5F5F5] dark:bg-[#3A4750]">
+    <section className="py-16 bg-[#FFB700] dark:bg-[#3A4750]">
       <div className="max-w-3xl mx-auto px-6">
         {/* Header */}
         <motion.div
@@ -43,18 +43,18 @@ export default function FAQ() {
           transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
           className="text-center mb-12"
         >
-          <SectionBadge className="mb-5">Frequently Asked Questions</SectionBadge>
-          <h2 className="text-4xl md:text-5xl font-black text-[#303841] dark:text-[#EEEEEE] leading-tight">
+          <SectionBadge variant="eyebrow" code="09" className="mb-5">Frequently Asked Questions</SectionBadge>
+          <h2 className="text-4xl md:text-6xl font-bold tracking-tight leading-none text-[#0f0f0f] dark:text-[#EEEEEE]">
             Common Questions,
             <br />
-            <span className="text-[#FFC717]">Answered Clearly.</span>
+            <span className="">Answered Clearly.</span>
           </h2>
         </motion.div>
 
         {/* Subheading */}
         <div className="flex items-center gap-2.5 mb-4">
-          <span className="w-1.5 h-1.5 rounded-full bg-[#FFC717] shrink-0" />
-          <h3 className="text-xs font-bold uppercase tracking-[0.16em] text-[#607882] dark:text-[#8EA0AA]">
+          <span className="w-1.5 h-1.5 rounded-full bg-white shrink-0" />
+          <h3 className="text-xs font-bold uppercase tracking-[0.16em] text-[#0f0f0f] dark:text-[#8EA0AA]">
             Common Questions About How Valerion Works
           </h3>
         </div>
@@ -67,8 +67,8 @@ export default function FAQ() {
                 key={i}
                 className={`border rounded-xl overflow-hidden transition-colors duration-300 ${
                   isOpen
-                    ? "border-[#FFC717]/25 bg-white dark:bg-[#303841]"
-                    : "border-[#E4E4E4] dark:border-[#445060] bg-white dark:bg-[#445060] hover:border-[#D4D4D4] dark:hover:border-[#556070]"
+                    ? "border-[#FFB700]/25 bg-white/40 dark:bg-[#303841]"
+                    : "border-[#000000] dark:border-[#445060] bg-white/20 dark:bg-[#445060] hover:border-[#D4D4D4] dark:hover:border-[#556070]"
                 }`}
               >
                 <button
@@ -78,8 +78,8 @@ export default function FAQ() {
                   <span
                     className={`text-sm font-semibold transition-colors duration-200 ${
                       isOpen
-                        ? "text-[#303841] dark:text-[#EEEEEE]"
-                        : "text-[#303841] dark:text-[#C8D2D8] group-hover:text-[#303841] dark:group-hover:text-[#EEEEEE]"
+                        ? "text-[#0f0f0f] dark:text-[#EEEEEE]"
+                        : "text-[#0f0f0f] dark:text-[#C8D2D8] group-hover:text-[#0f0f0f] dark:group-hover:text-[#EEEEEE]"
                     }`}
                   >
                     {faq.q}
@@ -87,7 +87,7 @@ export default function FAQ() {
                   <motion.span
                     animate={{ rotate: isOpen ? 45 : 0 }}
                     transition={{ duration: 0.2, ease: "easeOut" }}
-                    className="shrink-0 text-[#FFC717] inline-flex"
+                    className="shrink-0 text-[#0f0f0f] inline-flex"
                   >
                     <Plus size={15} />
                   </motion.span>
@@ -102,7 +102,7 @@ export default function FAQ() {
                       transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
                       className="overflow-hidden"
                     >
-                      <div className="px-6 pb-6 text-sm text-[#3A4750] dark:text-[#A0B0BA] leading-relaxed border-t border-[#E4E4E4] dark:border-[#3A4750] pt-4">
+                      <div className="px-6 pb-6 text-sm text-[#0f0f0f]/60 dark:text-[#A0B0BA] leading-relaxed border-t border-[#E4E4E4] dark:border-[#3A4750] pt-4">
                         {faq.a}
                       </div>
                     </motion.div>

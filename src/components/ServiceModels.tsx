@@ -35,7 +35,7 @@ export default function ServiceModels() {
     <section className="py-16 bg-[#F5F5F5] dark:bg-[#3A4750] relative overflow-hidden">
       <div
         className="absolute inset-0 pointer-events-none"
-        style={{ background: "radial-gradient(ellipse 60% 50% at 70% 30%, rgba(245,197,24,0.035) 0%, transparent 65%)" }}
+        style={{ background: "radial-gradient(ellipse 60% 50% at 70% 30%, rgba(255,183,0,0.035) 0%, transparent 65%)" }}
       />
 
       <div className="relative z-10 max-w-7xl mx-auto px-6">
@@ -47,13 +47,13 @@ export default function ServiceModels() {
           transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
           className="text-center max-w-2xl mx-auto mb-10"
         >
-          <SectionBadge className="mb-4">Coding Coverage</SectionBadge>
-          <h2 className="text-4xl md:text-5xl font-black text-[#303841] dark:text-white leading-tight mb-3">
+          <SectionBadge variant="eyebrow" code="03" className="mb-4">Coding Coverage</SectionBadge>
+          <h2 className="text-4xl md:text-6xl font-bold tracking-tight leading-none text-[#0f0f0f] dark:text-white mb-3">
             Both Sides
             <br />
-            <span className="text-[#FFC717]">of the Chart.</span>
+            <span className="text-[#FFB700]">of the Chart.</span>
           </h2>
-          <p className="text-[#3A4750] dark:text-[#A0B0BA] text-base leading-relaxed">
+          <p className="text-[#0f0f0f]/60 dark:text-[#A0B0BA] text-base leading-relaxed">
             We code both the facility and the professional fee — accurately,
             compliantly, and in one place.
           </p>
@@ -72,24 +72,24 @@ export default function ServiceModels() {
                 transition={{ duration: 0.5, delay: i * 0.1, ease: [0.22, 1, 0.36, 1] }}
                 className="group p-7 rounded-2xl border border-[#D4D4D4] dark:border-[#445060]
                            bg-white dark:bg-[#303841] shadow-sm dark:shadow-none
-                           hover:border-[#FFC717]/40 hover:shadow-lg dark:hover:shadow-none transition-all duration-300"
+                           hover:border-[#FFB700]/40 hover:shadow-lg dark:hover:shadow-none transition-all duration-300"
               >
                 <div className="flex items-center gap-3.5 mb-4">
-                  <div className="w-12 h-12 rounded-xl bg-[#303841]/[0.05] dark:bg-white/[0.06] border border-[#303841]/10 dark:border-white/10 flex items-center justify-center flex-shrink-0 group-hover:bg-[#FFC717]/12 group-hover:border-[#FFC717]/30 transition-colors duration-300">
-                    <Icon size={21} className="text-[#607882] dark:text-[#8EA0AA] group-hover:text-[#FFC717] transition-colors duration-300" />
+                  <div className="w-12 h-12 rounded-xl bg-[#303841]/[0.05] dark:bg-white/[0.06] border border-[#303841]/10 dark:border-white/10 flex items-center justify-center flex-shrink-0 group-hover:bg-[#FFB700]/12 group-hover:border-[#FFB700]/30 transition-colors duration-300">
+                    <Icon size={21} className="text-[#0f0f0f]/60 dark:text-[#8EA0AA] group-hover:text-[#FFB700] transition-colors duration-300" />
                   </div>
-                  <h3 className="text-lg font-black text-[#303841] dark:text-white leading-tight">
+                  <h3 className="text-lg font-bold text-[#0f0f0f] dark:text-white leading-tight">
                     {s.title}
                   </h3>
                 </div>
-                <p className="text-sm text-[#3A4750] dark:text-[#8EA0AA] leading-relaxed mb-5">
+                <p className="text-sm text-[#0f0f0f]/60 dark:text-[#8EA0AA] leading-relaxed mb-5">
                   {s.blurb}
                 </p>
                 <div className="grid sm:grid-cols-2 gap-x-4 gap-y-2.5">
                   {s.points.map((pt) => (
                     <div key={pt} className="flex items-start gap-2">
                       <Check size={13} strokeWidth={3} className="text-[#3FB984] shrink-0 mt-0.5" />
-                      <span className="text-[12.5px] text-[#3A4750] dark:text-[#B0BFC8] leading-snug">{pt}</span>
+                      <span className="text-[12.5px] text-[#0f0f0f]/60 dark:text-[#B0BFC8] leading-snug">{pt}</span>
                     </div>
                   ))}
                 </div>

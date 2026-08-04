@@ -107,7 +107,7 @@ export default function AudienceBlocks() {
         className="absolute inset-0 pointer-events-none"
         style={{
           background:
-            "radial-gradient(ellipse 60% 70% at 70% 50%, rgba(245,197,24,0.04) 0%, transparent 65%)",
+            "radial-gradient(ellipse 60% 70% at 70% 50%, rgba(255,183,0,0.04) 0%, transparent 65%)",
         }}
       />
 
@@ -120,13 +120,13 @@ export default function AudienceBlocks() {
           transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
           className="text-center max-w-2xl mx-auto mb-10"
         >
-          <SectionBadge className="mb-4">Trusted Across the Healthcare Continuum</SectionBadge>
-          <h2 className="text-4xl md:text-5xl font-black text-[#303841] dark:text-white leading-tight mb-3">
+          <SectionBadge variant="eyebrow" code="02" className="mb-4">Trusted Across the Healthcare Continuum</SectionBadge>
+          <h2 className="text-4xl md:text-6xl font-bold tracking-tight leading-none text-[#0f0f0f] dark:text-white mb-3" style={{fontFamily: "var(--font-helvatica-neue)"}}>
             Built for the Complexity
             <br />
-            <span className="text-[#FFC717]">of Your Organization</span>
+            <span className="text-[#FFB700]" style={{fontFamily: "var(--font-helvatica-neue)"}}>of Your Organization</span>
           </h2>
-          <p className="text-[#3A4750] dark:text-[#A0B0BA] text-base leading-relaxed">
+          <p className="text-[#0f0f0f]/60 dark:text-[#A0B0BA] text-base leading-relaxed" style={{fontFamily: "var(--font-jost)"}}>
             Whether you run a health system or a single-provider practice, our
             solutions are designed for the specific pressures you face.
           </p>
@@ -151,30 +151,32 @@ export default function AudienceBlocks() {
                   key={i}
                   onClick={() => handleClick(i)}
                   aria-pressed={isActive}
-                  className={`relative flex items-center gap-2.5 px-4 py-2.5 rounded-xl border whitespace-nowrap flex-shrink-0 cursor-pointer transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#FFC717]/60 ${
+                  className={`relative flex items-center gap-2.5 px-4 py-2.5 rounded-xl border whitespace-nowrap flex-shrink-0 cursor-pointer transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#FFB700]/60 ${
                     isActive
-                      ? "bg-white dark:bg-[#3A4750] border-[#FFC717]/50"
+                      ? "bg-white dark:bg-[#3A4750] border-[#FFB700]/50"
                       : "bg-[#F7F7F7] dark:bg-white/[0.02] border-[#E4E4E4] dark:border-[#445060]"
                   }`}
                 >
                   <div
                     className={`w-8 h-8 rounded-lg flex items-center justify-center flex-shrink-0 transition-colors ${
-                      isActive ? "bg-[#FFC717]/15 border border-[#FFC717]/40" : "bg-[#f0f0f0] dark:bg-[#445060]"
+                      isActive ? "bg-[#FFB700]/15 border border-[#FFB700]/40" : "bg-[#f0f0f0] dark:bg-[#445060]"
                     }`}
                   >
-                    <RowIcon size={15} className={isActive ? "text-[#FFC717]" : "text-[#607882] dark:text-[#7A8E98]"} />
+                    <RowIcon size={15} className={isActive ? "text-[#FFB700]" : "text-[#0f0f0f]/60 dark:text-[#7A8E98]"} />
                   </div>
                   <div className="text-left">
-                    <div className={`text-[9px] font-bold uppercase tracking-widest ${isActive ? "text-[#FFC717]" : "text-[#607882] dark:text-[#667880]"}`}>
+                    <div className={`text-[9px] font-bold uppercase tracking-widest ${isActive ? "text-[#FFB700]" : "text-[#0f0f0f]/60 dark:text-[#667880]"}`}>
                       {a.index}
                     </div>
-                    <div className={`text-[13px] font-semibold leading-tight ${isActive ? "text-[#303841] dark:text-white" : "text-[#3A4750] dark:text-[#8EA0AA]"}`}>
+                    <div className={`text-[13px] font-semibold leading-tight ${isActive ? "text-[#0f0f0f] dark:text-white" : "text-[#0f0f0f]/60 dark:text-[#8EA0AA]"}`}
+                    style={{fontFamily: "var(--font-helvatica-neue)"}}
+                    >
                       {a.short}
                     </div>
                   </div>
                   {isActive && (
                     <span className="absolute left-3 right-3 bottom-1 h-[2px] rounded-full overflow-hidden bg-[#CCCCCC] dark:bg-[#445060]">
-                      <span className="block h-full bg-[#FFC717] rounded-full" style={{ width: `${progress}%` }} />
+                      <span className="block h-full bg-[#FFB700] rounded-full" style={{ width: `${progress}%` }} />
                     </span>
                   )}
                 </button>
@@ -195,19 +197,19 @@ export default function AudienceBlocks() {
               {/* Top shimmer */}
               <div
                 className="absolute inset-x-0 top-0 h-px"
-                style={{ background: "linear-gradient(90deg, transparent, rgba(245,197,24,0.75) 50%, transparent)" }}
+                style={{ background: "linear-gradient(90deg, transparent, rgba(255,183,0,0.75) 50%, transparent)" }}
               />
               {/* Decorative index */}
-              <div className="absolute top-4 right-6 text-[5.5rem] font-black leading-none text-[#FFC717]/[0.07] select-none pointer-events-none">
+              <div className="absolute top-4 right-6 text-[5.5rem] font-bold leading-none text-[#FFB700]/[0.07] select-none pointer-events-none">
                 {current.index}
               </div>
 
               {/* Icon + title */}
               <div className="flex items-center gap-4 mb-6 relative z-10">
-                <div className="w-12 h-12 rounded-xl bg-[#FFC717]/15 border border-[#FFC717]/35 flex items-center justify-center flex-shrink-0">
-                  <Icon size={20} className="text-[#FFC717]" />
+                <div className="w-12 h-12 rounded-xl bg-[#FFB700]/15 border border-[#FFB700]/35 flex items-center justify-center flex-shrink-0">
+                  <Icon size={20} className="text-[#FFB700]" />
                 </div>
-                <h3 className="text-lg font-bold text-[#303841] dark:text-white leading-snug">
+                <h3 className="text-lg font-bold text-[#0f0f0f] dark:text-white leading-snug">
                   {current.type}
                 </h3>
               </div>
@@ -217,22 +219,22 @@ export default function AudienceBlocks() {
                 <div>
                   <div className="flex items-center gap-2 mb-2.5">
                     <span className="w-1.5 h-1.5 rounded-full bg-[#9ca3af] dark:bg-[#555]" />
-                    <span className="text-[9.5px] font-bold uppercase tracking-[0.18em] text-[#3A4750] dark:text-[#7A8E98]">
+                    <span className="text-[9.5px] font-bold uppercase tracking-[0.18em] text-[#0f0f0f]/60 dark:text-[#7A8E98]">
                       Your Challenge
                     </span>
                   </div>
-                  <p className="text-sm text-[#3A4750] dark:text-[#B0BFC8] leading-relaxed">
+                  <p className="text-sm text-[#0f0f0f]/60 dark:text-[#B0BFC8] leading-relaxed">
                     {current.challenge}
                   </p>
                 </div>
-                <div className="md:border-l-2 md:border-[#FFC717]/35 md:pl-6">
+                <div className="md:border-l-2 md:border-[#FFB700]/35 md:pl-6">
                   <div className="flex items-center gap-2 mb-2.5">
-                    <span className="w-1.5 h-1.5 rounded-full bg-[#FFC717]/80" />
-                    <span className="text-[9.5px] font-bold uppercase tracking-[0.18em] text-[#303841] dark:text-[#FFC717]/80">
+                    <span className="w-1.5 h-1.5 rounded-full bg-[#FFB700]/80" />
+                    <span className="text-[9.5px] font-bold uppercase tracking-[0.18em] text-[#0f0f0f] dark:text-[#FFB700]/80">
                       Our Value
                     </span>
                   </div>
-                  <p className="text-sm text-[#303841] dark:text-[#C8D2D8] leading-relaxed">
+                  <p className="text-sm text-[#0f0f0f] dark:text-[#C8D2D8] leading-relaxed">
                     {current.value}
                   </p>
                 </div>

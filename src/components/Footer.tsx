@@ -35,22 +35,22 @@ const links = {
 
 export default function Footer() {
   return (
-    <footer className="bg-white dark:bg-[#303841]">
+    <footer className="bg-black dark:bg-[#303841]">
       {/* ── Footer CTA band ── */}
-      <div className="border-t border-[#E4E4E4] dark:border-[#445060] bg-[#EEEEEE] dark:bg-[#3A4750]">
+      <div className="border-t border-[#FFB700] dark:border-[#445060] bg-[#FFB700] dark:bg-[#3A4750]">
         <div className="max-w-7xl mx-auto px-6 py-10 flex flex-col md:flex-row items-center justify-between gap-6">
           <div>
-            <p className="text-base font-bold text-[#303841] dark:text-[#EEEEEE] mb-1">
-              Looking for a reliable healthcare outsourcing partner?
+            <p className="text-2xl font-bold text-[#000000] dark:text-[#EEEEEE] mb-1" style={{ fontFamily: "var(--font-helvatica-neue)" }}>
+              Looking for a reliable healthcare outsourcing partner ?
             </p>
-            <p className="text-sm text-[#3A4750] dark:text-[#A0B0BA]">
+            <p className="text-sm text-[#3A4750] dark:text-[#A0B0BA]" style={{ fontFamily: "var(--font-jost)" }}>
               Valerion Health has been trusted by healthcare organizations for over 20 years. Let&apos;s talk.
             </p>
           </div>
           <Link
             href="/contact"
-            className="group flex items-center gap-2 px-6 py-3 bg-[#FFC717] text-black font-bold text-sm rounded-lg
-                       hover:bg-[#e0b010] transition-all duration-200 hover:scale-[1.03] active:scale-[0.97] whitespace-nowrap shrink-0"
+            className="group flex items-center gap-2 px-6 py-3 bg-black text-[#FFB700] font-bold text-sm rounded-lg
+                       hover:bg-white transition-all duration-200 hover:scale-[1.03] active:scale-[0.97] whitespace-nowrap shrink-0"
           >
             Get in Touch
             <ArrowRight size={14} className="group-hover:translate-x-0.5 transition-transform" />
@@ -64,11 +64,11 @@ export default function Footer() {
           <div className="col-span-2 md:col-span-1">
             <Link href="/" className="flex items-center mb-4" aria-label="Valerion Health — Home">
               {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src={LOGO_LIGHT} alt="Valerion Health" width={150} height={30} className="h-7 w-auto object-contain block dark:hidden" draggable={false} />
+              <img src={LOGO_DARK} alt="Valerion Health" width={150} height={30} className="h-7 w-auto object-contain block dark:hidden" draggable={false} />
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img src={LOGO_DARK} alt="" aria-hidden="true" width={150} height={30} className="h-7 w-auto object-contain hidden dark:block" draggable={false} />
             </Link>
-            <p className="text-sm text-[#3A4750] dark:text-[#7A8E98] leading-relaxed mb-5">
+            <p className="text-sm  text-white dark:text-[#7A8E98] leading-relaxed mb-5">
               Onshore Expertise, Offshore Efficiency. Protecting your revenue since 2004.
             </p>
             <div className="flex items-center gap-3">
@@ -92,7 +92,7 @@ export default function Footer() {
           {/* Nav groups */}
           {Object.entries(links).map(([group, items]) => (
             <div key={group}>
-              <div className="text-xs font-semibold text-[#607882] dark:text-[#667880] uppercase tracking-widest mb-4">
+              <div className="text-xs font-semibold text-white dark:text-[#667880] uppercase tracking-widest mb-4">
                 {group}
               </div>
               <ul className="flex flex-col gap-2.5">
@@ -100,7 +100,7 @@ export default function Footer() {
                   <li key={item.href}>
                     <Link
                       href={item.href}
-                      className="text-sm text-[#3A4750] dark:text-[#7A8E98] hover:text-[#303841] dark:hover:text-white transition-colors"
+                      className="text-sm text-white/70 dark:text-[#7A8E98] hover:text-[#303841] dark:hover:text-white transition-colors"
                     >
                       {item.label}
                     </Link>
@@ -113,10 +113,10 @@ export default function Footer() {
 
         {/* Bottom bar */}
         <div className="border-t border-[#E4E4E4] dark:border-[#445060] mt-14 pt-6 flex flex-col sm:flex-row items-center justify-between gap-4">
-          <p className="text-xs text-[#607882] dark:text-[#667880]">
+          <p className="text-sm text-white dark:text-[#667880]">
             © {new Date().getFullYear()} Valerion Health. All rights reserved.
           </p>
-          <div className="flex items-center gap-4 text-xs text-[#607882] dark:text-[#667880]">
+          <div className="flex items-center gap-4 text-xs text-white dark:text-[#667880]">
             <span className="flex items-center gap-1">
               <span className="w-1.5 h-1.5 rounded-full bg-[#FFC717] animate-pulse" />
               HIPAA Compliant

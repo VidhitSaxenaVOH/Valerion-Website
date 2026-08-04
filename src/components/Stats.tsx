@@ -125,14 +125,14 @@ export default function Stats() {
         className="absolute inset-0"
         style={{
           background:
-            "radial-gradient(ellipse 70% 60% at 50% 100%, rgba(245,197,24,0.06) 0%, transparent 70%)",
+            "radial-gradient(ellipse 70% 60% at 50% 100%, rgba(255,183,0,0.06) 0%, transparent 70%)",
         }}
       />
       <div
         className="absolute inset-0"
         style={{
           background:
-            "radial-gradient(ellipse 40% 30% at 80% 20%, rgba(245,197,24,0.04) 0%, transparent 60%)",
+            "radial-gradient(ellipse 40% 30% at 80% 20%, rgba(255,183,0,0.04) 0%, transparent 60%)",
         }}
       />
 
@@ -145,8 +145,8 @@ export default function Stats() {
           transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
           className="text-center mb-16"
         >
-          <SectionBadge className="mb-4">Why Choose Us</SectionBadge>
-          <h2 className="text-4xl md:text-5xl font-black text-[#303841] dark:text-white">
+          <SectionBadge variant="eyebrow" code="01" className="mb-4">Why Choose Us</SectionBadge>
+          <h2 className="text-4xl md:text-6xl font-bold tracking-tight leading-none text-[#0f0f0f] dark:text-white" style={{fontFamily: "var(--font-helvatica-neue)"}}>
             The Valerion Advantage
           </h2>
         </motion.div>
@@ -169,12 +169,12 @@ export default function Stats() {
               <div className="relative h-1 rounded-full bg-[#CCCCCC] dark:bg-[#3A4750] mb-4 overflow-hidden">
                 {active === i && (
                   <motion.div
-                    className="absolute inset-y-0 left-0 bg-[#FFC717] rounded-full"
+                    className="absolute inset-y-0 left-0 bg-[#FFB700] rounded-full"
                     style={{ width: `${progress}%` }}
                   />
                 )}
                 {i < active && (
-                  <div className="absolute inset-0 bg-[#FFC717]/40 rounded-full" />
+                  <div className="absolute inset-0 bg-[#FFB700]/40 rounded-full" />
                 )}
               </div>
 
@@ -186,16 +186,17 @@ export default function Stats() {
               >
                 <div
                   className={`text-xs font-bold mb-1 transition-colors ${
-                    active === i ? "text-[#FFC717]" : "text-[#607882] dark:text-[#7A8E98]"
+                    active === i ? "text-[#FFB700]" : "text-[#0f0f0f]/60 dark:text-[#7A8E98]"
                   }`}
                 >
                   {s.number}
                 </div>
                 <div
                   className={`text-[11px] sm:text-sm font-semibold leading-tight transition-colors ${
-                    active === i ? "text-[#303841] dark:text-white" : "text-[#3A4750] dark:text-[#8EA0AA]"
+                    active === i ? "text-[#0f0f0f] dark:text-white" : "text-[#0f0f0f]/60 dark:text-[#8EA0AA]"
                   }`}
-                >
+                    style={{fontFamily: "var(--font-helvatica-neue)"}}>
+
                   {s.label}
                 </div>
               </div>
@@ -215,10 +216,10 @@ export default function Stats() {
                 exit={{ opacity: 0, x: 20 }}
                 transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
               >
-                <h3 className="text-2xl md:text-3xl font-black text-[#303841] dark:text-white mb-4 leading-tight">
+                <h3 className="text-2xl md:text-3xl font-bold text-[#0f0f0f] dark:text-white mb-4 leading-tight" style={{fontFamily: "var(--font-helvatica-neue)"}}>
                   {steps[active].headline}
                 </h3>
-                <p className="text-[#3A4750] dark:text-[#8EA0AA] text-sm leading-relaxed mb-8">
+                <p className="text-[#0f0f0f]/60 dark:text-[#8EA0AA] text-sm leading-relaxed mb-8" style={{fontFamily: "var(--font-jost)"}}>
                   {steps[active].description}
                 </p>
 
@@ -232,8 +233,8 @@ export default function Stats() {
                       transition={{ duration: 0.35, delay: i * 0.06 }}
                       className="flex items-start gap-3"
                     >
-                      <span className="w-2 h-2 rounded-full bg-[#FFC717] shrink-0 mt-[0.35rem]" />
-                      <span className="text-[0.9rem] font-medium text-[#303841] dark:text-[#EEEEEE] leading-snug">
+                      <span className="w-2 h-2 rounded-full bg-[#FFB700] shrink-0 mt-[0.35rem]" />
+                      <span className="text-[0.9rem] font-medium text-[#0f0f0f] dark:text-[#EEEEEE] leading-snug">
                         {bullet}
                       </span>
                     </motion.div>
@@ -255,7 +256,7 @@ export default function Stats() {
                 className="absolute inset-x-0 top-0 h-px z-10"
                 style={{
                   background:
-                    "linear-gradient(90deg, transparent, rgba(245,197,24,0.5), transparent)",
+                    "linear-gradient(90deg, transparent, rgba(255,183,0,0.5), transparent)",
                 }}
               />
 
@@ -266,10 +267,10 @@ export default function Stats() {
                   <div className="w-2.5 h-2.5 rounded-full bg-[#d4d4d8] dark:bg-white/20" />
                   <div className="w-2.5 h-2.5 rounded-full bg-[#d4d4d8] dark:bg-white/20" />
                 </div>
-                <div className="ml-3 flex-1 bg-[#ebebeb] dark:bg-[#3A4750] rounded px-3 py-1 text-xs text-[#3A4750] dark:text-[#A0B0BA]">
+                <div className="ml-3 flex-1 bg-[#ebebeb] dark:bg-[#3A4750] rounded px-3 py-1 text-xs text-[#0f0f0f]/60 dark:text-[#A0B0BA]" style={{fontFamily: "var(--font-helvatica-neue)"}}>
                   app.valerionhealth.com
                 </div>
-                <div className="text-xs text-[#303841] dark:text-[#FFC717]/60 font-medium">
+                <div className="text-xs text-[#0f0f0f] dark:text-[#FFB700]/60 font-medium">
                   {steps[active].number}
                 </div>
               </div>
@@ -299,24 +300,24 @@ export default function Stats() {
                   ) : (
                     /* ── Placeholder ── */
                     <div className="flex flex-col items-center justify-center gap-4 text-center px-8 w-full h-full">
-                      <div className="w-16 h-16 rounded-2xl bg-[#FFC717]/10 border border-[#FFC717]/20 flex items-center justify-center">
-                        <span className="text-2xl font-black text-[#FFC717]">
+                      <div className="w-16 h-16 rounded-2xl bg-[#FFB700]/10 border border-[#FFB700]/20 flex items-center justify-center">
+                        <span className="text-2xl font-bold text-[#FFB700]">
                           {steps[active].number}
                         </span>
                       </div>
-                      <div className="text-[#303841] dark:text-white font-bold text-lg">
+                      <div className="text-[#0f0f0f] dark:text-white font-bold text-lg">
                         {steps[active].gifLabel}
                       </div>
-                      <div className="text-xs text-[#607882] dark:text-[#A0B0BA] border border-dashed border-[#d4d4d8] dark:border-[#445060] rounded-lg px-4 py-2">
+                      <div className="text-xs text-[#0f0f0f]/60 dark:text-[#A0B0BA] border border-dashed border-[#d4d4d8] dark:border-[#445060] rounded-lg px-4 py-2">
                         Add gifUrl to show product demo
                       </div>
                     </div>
                   )}
 
                   {/* Corner step badge — always visible */}
-                  <div className="absolute bottom-4 right-4 flex items-center gap-2 bg-[#EEEEEE]/90 dark:bg-[#445060]/90 backdrop-blur-sm border border-[#FFC717]/20 rounded-lg px-3 py-1.5">
-                    <span className="w-1.5 h-1.5 rounded-full bg-[#FFC717] animate-pulse" />
-                    <span className="text-xs text-[#303841] dark:text-[#FFC717] font-medium">
+                  <div className="absolute bottom-4 right-4 flex items-center gap-2 bg-[#EEEEEE]/90 dark:bg-[#445060]/90 backdrop-blur-sm border border-[#FFB700]/20 rounded-lg px-3 py-1.5">
+                    <span className="w-1.5 h-1.5 rounded-full bg-[#FFB700] animate-pulse" />
+                    <span className="text-xs text-[#0f0f0f] dark:text-[#FFB700] font-medium">
                       Step {steps[active].number}
                     </span>
                   </div>
@@ -332,7 +333,7 @@ export default function Stats() {
                   onClick={() => handleStepClick(i)}
                   className={`rounded-full transition-all duration-300 ${
                     active === i
-                      ? "w-6 h-1.5 bg-[#FFC717]"
+                      ? "w-6 h-1.5 bg-[#FFB700]"
                       : "w-1.5 h-1.5 bg-[#d4d4d8] dark:bg-[#445060] hover:bg-[#9ca3af] dark:hover:bg-[#556070]"
                   }`}
                 />
@@ -349,7 +350,7 @@ export default function Stats() {
           transition={{ duration: 0.5, delay: 0.15 }}
           className="mt-12 flex flex-wrap items-center justify-center gap-x-3 gap-y-2 text-sm"
         >
-          <span className="text-xs font-bold uppercase tracking-[0.16em] text-[#607882] dark:text-[#8EA0AA] mr-1">
+          <span className="text-xs font-bold uppercase tracking-[0.16em] text-[#0f0f0f]/60 dark:text-[#8EA0AA] mr-1" style={{fontFamily: "var(--font-helvatica-neue)"}}>
             Delivered Your Way
           </span>
           {["Services-only", "Technology-only", "Hybrid (services + technology)"].map((m) => (
@@ -357,9 +358,9 @@ export default function Stats() {
               key={m}
               className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-semibold
                          bg-white dark:bg-[#303841] border border-[#D4D4D4] dark:border-[#445060]
-                         text-[#303841] dark:text-[#B0BFC8]"
+                         text-[#0f0f0f] dark:text-[#B0BFC8]"
             >
-              <span className="w-1.5 h-1.5 rounded-full bg-[#FFC717]" />
+              <span className="w-1.5 h-1.5 rounded-full bg-[#FFB700]" />
               {m}
             </span>
           ))}
@@ -375,7 +376,7 @@ export default function Stats() {
         >
           <Link
             href="/contact#demo"
-            className="group flex items-center gap-2 px-8 py-4 bg-[#FFC717] text-black font-bold text-base rounded-xl
+            className="group flex items-center gap-2 px-8 py-4 bg-[#FFB700] text-black font-bold text-base rounded-xl
                        hover:bg-[#e0b010] transition-all duration-200 hover:scale-[1.03] active:scale-[0.97]
                        relative overflow-hidden"
           >
@@ -393,8 +394,8 @@ export default function Stats() {
       <div className="w-full border-t border-[#E4E4E4] dark:border-[#445060] py-4 overflow-hidden">
         <div className="flex gap-12 w-max" style={{ animation: "marquee 22s linear infinite" }}>
           {[...marqueeItems, ...marqueeItems].map((item, i) => (
-            <span key={i} className="text-xs text-[#3A4750] dark:text-[#7A8E98] whitespace-nowrap flex items-center gap-3">
-              <span className="w-1 h-1 rounded-full bg-[#FFC717]/40 inline-block" />
+            <span key={i} className="text-xs text-[#0f0f0f]/60 dark:text-[#7A8E98] whitespace-nowrap flex items-center gap-3">
+              <span className="w-1 h-1 rounded-full bg-[#FFB700]/40 inline-block" />
               {item}
             </span>
           ))}

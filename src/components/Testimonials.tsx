@@ -56,19 +56,19 @@ function CardWrap({
       viewport={{ once: true, margin: "-40px" }}
       transition={{ duration: 0.55, delay, ease: [0.22, 1, 0.36, 1] }}
       whileHover={{ y: -4, transition: { duration: 0.25 } }}
-      className={`group relative rounded-2xl border border-[#D4D4D4] dark:border-[#445060] bg-[#EEEEEE] dark:bg-[#3A4750] overflow-hidden shadow-sm hover:shadow-xl dark:shadow-none hover:border-[#FFC717]/40 transition-all duration-300 ${className}`}
+      className={`group relative rounded-2xl border border-[#D4D4D4] dark:border-[#445060] bg-[#EEEEEE] dark:bg-[#3A4750] overflow-hidden shadow-sm hover:shadow-xl dark:shadow-none hover:border-[#FFB700]/40 transition-all duration-300 ${className}`}
       whileTap={{ scale: 0.99 }}
     >
       {/* Top shimmer on hover */}
       <div
         className="absolute inset-x-0 top-0 h-px opacity-0 group-hover:opacity-100 transition-opacity duration-300"
-        style={{ background: "linear-gradient(90deg, transparent, rgba(255,199,23,0.7) 50%, transparent)" }}
+        style={{ background: "linear-gradient(90deg, transparent, rgba(255,183,0,0.7) 50%, transparent)" }}
       />
       {/* Bottom glow on hover */}
       <div
         className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none"
         style={{
-          background: "radial-gradient(ellipse 80% 50% at 50% 110%, rgba(255,199,23,0.07) 0%, transparent 70%)",
+          background: "radial-gradient(ellipse 80% 50% at 50% 110%, rgba(255,183,0,0.07) 0%, transparent 70%)",
         }}
       />
       {children}
@@ -80,7 +80,7 @@ function Stars() {
   return (
     <div className="flex gap-0.5 mb-4">
       {Array.from({ length: 5 }).map((_, i) => (
-        <Star key={i} size={13} fill="#FFC717" stroke="#FFC717" />
+        <Star key={i} size={13} fill="#FFB700" stroke="#FFB700" />
       ))}
     </div>
   );
@@ -88,9 +88,9 @@ function Stars() {
 
 function HighlightBadge({ text }: { text: string }) {
   return (
-    <div className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-[#FFC717]/10 border border-[#FFC717]/20">
-      <span className="w-1.5 h-1.5 rounded-full bg-[#FFC717] flex-shrink-0" />
-      <span className="text-[10px] font-bold uppercase tracking-wider text-[#303841] dark:text-[#FFC717]">
+    <div className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-[#FFB700]/10 border border-[#FFB700]/20">
+      <span className="w-1.5 h-1.5 rounded-full bg-[#FFB700] flex-shrink-0" />
+      <span className="text-[10px] font-bold uppercase tracking-wider text-[#0f0f0f] dark:text-[#FFB700]">
         {text}
       </span>
     </div>
@@ -100,12 +100,12 @@ function HighlightBadge({ text }: { text: string }) {
 function Person({ role, org, initials }: { role: string; org: string; initials: string }) {
   return (
     <div className="flex items-center gap-3">
-      <div className="w-10 h-10 rounded-full bg-[#FFC717]/12 border border-[#FFC717]/25 flex items-center justify-center text-xs font-black text-[#FFC717] flex-shrink-0">
+      <div className="w-10 h-10 rounded-full bg-[#FFB700]/12 border border-[#FFB700]/25 flex items-center justify-center text-xs font-bold text-[#FFB700] flex-shrink-0">
         {initials}
       </div>
       <div>
-        <div className="text-sm font-bold text-[#303841] dark:text-[#EEEEEE] leading-none mb-0.5">{role}</div>
-        <div className="text-xs text-[#3A4750] dark:text-[#7A8E98]">{org}</div>
+        <div className="text-sm font-bold text-[#0f0f0f] dark:text-[#EEEEEE] leading-none mb-0.5">{role}</div>
+        <div className="text-xs text-[#0f0f0f]/60 dark:text-[#7A8E98]">{org}</div>
       </div>
     </div>
   );
@@ -122,7 +122,7 @@ export default function Testimonials() {
       <div
         className="absolute inset-0 pointer-events-none"
         style={{
-          background: "radial-gradient(ellipse 60% 50% at 50% 100%, rgba(255,199,23,0.04) 0%, transparent 65%)",
+          background: "radial-gradient(ellipse 60% 50% at 50% 100%, rgba(255,183,0,0.04) 0%, transparent 65%)",
         }}
       />
 
@@ -135,14 +135,14 @@ export default function Testimonials() {
           transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
           className="mb-12"
         >
-          <SectionBadge className="mb-4">What Our Clients Say</SectionBadge>
+          <SectionBadge variant="eyebrow" code="08" className="mb-4">What Our Clients Say</SectionBadge>
           <div className="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-4">
-            <h2 className="text-4xl md:text-5xl font-black text-[#303841] dark:text-[#EEEEEE] leading-tight">
+            <h2 className="text-4xl md:text-6xl font-bold tracking-tight leading-none text-[#0f0f0f] dark:text-[#EEEEEE] ">
               Trusted by Healthcare
               <br />
-              <span className="text-[#FFC717]">Organizations Across the Country</span>
+              <span className="text-[#FFB700]">Organizations Across the Country</span>
             </h2>
-            <p className="text-[#3A4750] dark:text-[#7A8E98] text-sm max-w-xs leading-relaxed">
+            <p className="text-[#0f0f0f]/60 dark:text-[#7A8E98] text-base max-w-xs leading-relaxed">
               Real outcomes from organizations across every corner of the healthcare continuum.
             </p>
           </div>
@@ -168,13 +168,13 @@ export default function Testimonials() {
               <div
                 className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none"
                 style={{
-                  background: "radial-gradient(ellipse 80% 60% at 50% 110%, rgba(255,199,23,0.07) 0%, transparent 70%)",
+                  background: "radial-gradient(ellipse 80% 60% at 50% 110%, rgba(255,183,0,0.07) 0%, transparent 70%)",
                 }}
               />
-              <div className="text-3xl md:text-4xl font-black text-[#FFC717] leading-none tabular-nums">
+              <div className="text-3xl md:text-4xl font-bold text-[#FFB700] leading-none tabular-nums">
                 {s.value}
               </div>
-              <div className="text-[10px] text-[#3A4750] dark:text-[#7A8E98] uppercase tracking-widest font-semibold text-center">
+              <div className="text-[10px] text-[#0f0f0f]/60 dark:text-[#7A8E98] uppercase tracking-widest font-semibold text-center">
                 {s.label}
               </div>
             </motion.div>
@@ -189,7 +189,7 @@ export default function Testimonials() {
             <div className="flex flex-col flex-1 p-8 gap-6 relative">
               <span
                 aria-hidden="true"
-                className="absolute top-2 right-6 text-[7rem] leading-none font-black select-none pointer-events-none text-[#FFC717]"
+                className="absolute top-2 right-6 text-[7rem] leading-none font-bold select-none pointer-events-none text-[#FFB700]"
                 style={{ opacity: 0.06, fontFamily: "Georgia, serif" }}
               >
                 ❝
@@ -197,7 +197,7 @@ export default function Testimonials() {
 
               <div className="relative z-10">
                 <Stars />
-                <blockquote className="text-xl md:text-2xl font-semibold text-[#303841] dark:text-[#EEEEEE] leading-relaxed mb-6">
+                <blockquote className="text-xl md:text-2xl font-semibold text-[#0f0f0f] dark:text-[#EEEEEE] leading-relaxed mb-6">
                   &ldquo;{main.quote}&rdquo;
                 </blockquote>
                 <HighlightBadge text={main.highlight} />
@@ -216,7 +216,7 @@ export default function Testimonials() {
                 <div className="flex flex-col flex-1 p-6 gap-5">
                   <div>
                     <Stars />
-                    <blockquote className="text-sm text-[#303841] dark:text-[#C8D2D8] leading-relaxed">
+                    <blockquote className="text-sm text-[#0f0f0f] dark:text-[#C8D2D8] leading-relaxed">
                       &ldquo;{t.quote}&rdquo;
                     </blockquote>
                   </div>

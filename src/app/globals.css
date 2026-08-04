@@ -64,8 +64,12 @@ html {
 }
 
 body {
-  font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
   -webkit-font-smoothing: antialiased;
+}
+
+/* ── Typography defaults: Helvetica Neue for headings/subheadings, Jost for body copy ── */
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-helvetica-neue);
 }
 
 ::selection {

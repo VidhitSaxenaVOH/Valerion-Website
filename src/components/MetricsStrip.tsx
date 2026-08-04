@@ -67,11 +67,12 @@ function MetricCell({ metric, index }: { metric: (typeof metrics)[0]; index: num
         className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none"
         style={{
           background:
-            "radial-gradient(ellipse 80% 60% at 50% 110%, rgba(255,199,23,0.07) 0%, transparent 70%)",
+            "radial-gradient(ellipse 80% 60% at 50% 110%, rgba(255,183,0,0.07) 0%, transparent 70%)",
+            fontFamily: "var(--font-helvatica-neue)"
         }}
       />
       <motion.div
-        className="text-3xl md:text-4xl font-black text-[#FFC717] leading-none tabular-nums"
+        className="text-3xl md:text-4xl font-bold text-[#FFB700] leading-none tabular-nums"
         animate={complete ? { scale: [1, 1.1, 1] } : {}}
         transition={{ duration: 0.35, ease: "easeOut" }}
       >
@@ -79,7 +80,7 @@ function MetricCell({ metric, index }: { metric: (typeof metrics)[0]; index: num
         {metric.decimals > 0 ? val.toFixed(metric.decimals) : Math.floor(val)}
         {metric.suffix}
       </motion.div>
-      <div className="text-[10px] text-[#3A4750] dark:text-[#7A8E98] uppercase tracking-widest font-semibold text-center px-2">
+      <div className="text-[10px] text-[#0f0f0f]/60 dark:text-[#7A8E98] uppercase tracking-widest font-semibold text-center px-2">
         {metric.label}
       </div>
     </motion.div>
@@ -96,7 +97,7 @@ export default function MetricsStrip() {
           className="absolute inset-0"
           style={{
             background:
-              "linear-gradient(90deg, transparent 0%, rgba(255,199,23,0.5) 50%, transparent 100%)",
+              "linear-gradient(90deg, transparent 0%, rgba(255,183,0,0.5) 50%, transparent 100%)",
           }}
         />
       </div>
@@ -122,18 +123,18 @@ export default function MetricsStrip() {
         whileInView={{ opacity: 1 }}
         viewport={{ once: true }}
         transition={{ duration: 0.6, delay: 0.4 }}
-        className="flex flex-wrap items-center justify-center gap-x-5 gap-y-2 text-[11px] text-[#607882] dark:text-[#7A8E98]"
+        className="flex flex-wrap items-center justify-center gap-x-5 gap-y-2 text-[11px] text-[#0f0f0f]/60 dark:text-[#7A8E98]"
       >
         <span className="flex items-center gap-1.5">
-          <Shield size={10} className="text-[#FFC717]/70" />HIPAA Compliant
+          <Shield size={10} className="text-[#FFB700]/70" />HIPAA Compliant
         </span>
         <span className="text-[#D4D4D4] dark:text-[#4A5760]">·</span>
         <span className="flex items-center gap-1.5">
-          <Shield size={10} className="text-[#FFC717]/70" />ISO 27001 Certified
+          <Shield size={10} className="text-[#FFB700]/70" />ISO 27001 Certified
         </span>
         <span className="text-[#D4D4D4] dark:text-[#4A5760]">·</span>
         <span className="flex items-center gap-1.5">
-          <Shield size={10} className="text-[#FFC717]/70" />SOC2 Type II Attested
+          <Shield size={10} className="text-[#FFB700]/70" />SOC2 Type II Attested
         </span>
         <span className="text-[#D4D4D4] dark:text-[#4A5760]">·</span>
         <span>20+ Years of Experience</span>
