@@ -18,7 +18,7 @@ const DISPLAY = "font-[family-name:Helvetica_Neue,Helvetica,Arial,sans-serif]";
 const BODY = "font-[family-name:Jost,ui-sans-serif,system-ui,sans-serif]";
 const WRAP = "relative mx-auto w-full max-w-[1240px] px-[clamp(20px,5vw,72px)]";
 const SECTION = "relative overflow-hidden py-[clamp(60px,8vw,116px)]";
-const LINE = "border-black/[0.14] dark:border-[#445060]";
+const LINE = "border-black/[0.14]";
 const H2 = `${DISPLAY} text-[clamp(1.9rem,4.2vw,3.2rem)] font-bold leading-[1.02] tracking-[-0.025em]`;
 const EASE = "ease-[cubic-bezier(0.2,0.7,0.2,1)]";
 
@@ -77,7 +77,7 @@ function Reveal({
 
 function Eyebrow({ code, children, tone = "light" }: { code: string; children: ReactNode; tone?: "light" | "dark" }) {
   return (
-    <span className={`${DISPLAY} inline-flex items-center gap-[0.7em] text-[0.72rem] font-semibold uppercase tracking-[0.24em] ${tone === "dark" ? "text-white" : "text-[#0f0f0f] dark:text-[#EEEEEE]"}`}>
+    <span className={`${DISPLAY} inline-flex items-center gap-[0.7em] text-[0.72rem] font-semibold uppercase tracking-[0.24em] ${tone === "dark" ? "text-white" : "text-[#0f0f0f]"}`}>
       <span className="inline-flex items-center justify-center rounded-sm bg-[#ffce00] px-[0.5em] py-[0.28em] text-[0.66rem] font-bold tracking-[0.05em] text-[#0f0f0f]">
         {code}
       </span>
@@ -240,7 +240,7 @@ export default function PhysicianGroupsPage() {
   }
 
   return (
-    <div className={`${BODY} min-h-screen bg-white dark:bg-[#303841] text-[17px] font-normal leading-[1.68] text-[#0f0f0f] dark:text-[#EEEEEE] antialiased selection:bg-[#ffce00] selection:text-[#0f0f0f] max-[560px]:text-base`}>
+    <div className={`${BODY} min-h-screen bg-white text-[17px] font-normal leading-[1.68] text-[#0f0f0f] antialiased selection:bg-[#ffce00] selection:text-[#0f0f0f] max-[560px]:text-base`}>
 
       {/* ══════════════ HERO ══════════════ */}
       <section id="overview" className="relative overflow-hidden pt-20 sm:pt-24">
@@ -279,7 +279,7 @@ export default function PhysicianGroupsPage() {
               </Reveal>
 
               <Reveal delay="delay-[240ms]">
-                <p className="mt-4 max-w-[60ch] text-[1.05rem] leading-[1.7] text-black/60 dark:text-[#A0B0BA]">
+                <p className="mt-4 max-w-[60ch] text-[1.05rem] leading-[1.7] text-black/60">
                   Running a great practice means balancing patient care with business realities —
                   payer complexity, staffing gaps, and rising denials that eat into both time and
                   revenue.
@@ -295,7 +295,7 @@ export default function PhysicianGroupsPage() {
                     type="button"
                     onClick={() => setExpanded((v) => !v)}
                     aria-expanded={expanded}
-                    className={`${DISPLAY} mt-1 cursor-pointer text-[0.8rem] font-normal text-[#0f0f0f] dark:text-[#EEEEEE] underline decoration-[#e0af00] underline-offset-[3px] transition-colors hover:text-[#e0af00]`}
+                    className={`${DISPLAY} mt-1 cursor-pointer text-[0.8rem] font-normal text-[#0f0f0f] underline decoration-[#e0af00] underline-offset-[3px] transition-colors hover:text-[#e0af00]`}
                   >
                     {expanded ? "Read less" : "Read more"}
                   </button>
@@ -318,7 +318,7 @@ export default function PhysicianGroupsPage() {
               )}
 
               <Reveal delay="delay-[400ms]">
-                <div className="mt-[2.1rem] flex flex-wrap items-center gap-[1.4rem] max-[560px]:[&>a]:w-full max-[560px]:[&>a]:justify-center">
+                <div className="mt-[2.1rem] flex flex-wrap items-center gap-[1.4rem] max-[560px]:[&>a]:w-full max-[560px]:[&>a]:justify-center text-white hover:text-black">
                   <Btn href="#contact">Talk to an Expert</Btn>
                 </div>
               </Reveal>
@@ -326,7 +326,7 @@ export default function PhysicianGroupsPage() {
               <Reveal delay="delay-[500ms]">
                 <div className="mt-8 flex flex-wrap gap-x-[1.8rem] gap-y-[0.8rem]">
                   {["30+ specialties", "Certified coders", "End-to-end RCM"].map((m) => (
-                    <div key={m} className={`${DISPLAY} inline-flex items-center gap-2 text-[0.8rem] font-semibold tracking-[0.02em] text-black/60 dark:text-[#A0B0BA]`}>
+                    <div key={m} className={`${DISPLAY} inline-flex items-center gap-2 text-[0.8rem] font-semibold tracking-[0.02em] text-black/60`}>
                       <span className="h-2 w-2 rotate-45 bg-[#ffce00]" />
                       {m}
                     </div>
@@ -357,7 +357,7 @@ export default function PhysicianGroupsPage() {
             <div className="mb-[clamp(34px,5vw,58px)] max-w-[820px]">
               <Eyebrow code="01">Who we serve</Eyebrow>
               <h2 className={`${H2} mt-4`}>Built for practices of every shape.</h2>
-              <p className="mt-[1.1rem] max-w-[60ch] text-[1.08rem] text-black/60 dark:text-[#A0B0BA]">
+              <p className="mt-[1.1rem] max-w-[60ch] text-[1.08rem] text-black/60">
                 Ownership models and service lines differ. The engagement flexes to match — the
                 standard of accuracy does not.
               </p>
@@ -367,14 +367,14 @@ export default function PhysicianGroupsPage() {
           <div className="grid gap-[clamp(14px,1.6vw,18px)] sm:grid-cols-2 lg:grid-cols-3">
             {PRACTICE_TYPES.map((t, i) => (
               <Reveal key={t.title} delay={STAGGER[i]} className="h-full">
-                <article className={`group h-full rounded-xl border ${LINE} bg-white dark:bg-[#3A4750] p-[clamp(22px,2.4vw,30px)] transition-all duration-300 hover:-translate-y-[5px] hover:border-[#0b0b0b] hover:bg-[#0b0b0b]`}>
+                <article className={`group h-full rounded-xl border ${LINE} bg-white p-[clamp(22px,2.4vw,30px)] transition-all duration-300 hover:-translate-y-[5px] hover:border-[#0b0b0b] hover:bg-[#0b0b0b]`}>
                   <div className="mb-[1.1rem] flex h-11 w-11 items-center justify-center rounded-[10px] bg-[#fff8dc] transition-colors duration-300 group-hover:bg-[#ffce00]">
                     <t.icon className="h-[22px] w-[22px] text-[#0f0f0f]" strokeWidth={1.7} />
                   </div>
                   <h3 className={`${DISPLAY} mb-2 text-[1.1rem] font-bold leading-snug tracking-[-0.015em] transition-colors duration-300 group-hover:text-white`}>
                     {t.title}
                   </h3>
-                  <p className="text-[0.95rem] leading-[1.6] text-black/60 dark:text-[#A0B0BA] transition-colors duration-300 group-hover:text-white/65">
+                  <p className="text-[0.95rem] leading-[1.6] text-black/60 transition-colors duration-300 group-hover:text-white/65">
                     {t.body}
                   </p>
                 </article>
@@ -385,7 +385,7 @@ export default function PhysicianGroupsPage() {
       </section>
 
       {/* ══════════════ CHALLENGES ══════════════ */}
-      <section id="challenges" className={`${SECTION} border-y ${LINE} bg-[#F5F5F5] dark:bg-[#2C353D]`}>
+      <section id="challenges" className={`${SECTION} border-y ${LINE} bg-[#F5F5F5]`}>
         <div className={WRAP}>
           <Reveal>
             <div className="mb-[clamp(34px,5vw,58px)] max-w-[820px]">
@@ -397,7 +397,7 @@ export default function PhysicianGroupsPage() {
           <div className="grid gap-3.5 sm:grid-cols-2 lg:grid-cols-3">
             {CHALLENGES.map((c, i) => (
               <Reveal key={c} delay={STAGGER[i]} className="h-full">
-                <div className={`flex h-full items-center gap-[0.85rem] rounded-[11px] border ${LINE} bg-white dark:bg-[#3A4750] px-[1.15rem] py-[1.05rem] transition-all duration-[250ms] hover:-translate-y-1 hover:border-transparent hover:shadow-[0_18px_34px_-22px_rgba(0,0,0,0.3)]`}>
+                <div className={`flex h-full items-center gap-[0.85rem] rounded-[11px] border ${LINE} bg-white px-[1.15rem] py-[1.05rem] transition-all duration-[250ms] hover:-translate-y-1 hover:border-transparent hover:shadow-[0_18px_34px_-22px_rgba(0,0,0,0.3)]`}>
                   <span className="flex h-[30px] w-[30px] shrink-0 items-center justify-center rounded-full bg-[#ffce00]">
                     <Check className="h-[15px] w-[15px] text-[#0f0f0f]" strokeWidth={2.5} />
                   </span>
@@ -424,12 +424,12 @@ export default function PhysicianGroupsPage() {
           <div className="grid gap-[clamp(16px,2vw,22px)] md:grid-cols-2 lg:grid-cols-3">
             {CAPABILITIES.map((c, i) => (
               <Reveal key={c.n} delay={STAGGER[i]} className="h-full">
-                <article className={`group relative h-full overflow-hidden rounded-[14px] border ${LINE} bg-white dark:bg-[#3A4750] p-[clamp(24px,2.6vw,34px)] transition-all duration-300 hover:-translate-y-1.5 hover:border-transparent hover:shadow-[0_26px_46px_-26px_rgba(0,0,0,0.34)]`}>
+                <article className={`group relative h-full overflow-hidden rounded-[14px] border ${LINE} bg-white p-[clamp(24px,2.6vw,34px)] transition-all duration-300 hover:-translate-y-1.5 hover:border-transparent hover:shadow-[0_26px_46px_-26px_rgba(0,0,0,0.34)]`}>
                   <span
                     aria-hidden="true"
                     className="pointer-events-none absolute inset-0 bg-[radial-gradient(120%_90%_at_100%_0%,#fff8dc,transparent_55%)] opacity-0 transition-opacity duration-[350ms] group-hover:opacity-100"
                   />
-                  <span className={`${DISPLAY} absolute right-[26px] top-[22px] z-10 text-[0.9rem] font-bold text-black/[0.25] dark:text-white/25`}>
+                  <span className={`${DISPLAY} absolute right-[26px] top-[22px] z-10 text-[0.9rem] font-bold text-black/[0.25]`}>
                     {c.n}
                   </span>
 
@@ -438,7 +438,7 @@ export default function PhysicianGroupsPage() {
                       <c.icon className="h-[27px] w-[27px] text-[#0f0f0f]" strokeWidth={1.7} />
                     </div>
 
-                    <p className={`${DISPLAY} mb-[1.1rem] text-[1rem] font-semibold uppercase tracking-[0.1em] text-black dark:text-[#EEEEEE]`}>
+                    <p className={`${DISPLAY} mb-[1.1rem] text-[1rem] font-semibold uppercase tracking-[0.1em] text-black`}>
                       {c.service}
                     </p>
 
@@ -449,10 +449,10 @@ export default function PhysicianGroupsPage() {
                           key={b.promise}
                           className={bi > 0 ? `mt-[1.1rem] border-t ${LINE} pt-[1.1rem]` : ""}
                         >
-                          <h3 className={`${DISPLAY} mb-[0.4rem] text-base font-bold leading-snug tracking-[-0.015em] text-black/40 dark:text-[#8EA0AA]`}>
+                          <h3 className={`${DISPLAY} mb-[0.4rem] text-base font-bold leading-snug tracking-[-0.015em] text-black/40`}>
                             {b.promise}
                           </h3>
-                          <p className="text-[0.98rem] leading-[1.6] text-black dark:text-[#EEEEEE]">{b.body}</p>
+                          <p className="text-[0.98rem] leading-[1.6] text-black">{b.body}</p>
                         </div>
                       ))}
                     </div>
@@ -494,7 +494,7 @@ export default function PhysicianGroupsPage() {
       </section>
 
       {/* ══════════════ INDUSTRIES ══════════════ */}
-      <section id="industries" className={`${SECTION} border-y ${LINE} bg-[#F5F5F5] dark:bg-[#2C353D]`}>
+      <section id="industries" className={`${SECTION} border-y ${LINE} bg-[#F5F5F5]`}>
         <div
           aria-hidden="true"
           className="pointer-events-none absolute right-[4%] top-[10%] z-0 h-[120px] w-[120px] rounded-full border-2 border-[#ffce00] opacity-50"
@@ -539,7 +539,7 @@ export default function PhysicianGroupsPage() {
         <div className={`${WRAP} py-[clamp(56px,7vw,104px)]`}>
           <Reveal>
             <span className={`${DISPLAY} inline-flex items-center gap-[0.7em] text-[0.72rem] font-semibold uppercase tracking-[0.24em]`}>
-              <span className="inline-flex items-center justify-center rounded-sm bg-[#0f0f0f] px-[0.5em] py-[0.28em] text-[0.66rem] font-bold tracking-[0.05em] text-[#ffb700]">
+              <span className="inline-flex items-center justify-center rounded-sm bg-[#0f0f0f] px-[0.5em] py-[0.28em] text-[0.66rem] font-bold tracking-[0.05em] text-[#ffb700  ]">
                 05
               </span>
               What you can expect
@@ -576,7 +576,7 @@ export default function PhysicianGroupsPage() {
           </div>
 
           <Reveal delay="delay-[200ms]">
-            <div className="mt-[clamp(34px,4.5vw,52px)] flex max-[560px]:[&>a]:w-full max-[560px]:[&>a]:justify-center">
+            <div className="mt-[clamp(34px,4.5vw,52px)] flex max-[560px]:[&>a]:w-full max-[560px]:[&>a]:justify-center text-[#FFB700] hover:text-black">
               <Btn href="#contact">Talk to an Expert</Btn>
             </div>
           </Reveal>

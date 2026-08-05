@@ -1697,11 +1697,18 @@ export default function Navbar({ onDark = false }: { onDark?: boolean }) {
 
             <Link
               href="/contact"
-              className={`ml-1 rounded-full px-3.5 py-2 text-[14px] font-medium outline-none transition-colors duration-200 focus-visible:ring-2 focus-visible:ring-[#FFC717] ${
-                light ? "text-white/85 hover:text-white" : "text-[#3A4750] hover:text-[#303841] dark:text-[#B0BFC8] dark:hover:text-white"
+              className={`relative ml-1 rounded-full px-3.5 py-2 text-[14px] font-medium outline-none transition-colors duration-200 focus-visible:ring-2 focus-visible:ring-[#FFC717] ${
+                light
+                  ? pathname?.startsWith("/contact") ? "text-white bg-white/15" : "text-white/85 hover:text-white hover:bg-white/15"
+                  : pathname?.startsWith("/contact")
+                    ? "text-[#303841] dark:text-white bg-[#303841]/[0.06] dark:bg-white/[0.08]"
+                    : "text-[#3A4750] hover:text-[#303841] dark:text-[#B0BFC8] dark:hover:text-white hover:bg-[#303841]/[0.06] dark:hover:bg-white/[0.08]"
               }`}
             >
               Contact Us
+              {pathname?.startsWith("/contact") && (
+                <span className={`absolute inset-x-3.5 bottom-1 h-[2px] rounded-full ${light ? "bg-white/70" : "bg-[#FFC717]"}`} />
+              )}
             </Link>
           </div>
 
@@ -2089,7 +2096,13 @@ export default function Navbar({ onDark = false }: { onDark?: boolean }) {
               })}
 
               <div className="mt-3 flex flex-col gap-2 px-2 pb-1">
-                <Link href="/contact" onClick={() => setMobileOpen(false)} className="py-2 text-[14px] font-medium text-[#3A4750] dark:text-[#B0BFC8]">
+                <Link
+                  href="/contact"
+                  onClick={() => setMobileOpen(false)}
+                  className={`rounded-xl px-2 py-2 text-[14px] font-medium transition-colors duration-150 ${ROW_HOVER} ${
+                    pathname?.startsWith("/contact") ? "text-[#303841] dark:text-white" : "text-[#3A4750] dark:text-[#B0BFC8]"
+                  }`}
+                >
                   Contact Us
                 </Link>
                 <Link

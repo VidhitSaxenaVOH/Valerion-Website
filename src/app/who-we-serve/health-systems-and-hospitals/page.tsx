@@ -247,7 +247,7 @@ export default function HealthSystemsPage() {
               </Reveal>
 
               <Reveal delay="delay-[240ms]">
-                <p className="mt-4 max-w-[60ch] text-[1.05rem] leading-[1.7] text-black/60 dark:text-[#A0B0BA]">
+                <p className="mt-4 max-w-[60ch] text-[1.05rem] leading-[1.7] text-black/60 dark:text-[#A0B0BA]" style={{fontFamily: "var(--font-jost)"}}>
                   From independent community hospitals to large, multi-facility health systems, the
                   pressures look familiar: coding backlogs, lean HIM staffing, and rising denials
                   that turn strong patient volume into financial strain.
@@ -286,7 +286,7 @@ export default function HealthSystemsPage() {
               )}
 
               <Reveal delay="delay-[400ms]">
-                <div className="mt-[2.1rem] flex flex-wrap items-center gap-[1.4rem] max-[560px]:[&>a]:w-full max-[560px]:[&>a]:justify-center">
+                <div className="mt-[2.1rem] flex flex-wrap items-center gap-[1.4rem] max-[560px]:[&>a]:w-full max-[560px]:[&>a]:justify-center text-white">
                   <Btn href="#contact">Talk to an Expert</Btn>
                 </div>
               </Reveal>
@@ -524,7 +524,7 @@ export default function HealthSystemsPage() {
           </div>
 
           <Reveal delay="delay-[200ms]">
-            <div className="mt-[clamp(34px,4.5vw,52px)] flex max-[560px]:[&>a]:w-full max-[560px]:[&>a]:justify-center">
+            <div className="mt-[clamp(34px,4.5vw,52px)] flex max-[560px]:[&>a]:w-full max-[560px]:[&>a]:justify-center ">
               <Btn href="#contact">Talk to an Expert</Btn>
             </div>
           </Reveal>

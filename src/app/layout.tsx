@@ -97,7 +97,6 @@ export default function RootLayout({
       className={`h-full antialiased ${jost.variable}`}
       style={
         {
-          "--font-jost": '"Jost"',
           "--font-helvetica-neue":
             '"Helvetica Neue", Helvetica, Arial, sans-serif',
           "--font-helvatica-neue":

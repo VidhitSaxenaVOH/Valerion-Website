@@ -105,7 +105,7 @@ function Btn({
   } else if (variant === "outline") {
     skin = "border-[#0f0f0f] bg-transparent text-[#0f0f0f] hover:border-[#ffce00] hover:bg-[#ffce00] hover:text-[#0f0f0f]";
   } else {
-    skin = "border-[#0f0f0f] bg-[#0f0f0f] text-white hover:border-[#ffce00] hover:bg-[#ffce00] hover:text-[#0f0f0f]";
+    skin = "border-[#000000] bg-[#000000] text-white hover:border-[#ffce00] hover:bg-[#ffce00] hover:text-[#0f0f0f]";
   }
 
   const inner = (
@@ -572,7 +572,7 @@ export default function AmbulatoryOutpatientPage() {
           </div>
 
           <Reveal delay="delay-[200ms]">
-            <div className="mt-[clamp(34px,4.5vw,52px)] flex max-[560px]:[&>a]:w-full max-[560px]:[&>a]:justify-center">
+            <div className="mt-[clamp(34px,4.5vw,52px)] flex max-[560px]:[&>a]:w-full max-[560px]:[&>a]:justify-center text-[#FFB700] hover:text-black">
               <Btn href="#contact">Talk to an Expert</Btn>
             </div>
           </Reveal>
