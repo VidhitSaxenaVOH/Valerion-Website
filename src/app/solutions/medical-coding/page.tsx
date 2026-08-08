@@ -80,7 +80,7 @@ function Tag({ children, tone = "ink" }: { children: ReactNode; tone?: "ink" | "
   const color =
     tone === "light" ? "text-white/50" : tone === "yellow" ? "text-[#e0af00]" : `${FAINT}`;
   return (
-    <span className={`${MONO} text-[10px] font-semibold uppercase tracking-[0.18em] ${color}`}>
+    <span className={`${MONO} text-[12px] font-semibold   uppercase tracking-[0.18em] ${color}`}>
       {children}
     </span>
   );
@@ -502,15 +502,15 @@ export default function MedicalCodingPage() {
             {CYCLE.map((c, i) => (
               <Reveal key={c.step} delay={STAGGER[i]} className="h-full">
                 {c.here ? (
-                  <div className="relative h-full rounded-sm bg-[#ffce00] p-5 shadow-[0_22px_44px_-20px_rgba(15,15,15,0.45)] md:-mt-5">
-                    <span aria-hidden="true" className="absolute -top-2 left-5 h-4 w-4 rotate-45 bg-[#ffce00]" />
+                  <div className="relative h-full rounded-sm bg-[#ffb700] p-5 shadow-[0_22px_44px_-20px_rgba(15,15,15,0.45)] md:-mt-5">
+                    <span aria-hidden="true" className="absolute -top-2 left-5 h-4 w-4 rotate-45 bg-[#ffb700]" />
                     <div className={`${MONO} relative text-[9px] font-bold uppercase tracking-[0.18em] text-black/60`}>
                       You are here
                     </div>
                     <div className={`${DISPLAY} relative mt-2 text-[1.12rem] font-bold leading-tight tracking-[-0.02em] text-[#0f0f0f]`}>
                       {c.label}
                     </div>
-                    <p className="relative mt-1.5 text-[0.86rem] leading-snug text-black/65">{c.note}</p>
+                    <p className="relative mt-1.5 text-[0.86rem] leading-snug text-black/65 mb-2">{c.note}</p>
                   </div>
                 ) : (
                   <div className={`h-full border-t-2 ${LINE} pt-5`}>
